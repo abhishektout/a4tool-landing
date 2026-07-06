@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  serverActions: {
+    allowedOrigins: [
+      'localhost:3000', 
+      '*.ngrok-free.dev', 
+      '*.ngrok.app', 
+      '*.ngrok.io'
+    ],
+  },
 };
 
 export default nextConfig;

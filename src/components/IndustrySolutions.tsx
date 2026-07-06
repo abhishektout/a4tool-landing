@@ -97,7 +97,7 @@ export default function IndustrySolutions() {
   const ActiveIcon = currentIndustry.icon;
 
   return (
-    <section id="industries" className="py-20 md:py-28 bg-background border-t border-border-muted transition-colors duration-250">
+    <section id="industries" className="py-8 md:py-12 bg-background border-t border-border-muted transition-colors duration-250">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

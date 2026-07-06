@@ -121,12 +121,12 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
   }, [onComplete]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900 text-slate-100 overflow-y-auto px-4 py-12 md:py-24">
+    <div className="fixed inset-0 z-50 bg-slate-900 text-slate-100 overflow-y-auto px-4 flex flex-col">
       {/* Background radial highlight */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.15),rgba(255,255,255,0))]" />
       
-      <div className="relative max-w-5xl w-full mx-auto z-10">
-        <div className="text-center mb-10 md:mb-16">
+      <div className="relative max-w-5xl w-full mx-auto z-10 my-auto py-8 md:py-12">
+        <div className="text-center mb-6 md:mb-8">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -155,7 +155,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
         </div>
 
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-12"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 md:mb-8"
           initial="hidden"
           animate="show"
           variants={{
@@ -230,7 +230,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
             <ArrowRight className="w-5 h-5" />
           </button>
           
-          <p className="mt-4 text-xs text-slate-500">
+          <p className="mt-4 text-xs text-slate-500 mb-auto">
             By continuing, you agree to optimize your workspace layout. You can change these preferences at any time.
           </p>
         </motion.div>

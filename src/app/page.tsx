@@ -1,20 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Onboarding, { ModuleKey } from "@/components/Onboarding";
+import dynamic from "next/dynamic";
+import type { ModuleKey } from "@/components/Onboarding";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Challenges from "@/components/Challenges";
-import Solves from "@/components/Solves";
-import ProductShowcase from "@/components/ProductShowcase";
-import WorkforceLifecycle from "@/components/WorkforceLifecycle";
-import WhySwitch from "@/components/WhySwitch";
-import IndustrySolutions from "@/components/IndustrySolutions";
-import CustomerOutcomes from "@/components/CustomerOutcomes";
-import Pricing from "@/components/Pricing";
-import FooterCTA from "@/components/FooterCTA";
-import Footer from "@/components/Footer";
 import SEOMarkup from "@/components/SEOMarkup";
+
+const Onboarding = dynamic(() => import("@/components/Onboarding"));
+const Challenges = dynamic(() => import("@/components/Challenges"));
+const RoleBasedExperience = dynamic(() => import("@/components/RoleBasedExperience"));
+const FooterCTA = dynamic(() => import("@/components/FooterCTA"));
+const Footer = dynamic(() => import("@/components/Footer"));
 
 export default function Home() {
   const [activeSelections, setActiveSelections] = useState<ModuleKey[]>([]);
@@ -101,29 +98,29 @@ export default function Home() {
           onSetSelection={(key) => handleUpdateSelections([key])} 
         />
 
-        {/* SECTION 2: REAL BUSINESS CHALLENGES */}
-        <Challenges activeSelections={activeSelections} />
+        {/* VIDEO SHOWCASE SECTION */}
+        <div className="w-[80%] max-w-[1920px] mx-auto pb-12 md:pb-24">
+          <figure className="w-full m-0 rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800">
+            <video 
+              className="w-full h-auto object-cover" 
+              style={{ aspectRatio: '1920 / 950' }}
+              width="1920"
+              height="950"
+              autoPlay 
+              loop 
+              muted 
+              playsInline 
+              preload="auto" 
+              src="/Generated%20video%201%20-%20MERGE%20-%20Videobolt.net.mp4"
+            />
+          </figure>
+        </div>
 
-        {/* SECTION 3: HOW A4TOOL SOLVES IT */}
-        <Solves />
+        {/* SECTION 2: REAL BUSINESS CHALLENGES (Your Priority) */}
+        <Challenges activeSelections={activeSelections} showOnlyPriority={true} />
 
-        {/* SECTION 4: PRODUCT SHOWCASE */}
-        <ProductShowcase />
-
-        {/* SECTION 4.5: WORKFORCE LIFECYCLE */}
-        <WorkforceLifecycle />
-
-        {/* SECTION 4.6: WHY COMPANIES SWITCH */}
-        <WhySwitch />
-
-        {/* SECTION 5: INDUSTRY SOLUTIONS */}
-        <IndustrySolutions />
-
-        {/* SECTION 6: CUSTOMER OUTCOMES */}
-        <CustomerOutcomes />
-
-        {/* SECTION 7: PRICING */}
-        <Pricing />
+        {/* SECTION 3: ROLE BASED EXPERIENCE */}
+        <RoleBasedExperience />
 
         {/* SECTION 8: FINAL CTA */}
         <FooterCTA />

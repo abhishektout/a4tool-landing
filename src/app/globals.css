@@ -12,6 +12,13 @@
   --error: #ef4444;
   --text-muted: #475569;
   --bg-grid: rgba(29, 78, 216, 0.025);
+  --card-active: #EDF6FF;
+  --card-inactive: #F8FAFC;
+  --card-text-primary: #002B54;
+  --card-text-secondary: #475569;
+  --hover-grad-1: #EDF6FF;
+  --hover-grad-2: #E2E8F0;
+  --hover-grad-3: #FFFFFF;
 }
 
 .dark {
@@ -26,6 +33,13 @@
   --error: #ef4444;
   --text-muted: #94a3b8;
   --bg-grid: rgba(59, 130, 246, 0.025);
+  --card-active: #1e293b;
+  --card-inactive: #0f172a;
+  --card-text-primary: #ffffff;
+  --card-text-secondary: #cbd5e1;
+  --hover-grad-1: #1e293b;
+  --hover-grad-2: #334155;
+  --hover-grad-3: #0f172a;
 }
 
 @theme {

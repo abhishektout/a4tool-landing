@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useState, useEffect, useRef } from "react";
 import { ModuleKey } from "./Onboarding";
 import { Layers, ChevronDown, Check, Sparkles, PhoneCall, Sun, Moon } from "lucide-react";
 
@@ -22,6 +23,23 @@ const MODULE_OPTIONS: { key: ModuleKey; label: string }[] = [
 export default function Navbar({ activeSelections, onUpdateSelections, onResetOnboarding }: NavbarProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    
+    if (dropdownOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [dropdownOpen]);
 
   // On mount, check the active theme from the document class list
   useEffect(() => {
@@ -79,17 +97,17 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Left side: Logo & Personalization Pill */}
         <div className="flex items-center gap-6">
-          <a href="#" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-lg tracking-tight shadow-sm shadow-primary/20">
               A
             </div>
             <span className="font-bold text-lg text-foreground tracking-tight">
               A4Tool <span className="text-primary font-semibold text-xs border border-primary/20 bg-primary/5 rounded px-1.5 py-0.5 ml-1">HRMS</span>
             </span>
-          </a>
+          </Link>
 
           {/* Personalization Dropdown Control */}
-          <div className="relative hidden md:block">
+          <div className="relative hidden md:block" ref={dropdownRef}>
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
               className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/10 bg-primary/5 hover:bg-primary/10 text-xs font-semibold text-primary transition-all duration-200 active:scale-95 cursor-pointer"
@@ -103,8 +121,7 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
 
             {dropdownOpen && (
               <>
-                <div className="fixed inset-0 z-10" onClick={() => setDropdownOpen(false)} />
-                <div className="absolute left-0 mt-2 w-72 rounded-xl border border-border-muted bg-card p-3 shadow-xl z-20">
+                <div className={`absolute left-0 mt-2 w-72 rounded-xl border border-border-muted p-3 shadow-xl z-20 ${theme === 'dark' ? 'bg-slate-900' : 'bg-[#f0f8ff]'}`}>
                   <div className="flex justify-between items-center mb-2 pb-2 border-b border-border-muted">
                     <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Workspace Mode</span>
                     <button 
@@ -153,11 +170,11 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
 
         {/* Center: Navigation Links */}
         <nav className="hidden lg:flex items-center gap-8">
-          <a href="#challenges" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Challenges</a>
-          <a href="#solutions" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Solutions</a>
-          <a href="#showcase" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Platform</a>
-          <a href="#why-switch" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Why A4Tool</a>
-          <a href="#pricing" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Pricing</a>
+          <Link href="/challenges" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Challenges</Link>
+          <Link href="/solutions" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Solutions</Link>
+          <Link href="/platform" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Platform</Link>
+          <Link href="/why-a4tool" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Why A4Tool</Link>
+          <Link href="/pricing" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Pricing</Link>
         </nav>
 
         {/* Right side: CTAs */}

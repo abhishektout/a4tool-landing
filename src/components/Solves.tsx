@@ -29,14 +29,14 @@ interface SolvePair {
 
 const SOLUTIONS: SolvePair[] = [
   {
-    id: "payroll-solv",
-    title: "Payroll & Statutory Compliance",
-    problemTitle: "Manual Excel runs & legacy portal submissions lead to high human errors.",
-    problemDesc: "Statutory laws (PF, ESI, TDS) change frequently. Copied salary structures break easily, causing compliance mismatches, late filing fines, and worker grievances.",
-    solutionTitle: "Automated, unified payroll engine connected directly to government portals.",
-    solutionDesc: "Create standard salary CTC models, calculate monthly pay with 1-click, and generate government-ready ECR files for EPF, ESIC, and PT. Automated tax withholding under Section 192.",
-    outcomeMetric: "99.9%",
-    outcomeLabel: "Payroll accuracy achieved in first month",
+    id: "payroll-engine",
+    title: "Smart Payroll Engine",
+    problemTitle: "Payroll confusion",
+    problemDesc: "Manual Excel runs & legacy portal submissions lead to high human errors and compliance mismatches.",
+    solutionTitle: "Smart Payroll Engine",
+    solutionDesc: "Automatically restructure salaries to align with new codes. Balance PF, Gratuity, and Take-home with one click.",
+    outcomeMetric: "1-Click",
+    outcomeLabel: "Salary restructuring and balancing",
     icon: FileSpreadsheet,
     uiMockup: () => (
       <div className="space-y-4">
@@ -55,129 +55,140 @@ const SOLUTIONS: SolvePair[] = [
             <span className="font-bold text-foreground">₹42,85,900.00</span>
           </div>
           <div className="flex justify-between text-xs">
-            <span className="text-text-muted">Total Statutory EPF (ECR generated)</span>
+            <span className="text-text-muted">Total Statutory EPF</span>
             <span className="font-bold text-foreground">₹2,42,800.00</span>
           </div>
-          <div className="flex justify-between text-xs">
-            <span className="text-text-muted">TDS deducted (Form 24Q prep)</span>
-            <span className="font-bold text-foreground">₹3,18,000.00</span>
-          </div>
-        </div>
-        <div className="h-px bg-border-muted" />
-        <div className="flex items-center justify-between bg-emerald-500/5 p-2.5 rounded-lg border border-emerald-500/15 text-[11px] text-emerald-600">
-          <span className="flex items-center gap-1.5 font-semibold">
-            <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-            EPF Portal ECR validation code matched.
-          </span>
         </div>
       </div>
     )
   },
   {
-    id: "attendance-solv",
-    title: "Attendance & LOP Processing",
-    problemTitle: "Buddy punching and manual sync between hardware logs and payroll sheets.",
-    problemDesc: "Processing attendance takes days of manual cross-checks. Late marks, shift rotations, and leave approvals are scattered, leading to wage leakage and employee friction.",
-    solutionTitle: "Real-time biometric APIs and geofenced mobile attendance.",
-    solutionDesc: "Biometric check-ins sync instantly. Shift configurations calculate Loss of Pay (LOP) and overtime details automatically, sending precise data straight to the payroll module.",
-    outcomeMetric: "3.2%",
-    outcomeLabel: "Total payroll leakage prevented",
+    id: "tds-system",
+    title: "Automated TDS System",
+    problemTitle: "Wrong TDS deductions",
+    problemDesc: "Incorrect monthly deductions and the chaos of switching between old vs new tax regimes.",
+    solutionTitle: "Automated TDS System",
+    solutionDesc: "Accurate tax calculation for both old and new regime. Employees get correct deductions every time.",
+    outcomeMetric: "100%",
+    outcomeLabel: "Accurate tax deductions",
+    icon: CheckCircle2,
+    uiMockup: () => (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between border-b border-border-muted pb-3">
+          <div>
+            <span className="text-[10px] font-bold text-text-muted uppercase">Tax Declaration Status</span>
+            <div className="text-xs font-bold text-foreground">Active Regime: NEW</div>
+          </div>
+        </div>
+        <div className="space-y-2">
+          <div className="flex justify-between text-xs">
+            <span className="text-text-muted">Estimated Tax Liability</span>
+            <span className="font-bold text-foreground">₹1,18,000.00</span>
+          </div>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: "compliance-cal",
+    title: "Compliance Calendar",
+    problemTitle: "Missed compliance deadlines",
+    problemDesc: "PF, ESI, PT, LWF - too many deadlines across too many states.",
+    solutionTitle: "Compliance Calendar",
+    solutionDesc: "Never miss a deadline. Automated reminders for PF, ESI, PT, LWF across all states.",
+    outcomeMetric: "0",
+    outcomeLabel: "Missed deadlines",
     icon: Clock,
     uiMockup: () => (
       <div className="space-y-4">
         <div className="flex items-center justify-between border-b border-border-muted pb-3">
           <div>
-            <span className="text-[10px] font-bold text-text-muted uppercase">Biometric Hub Connection</span>
-            <div className="text-xs font-bold text-foreground">Active (4 Terminals Live)</div>
+            <span className="text-[10px] font-bold text-text-muted uppercase">Upcoming Deadlines</span>
           </div>
-          <span className="text-[10px] text-text-muted">Sync: 1m ago</span>
         </div>
         <div className="space-y-2">
           <div className="flex items-center justify-between p-2 rounded bg-background border border-border-muted text-xs">
-            <span className="font-bold text-foreground">Branch: Bangalore HQ</span>
-            <span className="text-emerald-500 font-bold">96% Punch-in</span>
+            <span className="font-bold text-foreground">PF Filing (May)</span>
+            <span className="text-emerald-500 font-bold">15 Jun</span>
           </div>
-          <div className="flex items-center justify-between p-2 rounded bg-background border border-border-muted text-xs">
-            <span className="font-bold text-foreground">Branch: Chennai Factory</span>
-            <span className="text-emerald-500 font-bold">99% Punch-in</span>
-          </div>
-        </div>
-        <div className="border border-amber-500/20 bg-amber-500/5 p-2.5 rounded-lg flex items-center justify-between text-[11px] text-amber-700 dark:text-amber-400">
-          <span className="font-semibold">2 Late Punch-ins auto-deducted (LOP)</span>
-          <span className="underline cursor-pointer font-bold">Review</span>
         </div>
       </div>
     )
   },
   {
-    id: "onboarding-solv",
-    title: "Onboarding & HR Operations",
-    problemTitle: "Collecting identity files manually and release of fragmented offers.",
-    problemDesc: "New hires send documents via email, leaving file folders unorganized. Statutory nominations are missed, delaying day-1 setup and decreasing candidate engagement.",
-    solutionTitle: "Digitised candidate self-service onboarding portals.",
-    solutionDesc: "Candidates upload personal files directly, triggering UAN validations and auto-filling EPFO Form 11 details. Aadhaar eSign makes document signing 100% paperless.",
-    outcomeMetric: "4x",
-    outcomeLabel: "Faster onboarding setup times",
-    icon: UserCheck,
+    id: "audit-docs",
+    title: "Audit-Ready Document Storage",
+    problemTitle: "Audit stress",
+    problemDesc: "Missing documents, scattered records, and last-minute panic during audits.",
+    solutionTitle: "Audit-Ready Document Storage",
+    solutionDesc: "Centralized, structured document storage. Produce any record for any audit in seconds, not days.",
+    outcomeMetric: "Seconds",
+    outcomeLabel: "To produce audit records",
+    icon: ShieldCheck,
     uiMockup: () => (
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-border-muted pb-2">
-          <span className="text-xs font-bold text-foreground">Candidate Onboarding Status</span>
-          <span className="text-[10px] text-primary font-bold uppercase">eSign Complete</span>
-        </div>
-        <div className="space-y-2 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span className="text-text-muted">Aadhaar eSign verified (Neeta Rao)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span className="text-text-muted">Form 11 statutory details generated</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span className="text-text-muted">UAN check matching EPFO logs</span>
-          </div>
-        </div>
-        <div className="p-3 border border-border-muted rounded-lg bg-background flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-border-muted pb-3">
           <div>
-            <div className="text-[10px] font-bold text-text-muted">CORPORATE EMAIL</div>
-            <div className="text-xs font-bold text-foreground">n.rao@enterprise.com</div>
+            <span className="text-[10px] font-bold text-text-muted uppercase">Document Vault</span>
           </div>
-          <span className="px-2 py-0.5 bg-primary/10 text-primary border border-primary/20 rounded text-[10px] font-bold">Active</span>
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between p-2 rounded bg-background border border-border-muted text-xs">
+            <span className="font-bold text-foreground">Q1 Compliance Audit Reports</span>
+            <span className="text-emerald-500 font-bold">Ready</span>
+          </div>
         </div>
       </div>
     )
   },
   {
-    id: "assets-solv",
-    title: "Asset Allocation & Recovery",
-    problemTitle: "Laptops are lost during remote employee exit clearances.",
-    problemDesc: "IT equipment tracking is scattered across spreadsheets. When an employee leaves, tracking their serial numbers, models, and accessories takes days, causing asset leakage.",
-    solutionTitle: "Built-in hardware registry tied to employee profiles.",
-    solutionDesc: "Provision laptops, monitors, and keys with strict serial logging. The recovery ledger automatically links to the Exit Clearance tasklist, blocking FNF release until verified.",
-    outcomeMetric: "0%",
-    outcomeLabel: "Asset recovery leakage for exits",
+    id: "asset-tracking",
+    title: "Asset Tracking",
+    problemTitle: "Asset mismanagement",
+    problemDesc: "Laptops, phones, and equipment aren't tracked. Assets go missing at exit.",
+    solutionTitle: "Asset Tracking",
+    solutionDesc: "Assign, track, and recover assets easily. Complete lifecycle management.",
+    outcomeMetric: "100%",
+    outcomeLabel: "Visibility of assets",
     icon: Laptop,
     uiMockup: () => (
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-border-muted pb-2">
-          <span className="text-xs font-bold text-foreground">Offboarding Checklist</span>
-          <span className="text-[10px] text-amber-500 font-bold uppercase font-mono">Asset Return Pending</span>
-        </div>
-        <div className="space-y-2 text-xs">
-          <div className="flex items-center justify-between p-2 rounded border border-emerald-500/20 bg-emerald-500/5">
-            <span className="text-foreground">1. Laptop (SN: SL-MCB-0284)</span>
-            <span className="text-emerald-500 font-bold flex items-center gap-0.5"><CheckCircle2 className="w-3.5 h-3.5" /> Returned</span>
-          </div>
-          <div className="flex items-center justify-between p-2 rounded border border-border-muted bg-background">
-            <span className="text-text-muted">2. External Monitor (SN: SL-HD-9082)</span>
-            <span className="text-text-muted font-medium">Pending Pickup</span>
+        <div className="flex items-center justify-between border-b border-border-muted pb-3">
+          <div>
+            <span className="text-[10px] font-bold text-text-muted uppercase">Hardware Ledger</span>
           </div>
         </div>
-        <div className="p-2.5 bg-red-500/5 border border-red-500/15 text-red-500 rounded-lg text-[10px] font-bold flex items-center gap-1.5">
-          <XCircle className="w-4 h-4 text-red-500 shrink-0" />
-          Full & Final (FNF) payout locked until all assets are checked.
+        <div className="space-y-2">
+          <div className="flex items-center justify-between p-2 rounded bg-background border border-border-muted text-xs">
+            <span className="font-bold text-foreground">MacBook Pro (SL-MCB-0284)</span>
+            <span className="text-emerald-500 font-bold">Assigned</span>
+          </div>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: "auto-fnf",
+    title: "Automated FNF",
+    problemTitle: "FNF errors",
+    problemDesc: "Incorrect FNF calculations and delays in exit settlements lead to legal disputes.",
+    solutionTitle: "Automated FNF",
+    solutionDesc: "Error-free full and final settlements. Asset recovery tracking integrated directly into the exit workflow.",
+    outcomeMetric: "0",
+    outcomeLabel: "FNF calculation errors",
+    icon: UserCheck,
+    uiMockup: () => (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between border-b border-border-muted pb-3">
+          <div>
+            <span className="text-[10px] font-bold text-text-muted uppercase">Offboarding</span>
+          </div>
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between p-2 rounded bg-background border border-border-muted text-xs">
+            <span className="font-bold text-foreground">FNF Settlement (Neeta Rao)</span>
+            <span className="text-emerald-500 font-bold">Processed</span>
+          </div>
         </div>
       </div>
     )
@@ -191,7 +202,7 @@ export default function Solves() {
   const ActiveUi = activeSolve.uiMockup;
 
   return (
-    <section id="solutions" className="py-20 md:py-28 bg-background border-b border-border-muted overflow-hidden transition-colors duration-250">
+    <section id="solutions" className="py-8 md:py-12 bg-background border-b border-border-muted overflow-hidden transition-colors duration-250">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

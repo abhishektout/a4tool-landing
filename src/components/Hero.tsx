@@ -254,7 +254,7 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-2 mb-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4">
                           <div className="border border-border-muted p-2 rounded-lg bg-background">
                             <span className="text-[9px] font-bold text-text-muted uppercase">Gross CTC</span>
                             <div className="text-base font-bold text-foreground">₹{(basicSalary + pfEmployer).toLocaleString()}</div>
@@ -319,7 +319,7 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {[
                         { title: "Active on Field", val: "148 / 152", sub: "97% Present", color: "text-emerald-500" },
                         { title: "Late Check-ins", val: "4 Employees", sub: "Within grace window", color: "text-amber-500" },
@@ -334,7 +334,8 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                     </div>
 
                     {/* Shift Schedule Board */}
-                    <div className="border border-border-muted rounded-xl overflow-hidden text-[11px]">
+                    <div className="border border-border-muted rounded-xl overflow-x-auto text-[11px]">
+                      <div className="min-w-[500px]">
                       <div className="grid grid-cols-4 bg-background p-2 font-bold border-b border-border-muted text-text-muted">
                         <div>Employee</div>
                         <div>Shift Timings</div>
@@ -362,6 +363,7 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                             </div>
                           ))}
                       </div>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -379,7 +381,7 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                     </div>
 
                     {/* Candidate Kanban Board */}
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {[
                         { title: "Selected Candidates (4)", name: "Kunal Kapoor", role: "SDE-3", task: "Offer Letter Released", statusColor: "border-primary/20 bg-primary/5 text-primary" },
                         { title: "Document Sign (2)", name: "Meera Sen", role: "HR Generalist", task: "Aadhaar eSign Pending", statusColor: "border-amber-500/20 bg-amber-500/5 text-amber-500" },
@@ -412,7 +414,7 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                       </button>
                     </div>
 
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                       {[
                         { label: "Total Assets", val: "384" },
                         { label: "Assigned", val: "310" },
@@ -427,7 +429,8 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                     </div>
 
                     {/* Asset logs */}
-                    <div className="border border-border-muted rounded-xl overflow-hidden text-[11px]">
+                    <div className="border border-border-muted rounded-xl overflow-x-auto text-[11px]">
+                      <div className="min-w-[500px]">
                       <div className="grid grid-cols-4 bg-background p-2 font-bold border-b border-border-muted text-text-muted">
                         <div>Asset Serial</div>
                         <div>Category</div>
@@ -446,6 +449,7 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                             <div className="text-text-muted">{row.date}</div>
                           </div>
                         ))}
+                      </div>
                       </div>
                     </div>
                   </div>

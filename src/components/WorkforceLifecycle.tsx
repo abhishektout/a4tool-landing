@@ -28,48 +28,39 @@ interface LifecycleStep {
 const LIFECYCLE_STEPS: LifecycleStep[] = [
   {
     id: 1,
-    label: "1. KYC & Onboarding",
+    label: "Step 01: Setup",
     icon: UserPlus,
-    actionTitle: "Paperless Verification",
-    actionDesc: "New hire uploads PAN & Aadhaar details. Aadhaar eSign validates contracts, and UAN is checked against EPFO database.",
-    dbTrigger: "INSERT INTO employees_table (status: 'pre_onboarded', kyc_verified: true)",
-    alertText: "Auto-generates EPFO Form 11 & Gratuity Nominations."
+    actionTitle: "Add Your Company & Employees",
+    actionDesc: "Set up your organization, departments, and import your employee data in minutes.",
+    dbTrigger: "INSERT INTO organizations (status: 'active', import: 'complete')",
+    alertText: "Company and employee records initialized instantly."
   },
   {
     id: 2,
-    label: "2. IT Asset Provision",
-    icon: Laptop,
-    actionTitle: "Hardware Tracking",
-    actionDesc: "A company laptop serial number and Slack/Google account are assigned to the employee ID.",
-    dbTrigger: "UPDATE assets_ledger SET status: 'assigned', user_id: 'EMP_108'",
-    alertText: "SaaS accounts are automatically provisioned via API."
+    label: "Step 02: Configure",
+    icon: ShieldCheck,
+    actionTitle: "Set Up Payroll & Compliance",
+    actionDesc: "Configure salary structures, tax rules, and compliance settings for your states.",
+    dbTrigger: "UPDATE payroll_rules SET tax_regime: 'new', pf_enabled: true",
+    alertText: "Compliance and tax rules mapped automatically."
   },
   {
     id: 3,
-    label: "3. Attendance & Rosters",
-    icon: Clock,
-    actionTitle: "Precise Sync",
-    actionDesc: "Daily biometric swipes and mobile geofenced check-ins map directly to shift roster configurations.",
-    dbTrigger: "CALCULATE daily_attendance (punch_in, punch_out) -> LOP_queue",
-    alertText: "Detects late check-ins and schedules Loss of Pay (LOP) dynamically."
+    label: "Step 03: Automate",
+    icon: RefreshCw,
+    actionTitle: "Automate HR Operations",
+    actionDesc: "Turn on automated payroll, compliance tracking, leave management, and more.",
+    dbTrigger: "ENABLE automated_workflows (payroll, compliance, attendance)",
+    alertText: "Operations are now running on autopilot."
   },
   {
     id: 4,
-    label: "4. Automated Payroll",
-    icon: CreditCard,
-    actionTitle: "Compliance Run",
-    actionDesc: "A4Tool reconciles LOP, computes HRA tax-exemptions, and prepares the monthly salary register.",
-    dbTrigger: "GENERATE ecr_ledger (epf_contribution, esic_monthly, tds_section_192)",
-    alertText: "Creates ready-to-upload EPFO & ESIC text challans in 1-click."
-  },
-  {
-    id: 5,
-    label: "5. Offboarding FNF",
-    icon: ShieldCheck,
-    actionTitle: "Guaranteed Recovery",
-    actionDesc: "During resignation notice, asset logs lock the final payout release until IT confirms hardware returns.",
-    dbTrigger: "UPDATE exits_checklist SET asset_returned: true -> UNLOCK fnf_settlement",
-    alertText: "Prevents asset leakage and guarantees tax compliance for exit audits."
+    label: "Step 04: Dashboard",
+    icon: Laptop,
+    actionTitle: "Track Everything from One Dashboard",
+    actionDesc: "Monitor payroll, compliance, attendance, and employee metrics — all in real time.",
+    dbTrigger: "SELECT * FROM real_time_metrics -> render_dashboard()",
+    alertText: "Real-time visibility across all HR modules."
   }
 ];
 
@@ -79,7 +70,7 @@ export default function WorkforceLifecycle() {
   const StepIcon = currentStep.icon;
 
   return (
-    <section className="py-20 md:py-28 bg-background relative overflow-hidden border-b border-border-muted transition-colors duration-250">
+    <section className="py-8 md:py-12 bg-background relative overflow-hidden border-b border-border-muted transition-colors duration-250">
       {/* Background visual indicators */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -88,13 +79,13 @@ export default function WorkforceLifecycle() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/5 border border-primary/10 px-3 py-1 rounded-full">
-            Workforce Lifecycle Visualization
+            Simple Setup
           </span>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mt-4 mb-4">
-            A Unified Ledger for the Entire Employee Lifecycle
+            Up and Running in 4 Steps
           </h2>
           <p className="text-base text-text-muted">
-            Stitching together siloed HR software leads to manual errors and compliance risks. Watch how events cascade across a single database from Day-1 to exit.
+            No complex onboarding. No weeks of setup. Just results.
           </p>
         </div>
 
@@ -267,7 +258,7 @@ export default function WorkforceLifecycle() {
 
             <div className="mt-8 pt-4 border-t border-border-muted text-center">
               <button 
-                onClick={() => setActiveStep(prev => (prev === 5 ? 1 : prev + 1))}
+                onClick={() => setActiveStep(prev => (prev === 4 ? 1 : prev + 1))}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-foreground text-background font-bold text-xs hover:opacity-90 transition-opacity w-full justify-center cursor-pointer"
               >
                 <span>Simulate Next Step</span>
