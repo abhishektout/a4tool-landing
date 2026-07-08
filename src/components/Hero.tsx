@@ -2,22 +2,28 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { ModuleKey } from "./Onboarding";
-import { 
-  ArrowRight, 
-  Play, 
-  CreditCard, 
-  Clock, 
-  UserCheck, 
-  Laptop, 
-  ShieldCheck, 
-  Percent, 
-  CheckCircle2, 
+import {
+  ArrowRight,
+  Play,
+  CreditCard,
+  Clock,
+  UserCheck,
+  Laptop,
+  ShieldCheck,
+  Percent,
+  CheckCircle2,
   AlertCircle,
   Download,
   Search,
   Plus
 } from "lucide-react";
 import { useState } from "react";
+
+import SplitText from "@/Animations/SplitTest";
+
+const handleAnimationComplete = () => {
+  console.log('All letters have animated!');
+};
 
 interface HeroProps {
   activeSelections: ModuleKey[];
@@ -108,15 +114,24 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
           </motion.h1>
 
           {/* Subtitle */}
-          <motion.p
-            key={subtitle}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-sm sm:text-base md:text-lg text-text-muted max-w-3xl mx-auto leading-relaxed mb-5"
-          >
-            {subtitle}
-          </motion.p>
+
+
+          <SplitText
+            text={subtitle}
+            className="text-2xl font-semibold text-center"
+            delay={50}
+            duration={1.25}
+            ease="power3.out"
+            splitType="chars"
+            from={{ opacity: 0, y: 40 }}
+            to={{ opacity: 1, y: 0 }}
+            threshold={0.1}
+            rootMargin="-100px"
+            textAlign="center"
+            onLetterAnimationComplete={handleAnimationComplete}
+            showCallback
+          />
+
 
           {/* Actions */}
           <motion.div
@@ -157,7 +172,7 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
               <span className="w-2.5 h-2.5 rounded-full bg-border-muted"></span>
               <span className="text-[10px] font-bold text-text-muted ml-2 font-mono">A4Tool Portal v4.2</span>
             </div>
-            
+
             {/* Interactive Module Tabs */}
             <div className="flex items-center gap-1 bg-background p-0.5 rounded-lg border border-border-muted">
               {[
@@ -171,11 +186,10 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                   <button
                     key={tab.key}
                     onClick={() => setActiveTab(tab.key as ModuleKey)}
-                    className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
-                      activeTab === tab.key
-                        ? "bg-card text-foreground shadow-sm"
-                        : "text-text-muted hover:text-foreground"
-                    }`}
+                    className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${activeTab === tab.key
+                      ? "bg-card text-foreground shadow-sm"
+                      : "text-text-muted hover:text-foreground"
+                      }`}
                   >
                     <Icon className="w-3 h-3" />
                     <span>{tab.label}</span>
@@ -208,10 +222,10 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                           <label className="block text-[10px] font-bold text-text-muted mb-1">
                             MONTHLY BASIC (₹{basicSalary.toLocaleString()})
                           </label>
-                          <input 
-                            type="range" 
-                            min="20000" 
-                            max="180000" 
+                          <input
+                            type="range"
+                            min="20000"
+                            max="180000"
                             step="5000"
                             value={basicSalary}
                             onChange={(e) => setBasicSalary(Number(e.target.value))}
@@ -226,7 +240,7 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
 
                         <div className="flex items-center justify-between p-2 rounded-lg border border-border-muted bg-card">
                           <span className="text-[11px] font-bold text-foreground">Metro City HRA</span>
-                          <button 
+                          <button
                             onClick={() => setMetroCity(!metroCity)}
                             className={`w-8 h-4 rounded-full p-0.5 transition-colors cursor-pointer ${metroCity ? "bg-primary" : "bg-border-muted"}`}
                           >
@@ -298,20 +312,20 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                         <p className="text-[10px] text-text-muted">Live feed from Bangalore Office Biometric & Mobile Geofence</p>
                       </div>
                       <div className="flex items-center gap-1 bg-background p-0.5 rounded-lg border border-border-muted text-[10px]">
-                        <button 
-                          onClick={() => setShiftFilter("all")} 
+                        <button
+                          onClick={() => setShiftFilter("all")}
                           className={`px-2 py-0.5 rounded font-bold cursor-pointer ${shiftFilter === "all" ? "bg-card text-foreground shadow-xs" : "text-text-muted"}`}
                         >
                           All
                         </button>
-                        <button 
-                          onClick={() => setShiftFilter("morning")} 
+                        <button
+                          onClick={() => setShiftFilter("morning")}
                           className={`px-2 py-0.5 rounded font-bold cursor-pointer ${shiftFilter === "morning" ? "bg-card text-foreground shadow-xs" : "text-text-muted"}`}
                         >
                           Morning
                         </button>
-                        <button 
-                          onClick={() => setShiftFilter("night")} 
+                        <button
+                          onClick={() => setShiftFilter("night")}
                           className={`px-2 py-0.5 rounded font-bold cursor-pointer ${shiftFilter === "night" ? "bg-card text-foreground shadow-xs" : "text-text-muted"}`}
                         >
                           Night
@@ -336,33 +350,32 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                     {/* Shift Schedule Board */}
                     <div className="border border-border-muted rounded-xl overflow-x-auto text-[11px]">
                       <div className="min-w-[500px]">
-                      <div className="grid grid-cols-4 bg-background p-2 font-bold border-b border-border-muted text-text-muted">
-                        <div>Employee</div>
-                        <div>Shift Timings</div>
-                        <div>Status</div>
-                        <div>Location Mode</div>
-                      </div>
-                      <div className="divide-y divide-border-muted">
-                        {[
-                          { name: "Aditya Sharma", shift: "Morning (09:00 - 18:00)", status: "On Time", mode: "Office Biometrics", shiftKey: "morning" },
-                          { name: "Pooja Hegde", shift: "Morning (09:00 - 18:00)", status: "Late (12 mins)", mode: "Mobile GPS Geofence", shiftKey: "morning" },
-                        ]
-                          .filter(item => shiftFilter === "all" || item.shiftKey === shiftFilter)
-                          .map((row, i) => (
-                            <div key={i} className="grid grid-cols-4 p-2 items-center">
-                              <div className="font-semibold text-foreground">{row.name}</div>
-                              <div className="text-text-muted">{row.shift}</div>
-                              <div>
-                                <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold ${
-                                  row.status === "On Time" ? "bg-emerald-500/10 text-emerald-500" : "bg-amber-500/10 text-amber-500"
-                                }`}>
-                                  {row.status}
-                                </span>
+                        <div className="grid grid-cols-4 bg-background p-2 font-bold border-b border-border-muted text-text-muted">
+                          <div>Employee</div>
+                          <div>Shift Timings</div>
+                          <div>Status</div>
+                          <div>Location Mode</div>
+                        </div>
+                        <div className="divide-y divide-border-muted">
+                          {[
+                            { name: "Aditya Sharma", shift: "Morning (09:00 - 18:00)", status: "On Time", mode: "Office Biometrics", shiftKey: "morning" },
+                            { name: "Pooja Hegde", shift: "Morning (09:00 - 18:00)", status: "Late (12 mins)", mode: "Mobile GPS Geofence", shiftKey: "morning" },
+                          ]
+                            .filter(item => shiftFilter === "all" || item.shiftKey === shiftFilter)
+                            .map((row, i) => (
+                              <div key={i} className="grid grid-cols-4 p-2 items-center">
+                                <div className="font-semibold text-foreground">{row.name}</div>
+                                <div className="text-text-muted">{row.shift}</div>
+                                <div>
+                                  <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold ${row.status === "On Time" ? "bg-emerald-500/10 text-emerald-500" : "bg-amber-500/10 text-amber-500"
+                                    }`}>
+                                    {row.status}
+                                  </span>
+                                </div>
+                                <div className="text-text-muted">{row.mode}</div>
                               </div>
-                              <div className="text-text-muted">{row.mode}</div>
-                            </div>
-                          ))}
-                      </div>
+                            ))}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -431,25 +444,25 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                     {/* Asset logs */}
                     <div className="border border-border-muted rounded-xl overflow-x-auto text-[11px]">
                       <div className="min-w-[500px]">
-                      <div className="grid grid-cols-4 bg-background p-2 font-bold border-b border-border-muted text-text-muted">
-                        <div>Asset Serial</div>
-                        <div>Category</div>
-                        <div>Assigned To</div>
-                        <div>Onboarding Date</div>
-                      </div>
-                      <div className="divide-y divide-border-muted">
-                        {[
-                          { serial: "SL-MCB-0284", cat: "MacBook Pro M3", owner: "Amit Verma (Eng)", date: "Jun 12, 2026" },
-                          { serial: "SL-HD-9082", cat: "Dell UltraSharp 27\"", owner: "Sneha Nair (Design)", date: "May 28, 2026" },
-                        ].map((row, i) => (
-                          <div key={i} className="grid grid-cols-4 p-2 items-center">
-                            <div className="font-semibold text-primary">{row.serial}</div>
-                            <div className="text-foreground">{row.cat}</div>
-                            <div className="text-foreground font-semibold">{row.owner}</div>
-                            <div className="text-text-muted">{row.date}</div>
-                          </div>
-                        ))}
-                      </div>
+                        <div className="grid grid-cols-4 bg-background p-2 font-bold border-b border-border-muted text-text-muted">
+                          <div>Asset Serial</div>
+                          <div>Category</div>
+                          <div>Assigned To</div>
+                          <div>Onboarding Date</div>
+                        </div>
+                        <div className="divide-y divide-border-muted">
+                          {[
+                            { serial: "SL-MCB-0284", cat: "MacBook Pro M3", owner: "Amit Verma (Eng)", date: "Jun 12, 2026" },
+                            { serial: "SL-HD-9082", cat: "Dell UltraSharp 27\"", owner: "Sneha Nair (Design)", date: "May 28, 2026" },
+                          ].map((row, i) => (
+                            <div key={i} className="grid grid-cols-4 p-2 items-center">
+                              <div className="font-semibold text-primary">{row.serial}</div>
+                              <div className="text-foreground">{row.cat}</div>
+                              <div className="text-foreground font-semibold">{row.owner}</div>
+                              <div className="text-text-muted">{row.date}</div>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>

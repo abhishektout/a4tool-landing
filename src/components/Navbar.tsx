@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { ModuleKey } from "./Onboarding";
 import { Layers, ChevronDown, Check, Sparkles, PhoneCall, Sun, Moon } from "lucide-react";
+import GlareHover from "../Animations/GlareHover";
 
 interface NavbarProps {
   activeSelections: ModuleKey[];
@@ -33,11 +34,11 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
         setDropdownOpen(false);
       }
     };
-    
+
     if (dropdownOpen) {
       document.addEventListener("mousedown", handleClickOutside);
     }
-    
+
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
@@ -126,7 +127,7 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
                 <div className={`absolute left-0 mt-2 w-72 rounded-xl border border-border-muted p-3 shadow-xl z-20 ${theme === 'dark' ? 'bg-slate-900' : 'bg-[#f0f8ff]'}`}>
                   <div className="flex justify-between items-center mb-2 pb-2 border-b border-border-muted">
                     <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Workspace Mode</span>
-                    <button 
+                    <button
                       onClick={() => {
                         onResetOnboarding();
                         setDropdownOpen(false);
@@ -139,11 +140,10 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
                   <div className="space-y-1">
                     <button
                       onClick={() => toggleSelection("complete")}
-                      className={`flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors ${
-                        isSelected("complete") 
-                          ? "bg-primary/10 text-primary font-semibold" 
-                          : "hover:bg-background text-foreground"
-                      }`}
+                      className={`flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors ${isSelected("complete")
+                        ? "bg-primary/10 text-primary font-semibold"
+                        : "hover:bg-background text-foreground"
+                        }`}
                     >
                       <span>Complete Suite</span>
                       {isSelected("complete") && <Check className="w-3.5 h-3.5 text-primary" />}
@@ -153,11 +153,10 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
                       <button
                         key={item.key}
                         onClick={() => toggleSelection(item.key)}
-                        className={`flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors ${
-                          isSelected(item.key) 
-                            ? "bg-primary/5 text-foreground font-semibold" 
-                            : "hover:bg-background text-text-muted hover:text-foreground"
-                        }`}
+                        className={`flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors ${isSelected(item.key)
+                          ? "bg-primary/5 text-foreground font-semibold"
+                          : "hover:bg-background text-text-muted hover:text-foreground"
+                          }`}
                       >
                         <span>{item.label}</span>
                         {isSelected(item.key) && <Check className="w-3.5 h-3.5 text-primary" />}
@@ -181,14 +180,13 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
           ].map((link) => {
             const isActive = pathname === link.href;
             return (
-              <Link 
+              <Link
                 key={link.href}
-                href={link.href} 
-                className={`text-sm transition-colors ${
-                  isActive 
-                    ? "font-bold text-primary" 
-                    : "font-semibold text-text-muted hover:text-foreground"
-                }`}
+                href={link.href}
+                className={`text-sm transition-colors ${isActive
+                  ? "font-bold text-primary"
+                  : "font-semibold text-text-muted hover:text-foreground"
+                  }`}
               >
                 {link.label}
               </Link>
@@ -214,11 +212,16 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
             <PhoneCall className="w-4 h-4 text-text-muted" />
             <span>Speak to Expert</span>
           </a>
-          <a
-            href="#demo"
-            className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-all duration-200 active:scale-95 shadow-sm shadow-primary/10"
-          >
-            Book a Demo
+          <a href="#demo" className="inline-flex">
+            <GlareHover
+              width="auto"
+              height="auto"
+              className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-all duration-200 active:scale-95 shadow-sm shadow-primary/10 !border-0"
+              borderRadius="0.5rem"
+              background=""
+            >
+              Book a Demo
+            </GlareHover>
           </a>
         </div>
       </div>

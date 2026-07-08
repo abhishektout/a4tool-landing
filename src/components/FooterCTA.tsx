@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import confetti from "canvas-confetti";
 import { 
   Calendar, 
   ShieldCheck, 
@@ -26,6 +27,22 @@ export default function FooterCTA() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.phone) return;
+
+    // Fire confetti from the button position
+    const submitter = (e.nativeEvent as any).submitter as HTMLElement | undefined;
+    if (submitter) {
+      const rect = submitter.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      confetti({
+        particleCount: 80,
+        spread: 60,
+        origin: { x: x / window.innerWidth, y: y / window.innerHeight },
+        colors: ['#3B82F6', '#60A5FA', '#FFFFFF', '#10B981']
+      });
+    } else {
+      confetti({ particleCount: 80, spread: 60, colors: ['#3B82F6', '#60A5FA', '#FFFFFF', '#10B981'] });
+    }
 
     setLoading(true);
     // Simulate API call
