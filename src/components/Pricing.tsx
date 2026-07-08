@@ -5,7 +5,7 @@ import { Check, Sparkles } from "lucide-react";
 
 export default function Pricing() {
   const [employees, setEmployees] = useState(10);
-  
+
   const services = [
     { id: "core", name: "Core HR", pricePerEmployee: 10 },
     { id: "payroll", name: "Payroll", pricePerEmployee: 10 },
@@ -38,7 +38,7 @@ export default function Pricing() {
       <div className="absolute top-48 -right-48 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-0">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/5 border border-primary/10 px-3 py-1 rounded-full mb-4 inline-block">
@@ -48,18 +48,18 @@ export default function Pricing() {
             Pricing tailored to your needs
           </h2>
           <p className="text-lg text-text-muted">
-            An all-in-one platform for HR, Payroll, and Finance. Start with Core, add more as you grow. 
+            An all-in-one platform for HR, Payroll, and Finance. Start with Core, add more as you grow.
           </p>
         </div>
 
         {/* Pricing Calculator */}
         <div className="bg-card border border-border-muted rounded-3xl shadow-2xl p-6 md:p-10 mb-16 backdrop-blur-sm">
-          
+
           <div className="flex flex-col lg:flex-row gap-12">
-            
+
             {/* Left Column: Configuration */}
             <div className="flex-1 space-y-12">
-              
+
               {/* Employee Slider */}
               <div>
                 <div className="flex justify-between items-center mb-6">
@@ -68,7 +68,7 @@ export default function Pricing() {
                     {employees} Employees
                   </div>
                 </div>
-                
+
                 <div className="relative pt-4 pb-8">
                   <input
                     type="range"
@@ -101,19 +101,17 @@ export default function Pricing() {
                   {services.map((service) => {
                     const isSelected = selectedServices.includes(service.id);
                     return (
-                      <div 
+                      <div
                         key={service.id}
                         onClick={() => toggleService(service.id)}
-                        className={`p-4 rounded-xl border-1 cursor-pointer transition-all duration-200 flex items-center justify-between group ${
-                          isSelected 
-                            ? "border-primary bg-primary/5 shadow-sm shadow-primary/10" 
-                            : "border-border-muted bg-background/50 hover:border-primary/50"
-                        }`}
+                        className={`p-4 rounded-xl border-1 cursor-pointer transition-all duration-200 flex items-center justify-between group ${isSelected
+                          ? "border-primary bg-primary/5 shadow-sm shadow-primary/10"
+                          : "border-border-muted bg-background/50 hover:border-primary/50"
+                          }`}
                       >
                         <div className="flex items-center gap-4">
-                          <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
-                            isSelected ? "bg-primary text-white border-primary" : "bg-transparent border-2 border-slate-300 dark:border-slate-600 group-hover:border-primary/50"
-                          }`}>
+                          <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${isSelected ? "bg-primary text-white border-primary" : "bg-transparent border-2 border-slate-300 dark:border-slate-600 group-hover:border-primary/50"
+                            }`}>
                             {isSelected && <div className="w-2.5 h-2.5 rounded-full bg-white" />}
                           </div>
                           <div>
@@ -137,19 +135,19 @@ export default function Pricing() {
                 <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
                   <Sparkles className="w-32 h-32 text-primary" />
                 </div>
-                
+
                 <div className="relative z-10">
                   <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/20 px-3 py-1 rounded-full mb-3 inline-block">
                     Your Estimate
                   </span>
                   <h3 className="text-2xl font-bold mb-1">Estimated Monthly Plan</h3>
                   <p className="text-slate-400 text-sm mb-5">Instant estimate based on your team size and selected modules.</p>
-                  
+
                   <div className="flex items-end gap-2 mb-1">
                     <span className="text-5xl font-black text-white">₹{estimatedMonthly.toLocaleString()}</span>
                     <span className="text-slate-400 font-medium mb-1">/ month</span>
                   </div>
-                  
+
                   <div className="space-y-2 mt-5 pt-4 border-t border-slate-700">
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-slate-400">Rate per employee</span>
@@ -166,12 +164,12 @@ export default function Pricing() {
                   </div>
 
                   <div className="mt-5 pt-4 border-t border-slate-700 grid grid-cols-2 gap-y-3 gap-x-2">
-                    {selectedServices.map(id => {
-                      const service = services.find(s => s.id === id);
+                    {services.map(service => {
+                      const isSelected = selectedServices.includes(service.id);
                       return (
-                        <div key={id} className="flex items-center gap-2 text-sm text-slate-300">
-                          <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                          <span className="truncate">{service?.name}</span>
+                        <div key={service.id} className={`flex items-center gap-2 text-sm transition-opacity duration-200 ${isSelected ? "text-slate-300" : "text-slate-600 opacity-50"}`}>
+                          <Check className={`w-4 h-4 shrink-0 transition-colors duration-200 ${isSelected ? "text-emerald-400" : "text-slate-700"}`} />
+                          <span className="truncate">{service.name}</span>
                         </div>
                       );
                     })}
@@ -183,7 +181,7 @@ export default function Pricing() {
                 </div>
               </div>
             </div>
-            
+
           </div>
         </div>
 

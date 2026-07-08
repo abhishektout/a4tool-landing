@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { 
   XCircle, 
   CheckCircle2, 
@@ -195,15 +195,86 @@ const SOLUTIONS: SolvePair[] = [
   }
 ];
 
+/* ── Stagger + spring animation variants ── */
+const selectorContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const selectorItemVariants = {
+  hidden: { opacity: 0, x: -40, scale: 0.92 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    transition: {
+      type: "spring",
+      stiffness: 260,
+      damping: 20,
+      mass: 0.8,
+    },
+  },
+};
+
+const panelEntranceVariants = {
+  hidden: { opacity: 0, y: 30, scale: 0.96 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      type: "spring",
+      stiffness: 200,
+      damping: 22,
+      mass: 1,
+      delay: 0.35,
+    },
+  },
+};
+
+const contentSpring = {
+  type: "spring" as const,
+  stiffness: 300,
+  damping: 24,
+  mass: 0.7,
+};
+
+const detailStaggerContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.07,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const detailItemVariants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: contentSpring,
+  },
+};
+
 export default function Solves() {
   const [activeIdx, setActiveIdx] = useState(0);
   const activeSolve = SOLUTIONS[activeIdx];
   const ActiveIcon = activeSolve.icon;
   const ActiveUi = activeSolve.uiMockup;
 
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
+
   return (
     <section id="solutions" className="py-8 md:py-12 bg-background border-b border-border-muted overflow-hidden transition-colors duration-250">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         
         {/* Header */}
         <div className="max-w-3xl mb-16">
@@ -221,73 +292,122 @@ export default function Solves() {
         {/* Tab-driven Problem/Solution Board */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* LEFT: Selector Column */}
-          <div className="lg:col-span-4 space-y-3">
+          {/* LEFT: Selector Column — staggered scroll entrance */}
+          <motion.div
+            className="lg:col-span-4 space-y-3"
+            variants={selectorContainerVariants}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+          >
             {SOLUTIONS.map((solve, idx) => {
               const Icon = solve.icon;
               const isActive = idx === activeIdx;
 
               return (
-                <button
+                <motion.button
                   key={solve.id}
+                  variants={selectorItemVariants}
+                  whileHover={{ scale: 1.02, x: 4 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={() => setActiveIdx(idx)}
-                  className={`w-full text-left p-4 rounded-xl border transition-all flex items-center justify-between cursor-pointer ${
+                  className={`w-full text-left p-4 rounded-xl border transition-colors flex items-center justify-between cursor-pointer ${
                     isActive 
                       ? "border-primary bg-[var(--card-active)] text-foreground shadow-md"
                       : "border-border-muted bg-card hover:bg-background text-text-muted hover:text-foreground"
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`p-2 rounded-lg ${isActive ? "bg-primary text-white" : "bg-background border border-border-muted text-text-muted"}`}>
+                    <motion.div
+                      className={`p-2 rounded-lg ${isActive ? "bg-primary text-white" : "bg-background border border-border-muted text-text-muted"}`}
+                      animate={isActive ? { rotate: [0, -8, 8, 0] } : { rotate: 0 }}
+                      transition={isActive ? { type: "tween", duration: 0.4, ease: "easeInOut" } : { type: "spring", stiffness: 400, damping: 12 }}
+                    >
                       <Icon className="w-4 h-4" />
-                    </div>
+                    </motion.div>
                     <span className="text-sm font-bold">{solve.title}</span>
                   </div>
-                  <ChevronRight className={`w-4 h-4 transition-transform ${isActive ? "text-primary translate-x-1" : "opacity-40"}`} />
-                </button>
+                  <motion.div
+                    animate={isActive ? { x: 4, opacity: 1 } : { x: 0, opacity: 0.4 }}
+                    transition={contentSpring}
+                  >
+                    <ChevronRight className={`w-4 h-4 ${isActive ? "text-primary" : ""}`} />
+                  </motion.div>
+                </motion.button>
               );
             })}
-          </div>
+          </motion.div>
 
-          {/* RIGHT: Detailed Comparison and Visual Component */}
-          <div className="lg:col-span-8 border border-border-muted rounded-2xl p-6 md:p-8 bg-card grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch min-h-[420px]">
+          {/* RIGHT: Detailed Comparison and Visual Component — spring entrance */}
+          <motion.div
+            className="lg:col-span-8 border border-border-muted rounded-2xl p-6 md:p-8 bg-card grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch min-h-[420px]"
+            variants={panelEntranceVariants}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+          >
             
-            {/* Context Info */}
-            <div className="flex flex-col justify-between">
-              <div className="space-y-6">
-                {/* Heading */}
-                <div className="flex items-center gap-2">
-                  <ActiveIcon className="w-5 h-5 text-primary" />
-                  <span className="text-xs font-bold text-text-muted uppercase tracking-widest">{activeSolve.title} Comparison</span>
+            {/* Context Info — staggered detail sections on tab switch */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSolve.id + "-info"}
+                className="flex flex-col justify-between"
+                variants={detailStaggerContainer}
+                initial="hidden"
+                animate="visible"
+                exit="hidden"
+              >
+                <div className="space-y-6">
+                  {/* Heading */}
+                  <motion.div className="flex items-center gap-2" variants={detailItemVariants}>
+                    <motion.div
+                      key={activeSolve.id + "-icon"}
+                      initial={{ rotate: -90, scale: 0.5, opacity: 0 }}
+                      animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                      transition={{ type: "spring", stiffness: 350, damping: 15 }}
+                    >
+                      <ActiveIcon className="w-5 h-5 text-primary" />
+                    </motion.div>
+                    <span className="text-xs font-bold text-text-muted uppercase tracking-widest">{activeSolve.title} Comparison</span>
+                  </motion.div>
+
+                  {/* Problem Section */}
+                  <motion.div className="space-y-2" variants={detailItemVariants}>
+                    <div className="flex items-center gap-1.5 text-red-500 font-bold text-xs uppercase tracking-wide">
+                      <XCircle className="w-4 h-4 text-red-500" />
+                      <span>The Legacy Pain Point</span>
+                    </div>
+                    <h4 className="text-sm font-bold text-foreground">{activeSolve.problemTitle}</h4>
+                    <p className="text-xs md:text-sm text-text-muted leading-relaxed">{activeSolve.problemDesc}</p>
+                  </motion.div>
+
+                  {/* Solution Section */}
+                  <motion.div className="space-y-2" variants={detailItemVariants}>
+                    <div className="flex items-center gap-1.5 text-emerald-500 font-bold text-xs uppercase tracking-wide">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                      <span>The A4Tool Resolution</span>
+                    </div>
+                    <h4 className="text-sm font-bold text-foreground">{activeSolve.solutionTitle}</h4>
+                    <p className="text-xs md:text-sm text-text-muted leading-relaxed">{activeSolve.solutionDesc}</p>
+                  </motion.div>
                 </div>
 
-                {/* Problem Section */}
-                <div className="space-y-2">
-                  <div className="flex items-center gap-1.5 text-red-500 font-bold text-xs uppercase tracking-wide">
-                    <XCircle className="w-4 h-4 text-red-500" />
-                    <span>The Legacy Pain Point</span>
-                  </div>
-                  <h4 className="text-sm font-bold text-foreground">{activeSolve.problemTitle}</h4>
-                  <p className="text-xs md:text-sm text-text-muted leading-relaxed">{activeSolve.problemDesc}</p>
-                </div>
-
-                {/* Solution Section */}
-                <div className="space-y-2">
-                  <div className="flex items-center gap-1.5 text-emerald-500 font-bold text-xs uppercase tracking-wide">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    <span>The A4Tool Resolution</span>
-                  </div>
-                  <h4 className="text-sm font-bold text-foreground">{activeSolve.solutionTitle}</h4>
-                  <p className="text-xs md:text-sm text-text-muted leading-relaxed">{activeSolve.solutionDesc}</p>
-                </div>
-              </div>
-
-              {/* Outcomes Indicator */}
-              <div className="mt-8 pt-4 border-t border-border-muted flex items-center gap-4">
-                <span className="text-3xl font-black text-foreground">{activeSolve.outcomeMetric}</span>
-                <span className="text-xs text-text-muted font-bold leading-tight">{activeSolve.outcomeLabel}</span>
-              </div>
-            </div>
+                {/* Outcomes Indicator */}
+                <motion.div
+                  className="mt-8 pt-4 border-t border-border-muted flex items-center gap-4"
+                  variants={detailItemVariants}
+                >
+                  <motion.span
+                    className="text-3xl font-black text-foreground"
+                    key={activeSolve.outcomeMetric}
+                    initial={{ scale: 0.6, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 14, delay: 0.15 }}
+                  >
+                    {activeSolve.outcomeMetric}
+                  </motion.span>
+                  <span className="text-xs text-text-muted font-bold leading-tight">{activeSolve.outcomeLabel}</span>
+                </motion.div>
+              </motion.div>
+            </AnimatePresence>
 
             {/* Simulated Live UI Card */}
             <div className="border border-border-muted rounded-xl bg-background p-5 shadow-xs flex flex-col justify-between min-h-[280px]">
@@ -300,10 +420,10 @@ export default function Solves() {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeSolve.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2 }}
+                    initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -12, scale: 0.97 }}
+                    transition={contentSpring}
                   >
                     <ActiveUi />
                   </motion.div>
@@ -321,7 +441,7 @@ export default function Solves() {
               </div>
             </div>
 
-          </div>
+          </motion.div>
 
         </div>
 

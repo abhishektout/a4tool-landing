@@ -127,54 +127,95 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
         </div>
 
         {/* Challenge Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style={{ perspective: "1000px" }}>
           {displayedChallenges.map((item, index) => {
             const isRelevant = activeSelections.includes("complete") || activeSelections.includes(item.category);
             const Icon = item.icon;
+            const col = index % 3;
+            const initX = col === 0 ? -50 : col === 2 ? 50 : 0;
+            const initY = col === 1 ? -40 : 40;
+            const initRotate = col === 0 ? -4 : col === 2 ? 4 : 0;
 
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
+                initial={{ opacity: 0, x: initX, y: initY, scale: 0.88, rotate: initRotate }}
+                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ type: "spring", stiffness: 220, damping: 22, delay: index * 0.08 }}
               >
                 <CustomShapeCard isRelevant={isRelevant} className="h-full">
                   {isRelevant && (
-                    <div className="absolute top-0 right-0 bg-[#0183FF] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-bl-lg rounded-tr-[20px] flex items-center gap-1.5 shadow-sm z-30">
+                    <motion.div
+                      initial={{ opacity: 0, x: 20, scale: 0.8 }}
+                      whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.2 + index * 0.08 }}
+                      className="absolute top-0 right-0 bg-[#0183FF] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-bl-lg rounded-tr-[20px] flex items-center gap-1.5 shadow-sm z-30"
+                    >
                       <Sparkles className="w-3 h-3" />
                       <span>Your Priority</span>
-                    </div>
+                    </motion.div>
                   )}
 
                   <div className="flex-grow">
                     <div className="flex items-center gap-3 mb-5">
-                      <div className={`p-2.5 rounded-xl border ${isRelevant ? "bg-red-500/10 border-red-500/10 text-red-500" : "bg-background border-border-muted text-text-muted"
-                        }`}>
+                      <motion.div
+                        initial={{ scale: 0, rotate: -90 }}
+                        whileInView={{ scale: 1, rotate: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ type: "spring", stiffness: 400, damping: 15, delay: 0.15 + index * 0.08 }}
+                        className={`p-2.5 rounded-xl border ${isRelevant ? "bg-red-500/10 border-red-500/10 text-red-500" : "bg-background border-border-muted text-text-muted"}`}
+                      >
                         <Icon className="w-6 h-6 stroke-[1.5]" />
-                      </div>
-                      <h3 className="font-extrabold text-lg leading-tight transition-colors duration-500" style={{ color: 'var(--card-text-primary)' }}>
+                      </motion.div>
+                      <motion.h3
+                        initial={{ opacity: 0, x: -15 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ type: "spring", stiffness: 250, damping: 20, delay: 0.2 + index * 0.08 }}
+                        className="font-extrabold text-lg leading-tight transition-colors duration-500"
+                        style={{ color: 'var(--card-text-primary)' }}
+                      >
                         {item.title}
-                      </h3>
+                      </motion.h3>
                     </div>
 
-                    <p className="text-[13px] md:text-sm leading-relaxed mb-5 transition-colors duration-500" style={{ color: 'var(--card-text-secondary)' }}>
+                    <motion.p
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.25 + index * 0.08 }}
+                      className="text-[13px] md:text-sm leading-relaxed mb-5 transition-colors duration-500"
+                      style={{ color: 'var(--card-text-secondary)' }}
+                    >
                       <strong className="font-bold block mb-1 transition-colors duration-500" style={{ color: 'var(--card-text-primary)' }}>The Context:</strong>
                       {item.context}
-                    </p>
+                    </motion.p>
 
-                    <p className="text-[13px] md:text-sm leading-relaxed mb-5 border-l-[1.5px] border-black/10 dark:border-white/20 pl-3 transition-colors duration-500" style={{ color: 'var(--card-text-secondary)' }}>
+                    <motion.p
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.3 + index * 0.08 }}
+                      className="text-[13px] md:text-sm leading-relaxed mb-5 border-l-[1.5px] border-black/10 dark:border-white/20 pl-3 transition-colors duration-500"
+                      style={{ color: 'var(--card-text-secondary)' }}
+                    >
                       <strong className="font-bold block mb-1 transition-colors duration-500" style={{ color: 'var(--card-text-primary)' }}>The Impact:</strong>
                       {item.consequence}
-                    </p>
+                    </motion.p>
                   </div>
 
-                  <div className={`mt-2 p-3.5 rounded-xl text-[13px] font-medium leading-relaxed mr-12 sm:mr-16 ${isRelevant ? "bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/10" : "bg-background border-border-muted text-text-muted"
-                    }`}>
+                  <motion.div
+                    initial={{ opacity: 0, y: 15, scale: 0.95 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.35 + index * 0.08 }}
+                    className={`mt-2 p-3.5 rounded-xl text-[13px] font-medium leading-relaxed mr-12 sm:mr-16 ${isRelevant ? "bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/10" : "bg-background border-border-muted text-text-muted"}`}
+                  >
                     <strong className="text-red-600 dark:text-red-400 font-black block uppercase tracking-wider text-[10px] mb-1">Business Penalty:</strong>
                     {item.penalty}
-                  </div>
+                  </motion.div>
                 </CustomShapeCard>
               </motion.div>
             );
@@ -183,25 +224,37 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
 
         {/* Narrative Box */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          initial={{ opacity: 0, x: -40, filter: "blur(6px)" }}
+          whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ type: "spring", stiffness: 180, damping: 22, delay: 0.1 }}
           className="mt-12 p-6 md:p-8 rounded-2xl border border-border-muted bg-card shadow-sm flex flex-col md:flex-row items-center gap-6"
         >
-          <div className="p-4 rounded-xl bg-foreground text-background shrink-0 text-center md:text-left min-w-[150px]">
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.25 }}
+            className="p-4 rounded-xl bg-foreground text-background shrink-0 text-center md:text-left min-w-[150px]"
+          >
             <span className="text-[10px] font-extrabold tracking-widest opacity-80 uppercase block">Case Study Snippet</span>
             <div className="text-3xl font-black mt-1 text-primary">14 Days</div>
             <div className="text-xs opacity-85 mt-0.5">To Audit Compliance manually</div>
-          </div>
-          <div className="flex-1">
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.35 }}
+            className="flex-1"
+          >
             <h4 className="text-base font-bold text-foreground mb-1">
               &quot;We realized our compliance risk was a ticking time bomb.&quot;
             </h4>
             <p className="text-sm text-text-muted leading-relaxed">
               When standard audits hit a 300-employee manufacturing unit in Chennai, inconsistencies in overtime payouts and statutory PF declarations resulted in massive retrospective penalties. Fragmented systems made checking audits difficult. A4Tool was built to solve this exact vulnerability.
             </p>
-          </div>
+          </motion.div>
         </motion.div>
 
       </div>

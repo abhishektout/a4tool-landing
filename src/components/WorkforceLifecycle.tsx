@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { 
   UserPlus, 
   Laptop, 
@@ -64,17 +64,42 @@ const LIFECYCLE_STEPS: LifecycleStep[] = [
   }
 ];
 
+/* ── Animation variants ── */
+const staggerContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
+};
+const staggerItem = {
+  hidden: { opacity: 0, x: -30, scale: 0.93 },
+  visible: { opacity: 1, x: 0, scale: 1, transition: { type: "spring", stiffness: 260, damping: 20, mass: 0.8 } },
+};
+const panelVariants = {
+  hidden: { opacity: 0, y: 30, scale: 0.96 },
+  visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 200, damping: 22, delay: 0.3 } },
+};
+const contentSpring = { type: "spring" as const, stiffness: 300, damping: 24, mass: 0.7 };
+const detailStagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
+};
+const detailItem = {
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0, transition: contentSpring },
+};
+
 export default function WorkforceLifecycle() {
   const [activeStep, setActiveStep] = useState(1);
   const currentStep = LIFECYCLE_STEPS.find(s => s.id === activeStep) || LIFECYCLE_STEPS[0];
   const StepIcon = currentStep.icon;
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
 
   return (
     <section className="py-8 md:py-12 bg-background relative overflow-hidden border-b border-border-muted transition-colors duration-250">
       {/* Background visual indicators */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={sectionRef}>
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -90,17 +115,25 @@ export default function WorkforceLifecycle() {
         </div>
 
         {/* Step Indicator Row */}
-        <div className="max-w-5xl mx-auto mb-12 border border-border-muted rounded-2xl bg-card p-2 md:p-3 shadow-xs">
+        <motion.div
+          className="max-w-5xl mx-auto mb-12 border border-border-muted rounded-2xl bg-card p-2 md:p-3 shadow-xs"
+          variants={staggerContainer}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+        >
           <div className="flex flex-col md:flex-row items-stretch justify-between gap-1 md:gap-2">
             {LIFECYCLE_STEPS.map((step) => {
               const Icon = step.icon;
               const isActive = step.id === activeStep;
               
               return (
-                <button
+                <motion.button
                   key={step.id}
+                  variants={staggerItem}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => setActiveStep(step.id)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-left text-xs md:text-sm font-bold transition-all relative ${
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-left text-xs md:text-sm font-bold transition-colors relative ${
                     isActive 
                       ? "bg-primary text-white shadow-md shadow-primary/10" 
                       : "hover:bg-background text-text-muted hover:text-foreground"
@@ -112,53 +145,80 @@ export default function WorkforceLifecycle() {
                     <motion.div 
                       layoutId="activeIndicator"
                       className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-primary rounded-full hidden md:block"
+                      transition={contentSpring}
                     />
                   )}
-                </button>
+                </motion.button>
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* Detailed Lifecycle Visualization Board */}
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Left panel: Description & database triggers */}
-          <div className="lg:col-span-7 border border-border-muted rounded-2xl p-6 md:p-8 bg-card flex flex-col justify-between shadow-xs">
-            <div className="space-y-6">
-              <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wide">
-                <StepIcon className="w-5 h-5" />
-                <span>Stage {currentStep.id}: {currentStep.actionTitle}</span>
-              </div>
-              
-              <h3 className="text-xl font-bold text-foreground">
-                {currentStep.actionTitle} in Actions
-              </h3>
-              
-              <p className="text-sm md:text-base text-text-muted leading-relaxed">
-                {currentStep.actionDesc}
-              </p>
+          <motion.div
+            className="lg:col-span-7 border border-border-muted rounded-2xl p-6 md:p-8 bg-card flex flex-col justify-between shadow-xs min-h-[420px]"
+            variants={panelVariants}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+          >
+            <AnimatePresence mode="popLayout">
+              <motion.div
+                key={currentStep.id + "-left"}
+                className="space-y-6"
+                variants={detailStagger}
+                initial="hidden"
+                animate="visible"
+                exit="hidden"
+              >
+                <motion.div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wide" variants={detailItem}>
+                  <motion.div
+                    key={currentStep.id + "-icon"}
+                    initial={{ rotate: -90, scale: 0.5, opacity: 0 }}
+                    animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 350, damping: 15 }}
+                  >
+                    <StepIcon className="w-5 h-5" />
+                  </motion.div>
+                  <span>Stage {currentStep.id}: {currentStep.actionTitle}</span>
+                </motion.div>
+                
+                <motion.h3 className="text-xl font-bold text-foreground" variants={detailItem}>
+                  {currentStep.actionTitle} in Actions
+                </motion.h3>
+                
+                <motion.p className="text-sm md:text-base text-text-muted leading-relaxed" variants={detailItem}>
+                  {currentStep.actionDesc}
+                </motion.p>
 
-              {/* Database Logs Console Mockup */}
-              <div className="bg-slate-950 rounded-xl p-4 font-mono text-[11px] text-slate-400 space-y-1.5 border border-slate-900 shadow-inner">
-                <div className="flex items-center justify-between text-slate-600 border-b border-slate-900 pb-1.5 mb-2">
-                  <span className="flex items-center gap-1"><Database className="w-3 h-3" /> Ledger Event Log</span>
-                  <span className="text-[9px] uppercase font-bold text-emerald-500">Live Commit</span>
-                </div>
-                <div className="text-blue-400 font-bold">// Triggering database ledger cascade...</div>
-                <div className="text-slate-200 overflow-x-auto whitespace-pre-wrap">{currentStep.dbTrigger}</div>
-                <div className="text-slate-600">Event status: 200 OK (0.04ms)</div>
-              </div>
-            </div>
+                {/* Database Logs Console Mockup */}
+                <motion.div className="bg-slate-950 rounded-xl p-4 font-mono text-[11px] text-slate-400 space-y-1.5 border border-slate-900 shadow-inner" variants={detailItem}>
+                  <div className="flex items-center justify-between text-slate-600 border-b border-slate-900 pb-1.5 mb-2">
+                    <span className="flex items-center gap-1"><Database className="w-3 h-3" /> Ledger Event Log</span>
+                    <span className="text-[9px] uppercase font-bold text-emerald-500">Live Commit</span>
+                  </div>
+                  <div className="text-blue-400 font-bold">// Triggering database ledger cascade...</div>
+                  <div className="text-slate-200 overflow-x-auto whitespace-pre-wrap">{currentStep.dbTrigger}</div>
+                  <div className="text-slate-600">Event status: 200 OK (0.04ms)</div>
+                </motion.div>
+              </motion.div>
+            </AnimatePresence>
 
-            <div className="mt-8 pt-4 border-t border-border-muted flex items-start gap-2.5 text-xs text-text-muted">
+            <motion.div className="mt-8 pt-4 border-t border-border-muted flex items-start gap-2.5 text-xs text-text-muted" variants={detailItem}>
               <FileCheck className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
               <span className="font-semibold text-foreground">{currentStep.alertText}</span>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Right panel: compliance ledger output and simulator */}
-          <div className="lg:col-span-5 border border-border-muted rounded-2xl p-6 bg-card flex flex-col justify-between shadow-xs relative overflow-hidden">
+          <motion.div
+            className="lg:col-span-5 border border-border-muted rounded-2xl p-6 bg-card flex flex-col justify-between shadow-xs relative overflow-hidden"
+            variants={{ hidden: { opacity: 0, y: 30, scale: 0.96 }, visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 200, damping: 22, delay: 0.45 } } }}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+          >
             <div className="space-y-4">
               <div className="flex items-center justify-between pb-2 border-b border-border-muted">
                 <span className="text-xs font-bold text-text-muted uppercase">Statutory Monitor</span>
@@ -168,13 +228,13 @@ export default function WorkforceLifecycle() {
               </div>
 
               {/* Simulated UI details for each state */}
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="popLayout">
                 <motion.div
                   key={activeStep}
-                  initial={{ opacity: 0, x: 15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -15 }}
-                  transition={{ duration: 0.2 }}
+                  initial={{ opacity: 0, x: 18, scale: 0.97 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: -12, scale: 0.97 }}
+                  transition={contentSpring}
                   className="space-y-4"
                 >
                   {activeStep === 1 && (
@@ -265,7 +325,7 @@ export default function WorkforceLifecycle() {
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
-          </div>
+          </motion.div>
 
         </div>
 

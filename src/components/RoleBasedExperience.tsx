@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Building2, 
@@ -207,28 +207,44 @@ const getWidgetIcon = (name: string) => {
   return map[name] || FileText;
 };
 
+const TIMER_DURATION = 10000;
+
 export default function RoleBasedExperience() {
   const [activeRole, setActiveRole] = useState<RoleId>("organization");
-  const [progressKey, setProgressKey] = useState(0);
+  const [timerKey, setTimerKey] = useState(0);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const dashboardRef = useRef<HTMLDivElement>(null);
 
+  // Auto-advance timer
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveRole(current => {
-        const currentIndex = ROLES.findIndex(r => r.id === current);
-        const nextIndex = (currentIndex + 1) % ROLES.length;
-        return ROLES[nextIndex].id;
+        const idx = ROLES.findIndex(r => r.id === current);
+        return ROLES[(idx + 1) % ROLES.length].id;
       });
-      setProgressKey(prev => prev + 1);
-    }, 20000);
+      setTimerKey(k => k + 1);
+    }, TIMER_DURATION);
     return () => clearInterval(timer);
-  }, [activeRole, progressKey]);
+  }, [timerKey]);
 
   const handleManualSelect = (id: RoleId) => {
     if (activeRole !== id) {
       setActiveRole(id);
-      setProgressKey(prev => prev + 1);
+      setTimerKey(k => k + 1); // reset timer
     }
   };
+
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
+    if (!dashboardRef.current) return;
+    const rect = dashboardRef.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -6;
+    setTilt({ x, y });
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    setTilt({ x: 0, y: 0 });
+  }, []);
 
   const activeData = ROLES.find(r => r.id === activeRole) || ROLES[0];
 
@@ -248,8 +264,8 @@ export default function RoleBasedExperience() {
         </div>
 
         {/* Role Selector */}
-        <div className="flex overflow-x-auto md:overflow-visible pb-6 md:pb-0 mb-16 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-hide">
-          <div className="flex justify-start md:justify-center gap-6 min-w-max md:min-w-0 mx-auto px-4 md:px-0">
+        <div className="flex overflow-x-auto md:overflow-visible pb-6 md:pb-0 mb-16 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-hide relative">
+          <div className="flex justify-start md:justify-center gap-4 min-w-max md:min-w-0 mx-auto px-4 md:px-0">
             {ROLES.map((role) => {
               const isActive = activeRole === role.id;
               const Icon = role.icon;
@@ -257,34 +273,53 @@ export default function RoleBasedExperience() {
                 <button
                   key={role.id}
                   onClick={() => handleManualSelect(role.id)}
-                  className={`relative overflow-hidden flex flex-col items-center justify-center gap-5 w-[140px] h-[160px] rounded-[16px] transition-all duration-300 border-2 ${
+                  className={`relative flex flex-col items-center justify-center gap-3 w-[130px] h-[140px] rounded-2xl transition-all duration-200 outline-none cursor-pointer ${
                     isActive 
-                      ? "border-primary shadow-md scale-[1.02]" 
-                      : "border-border-muted bg-bg-card hover:border-primary/50"
+                      ? "text-primary" 
+                      : "border border-border-muted bg-bg-card hover:bg-primary/5 text-text-muted"
                   }`}
                 >
-                  {/* Animated Loader Background */}
+                  {/* Gliding active pill */}
                   {isActive && (
                     <motion.div
-                      key={`progress-${role.id}-${progressKey}`}
-                      initial={{ width: "0%" }}
-                      animate={{ width: "100%" }}
-                      transition={{ duration: 20, ease: "linear" }}
-                      className="absolute left-0 top-0 bottom-0 bg-primary/10 z-0" 
+                      layoutId="activeRolePill"
+                      className="absolute inset-0 bg-primary/[0.07] border-2 border-primary rounded-2xl z-0"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
                   
-                  <div className="relative z-10 flex flex-col items-center gap-4">
-                    <div className={`transition-colors duration-300 ${
-                      isActive 
-                        ? "text-foreground" 
-                        : "text-text-muted"
-                    }`}>
-                      <Icon className="w-12 h-12" strokeWidth={1.5} />
-                    </div>
-                    <span className={`font-bold text-sm tracking-wide transition-colors duration-300 ${
-                      isActive ? "text-primary" : "text-text-muted"
-                    }`}>
+                  <div className="relative z-10 flex flex-col items-center gap-3">
+                    <motion.div 
+                      animate={{ scale: isActive ? 1.15 : 1 }}
+                      transition={{ type: "spring", stiffness: 500, damping: 12 }}
+                      className="relative"
+                    >
+                      {/* Circular progress ring */}
+                      {isActive && (
+                        <svg
+                          key={`ring-${role.id}-${timerKey}`}
+                          className="absolute -inset-2 w-[calc(100%+16px)] h-[calc(100%+16px)]"
+                          viewBox="0 0 48 48"
+                        >
+                          {/* Background track */}
+                          <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary/15" />
+                          {/* Animated progress */}
+                          <circle
+                            cx="24" cy="24" r="21"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            className="text-primary animate-ring-progress"
+                            strokeDasharray="132"
+                            strokeDashoffset="132"
+                            transform="rotate(-90 24 24)"
+                          />
+                        </svg>
+                      )}
+                      <Icon className="w-9 h-9" strokeWidth={isActive ? 2.2 : 1.5} />
+                    </motion.div>
+                    <span className="font-semibold text-xs tracking-wide uppercase">
                       {role.name}
                     </span>
                   </div>
@@ -298,31 +333,37 @@ export default function RoleBasedExperience() {
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Card: Comparison */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
+          <div className="lg:col-span-5 flex flex-col gap-6" style={{ perspective: "800px" }}>
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeRole + "-comparison"}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.4 }}
+                initial={{ opacity: 0, rotateY: -15, x: -40 }}
+                animate={{ opacity: 1, rotateY: 0, x: 0 }}
+                exit={{ opacity: 0, rotateY: 15, x: 40 }}
+                transition={{ type: "spring", stiffness: 200, damping: 22 }}
                 className="flex flex-col gap-6"
+                style={{ transformStyle: "preserve-3d" }}
               >
                 {/* Without Card */}
                 <div className="bg-red-50/80 dark:bg-red-950/20 backdrop-blur-md rounded-[20px] p-6 shadow-sm border border-red-200/60 dark:border-red-900/40">
                   <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/50 flex items-center justify-center text-red-600 dark:text-red-400">
+                    <motion.div 
+                      initial={{ scale: 0, rotate: -180 }}
+                      animate={{ scale: 1, rotate: 0 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 15, delay: 0.1 }}
+                      className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/50 flex items-center justify-center text-red-600 dark:text-red-400"
+                    >
                       <XCircle className="w-5 h-5" />
-                    </div>
+                    </motion.div>
                     <h3 className="text-xl font-bold text-red-900 dark:text-red-100">Without A4Tool</h3>
                   </div>
-                  <ul className="space-y-4">
+                  <ul className="space-y-3">
                     {activeData.without.map((item, idx) => (
                       <motion.li 
                         key={idx}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.1, duration: 0.3 }}
+                        initial={{ opacity: 0, x: -30, filter: "blur(4px)" }}
+                        animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                        transition={{ type: "spring", stiffness: 250, damping: 20, delay: 0.15 + idx * 0.08 }}
                         className="flex items-start gap-3 text-red-800/80 dark:text-red-200/80 font-medium"
                       >
                         <XCircle className="w-5 h-5 mt-0.5 shrink-0 text-red-500/70" />
@@ -333,22 +374,32 @@ export default function RoleBasedExperience() {
                 </div>
 
                 {/* With Card */}
-                <div className="bg-green-50/80 dark:bg-green-950/20 backdrop-blur-md rounded-[20px] p-6 shadow-xl border border-green-200 dark:border-green-900/40 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+                <motion.div 
+                  initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.2 }}
+                  className="bg-green-50/80 dark:bg-green-950/20 backdrop-blur-md rounded-[20px] p-6 shadow-xl border border-green-200 dark:border-green-900/40 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300"
+                >
                   <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="relative z-10">
                     <div className="flex items-center gap-3 mb-5">
-                      <div className="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/50 flex items-center justify-center text-green-600 dark:text-green-400">
+                      <motion.div
+                        initial={{ scale: 0, rotate: 180 }}
+                        animate={{ scale: 1, rotate: 0 }}
+                        transition={{ type: "spring", stiffness: 300, damping: 15, delay: 0.3 }}
+                        className="w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/50 flex items-center justify-center text-green-600 dark:text-green-400"
+                      >
                         <CheckCircle2 className="w-5 h-5" />
-                      </div>
+                      </motion.div>
                       <h3 className="text-xl font-bold text-green-900 dark:text-green-100">With A4Tool</h3>
                     </div>
-                    <ul className="space-y-4">
+                    <ul className="space-y-3">
                       {activeData.with.map((item, idx) => (
                         <motion.li 
                           key={idx}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: idx * 0.1 + 0.2, duration: 0.3 }}
+                          initial={{ opacity: 0, x: -30, filter: "blur(4px)" }}
+                          animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                          transition={{ type: "spring", stiffness: 250, damping: 20, delay: 0.35 + idx * 0.08 }}
                           className="flex items-start gap-3 text-green-800 dark:text-green-200 font-semibold"
                         >
                           <CheckCircle2 className="w-5 h-5 mt-0.5 shrink-0 text-green-600 dark:text-green-400" />
@@ -357,21 +408,28 @@ export default function RoleBasedExperience() {
                       ))}
                     </ul>
                   </div>
-                </div>
+                </motion.div>
               </motion.div>
             </AnimatePresence>
           </div>
 
           {/* Right Card: Browser Dashboard Preview */}
-          <div className="lg:col-span-7 h-full">
+          <div className="lg:col-span-7 h-full" style={{ perspective: "1200px" }}>
             <AnimatePresence mode="wait">
               <motion.div
+                ref={dashboardRef}
+                onMouseMove={handleMouseMove}
+                onMouseLeave={handleMouseLeave}
                 key={activeRole + "-dashboard"}
-                initial={{ opacity: 0, scale: 0.98, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98, y: -10 }}
-                transition={{ duration: 0.4 }}
+                initial={{ opacity: 0, rotateY: 10, scale: 0.92 }}
+                animate={{ 
+                  opacity: 1, rotateY: tilt.x, rotateX: tilt.y, scale: 1,
+                  transition: { rotateY: { type: "spring", stiffness: 150, damping: 20 }, rotateX: { type: "spring", stiffness: 150, damping: 20 }, opacity: { duration: 0.3 }, scale: { type: "spring", stiffness: 200, damping: 20 } }
+                }}
+                exit={{ opacity: 0, rotateY: -10, scale: 0.92 }}
+                transition={{ type: "spring", stiffness: 200, damping: 22 }}
                 className="h-full bg-bg-card rounded-[20px] dashboard-shadow border border-border-muted overflow-hidden flex flex-col"
+                style={{ transformStyle: "preserve-3d" }}
               >
                 {/* Browser Top Bar */}
                 <div className="px-4 py-3 border-b border-border-muted flex items-center gap-4 bg-background">
@@ -407,44 +465,53 @@ export default function RoleBasedExperience() {
 
                   {/* Dashboard Content */}
                   <div className="p-6 flex-1 flex flex-col gap-6 overflow-hidden relative">
-                    {/* Floating notification simulation */}
+                    {/* Floating notification - slides from top-right corner with bounce */}
                     <motion.div 
-                      initial={{ opacity: 0, y: -20, x: 20 }}
-                      animate={{ opacity: 1, y: 0, x: 0 }}
-                      transition={{ delay: 0.5, duration: 0.5, type: "spring" }}
-                      className="absolute top-6 right-6 bg-bg-card shadow-xl border border-border-muted rounded-lg p-3 flex items-center gap-3 z-10"
+                      initial={{ opacity: 0, x: 60, y: -20 }}
+                      animate={{ opacity: 1, x: 0, y: 0 }}
+                      transition={{ type: "spring", stiffness: 200, damping: 12, delay: 0.7 }}
+                      className="absolute top-6 right-6 bg-bg-card shadow-2xl shadow-primary/10 border border-border-muted rounded-lg p-3 flex items-center gap-3 z-10 backdrop-blur-md"
                     >
                       <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
                       <div className="text-xs font-medium text-text-muted">Data synced successfully</div>
                     </motion.div>
 
-                    {/* Widget Grid */}
+                    {/* Widget Grid - varied entrance directions */}
                     <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 mt-8">
                       {activeData.dashboard.widgets.map((widget, idx) => {
                         const WIcon = getWidgetIcon(widget);
+                        const col = idx % 4;
+                        const row = Math.floor(idx / 4);
+                        // Alternate entrance: even cols from left, odd from right, first row from top
+                        const initX = col % 2 === 0 ? -40 : 40;
+                        const initY = row === 0 ? -30 : 30;
                         return (
                           <motion.div 
                             key={idx}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 + (idx * 0.05), duration: 0.4 }}
-                            className="bg-bg-card p-4 rounded-xl shadow-sm border border-border-muted hover:shadow-md hover:border-primary/50 transition-all cursor-pointer group"
+                            initial={{ opacity: 0, x: initX, y: initY, scale: 0.85, rotate: col % 2 === 0 ? -3 : 3 }}
+                            animate={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
+                            transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.15 + (idx * 0.07) }}
+                            className="bg-bg-card p-4 rounded-xl shadow-sm border border-border-muted hover:shadow-md hover:border-primary/50 transition-all cursor-pointer group hover:-translate-y-1"
                           >
                             <div className="flex justify-between items-start mb-4">
-                              <div className="p-2 rounded-lg bg-background group-hover:bg-primary/10 text-text-muted group-hover:text-primary transition-colors">
+                              <motion.div 
+                                initial={{ scale: 0 }}
+                                animate={{ scale: 1 }}
+                                transition={{ type: "spring", stiffness: 500, damping: 15, delay: 0.3 + (idx * 0.07) }}
+                                className="p-2 rounded-lg bg-background group-hover:bg-primary/10 text-text-muted group-hover:text-primary transition-colors"
+                              >
                                 <WIcon className="w-5 h-5" />
-                              </div>
+                              </motion.div>
                               <MoreHorizontal className="w-4 h-4 text-border-muted" />
                             </div>
                             <div>
                               <div className="text-xs text-text-muted font-medium mb-1 line-clamp-1">{widget}</div>
-                              {/* Fake Data Sparkline / Value */}
-                              <div className="h-2 w-1/2 bg-border-muted rounded-full mt-2 overflow-hidden">
+                              <div className="h-1.5 w-3/4 bg-border-muted rounded-full mt-2 overflow-hidden relative">
                                 <motion.div 
-                                  initial={{ width: 0 }}
-                                  animate={{ width: `${Math.floor(Math.random() * 60) + 40}%` }}
-                                  transition={{ delay: 0.4 + (idx * 0.1), duration: 0.8 }}
-                                  className="h-full bg-primary rounded-full"
+                                  initial={{ width: 0, opacity: 0 }}
+                                  animate={{ width: `${Math.floor(Math.random() * 60) + 40}%`, opacity: 1 }}
+                                  transition={{ type: "spring", stiffness: 80, damping: 12, delay: 0.5 + (idx * 0.1) }}
+                                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-primary-hover rounded-full"
                                 />
                               </div>
                             </div>
@@ -453,22 +520,23 @@ export default function RoleBasedExperience() {
                       })}
                     </div>
 
-                    {/* Abstract Data Area */}
+                    {/* Abstract Data Area - wave cascade bars */}
                     <motion.div 
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.6 }}
-                      className="flex-1 bg-bg-card rounded-xl shadow-sm border border-border-muted p-5 mt-2 flex flex-col"
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ type: "spring", stiffness: 180, damping: 18, delay: 0.5 }}
+                      className="flex-1 bg-bg-card rounded-xl shadow-sm border border-border-muted p-5 mt-2 flex flex-col group relative overflow-hidden"
                     >
-                      <div className="h-4 w-32 bg-border-muted rounded-md mb-6" />
-                      <div className="flex-1 flex items-end gap-2 px-2 pb-2">
+                      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div className="h-4 w-32 bg-border-muted rounded-md mb-6 relative z-10" />
+                      <div className="flex-1 flex items-end gap-2 px-2 pb-2 relative z-10">
                         {[40, 70, 45, 90, 65, 85, 60, 100, 50, 75].map((h, i) => (
                           <motion.div 
                             key={i}
-                            initial={{ height: 0 }}
-                            animate={{ height: `${h}%` }}
-                            transition={{ delay: 0.4 + (i * 0.05), duration: 0.6, type: "spring" }}
-                            className="flex-1 bg-gradient-to-t from-primary to-primary-hover rounded-t-sm opacity-20 hover:opacity-100 transition-opacity cursor-pointer"
+                            initial={{ height: "0%", scaleX: 0.5 }}
+                            animate={{ height: `${h}%`, scaleX: 1 }}
+                            transition={{ type: "spring", stiffness: 120, damping: 10, delay: 0.6 + (i * 0.06) }}
+                            className="flex-1 bg-gradient-to-t from-primary to-primary-hover rounded-t-sm opacity-30 hover:opacity-100 transition-all cursor-pointer hover:shadow-[0_0_10px_rgba(37,99,235,0.5)]"
                           />
                         ))}
                       </div>
