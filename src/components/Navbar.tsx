@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { ModuleKey } from "./Onboarding";
 import { Layers, ChevronDown, Check, Sparkles, PhoneCall, Sun, Moon } from "lucide-react";
@@ -21,6 +22,7 @@ const MODULE_OPTIONS: { key: ModuleKey; label: string }[] = [
 ];
 
 export default function Navbar({ activeSelections, onUpdateSelections, onResetOnboarding }: NavbarProps) {
+  const pathname = usePathname();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -170,11 +172,28 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
 
         {/* Center: Navigation Links */}
         <nav className="hidden lg:flex items-center gap-8">
-          <Link href="/challenges" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Challenges</Link>
-          <Link href="/solutions" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Solutions</Link>
-          <Link href="/platform" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Platform</Link>
-          <Link href="/why-a4tool" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Why A4Tool</Link>
-          <Link href="/pricing" className="text-sm font-semibold text-text-muted hover:text-foreground transition-colors">Pricing</Link>
+          {[
+            { href: "/challenges", label: "Challenges" },
+            { href: "/solutions", label: "Solutions" },
+            { href: "/platform", label: "Platform" },
+            { href: "/why-a4tool", label: "Why A4Tool" },
+            { href: "/pricing", label: "Pricing" },
+          ].map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link 
+                key={link.href}
+                href={link.href} 
+                className={`text-sm transition-colors ${
+                  isActive 
+                    ? "font-bold text-primary" 
+                    : "font-semibold text-text-muted hover:text-foreground"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Right side: CTAs */}

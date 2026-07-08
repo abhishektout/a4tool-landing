@@ -11,11 +11,11 @@ import { ModuleKey } from "@/components/Onboarding";
 export default function PlatformPage() {
   const [activeSelections, setActiveSelections] = useState<ModuleKey[]>([]);
   const [hydrated, setHydrated] = useState(false);
-  
+
   useEffect(() => {
     const saved = localStorage.getItem("a4tool_selections");
     if (saved) {
-      try { setActiveSelections(JSON.parse(saved)); } catch (e) {}
+      try { setActiveSelections(JSON.parse(saved)); } catch (e) { }
     }
     setHydrated(true);
   }, []);
@@ -35,10 +35,10 @@ export default function PlatformPage() {
 
   return (
     <div className="relative min-h-screen bg-background text-foreground antialiased selection:bg-blue-600 selection:text-white">
-      <Navbar 
-        activeSelections={activeSelections} 
-        onUpdateSelections={handleUpdateSelections} 
-        onResetOnboarding={handleResetOnboarding} 
+      <Navbar
+        activeSelections={activeSelections}
+        onUpdateSelections={handleUpdateSelections}
+        onResetOnboarding={handleResetOnboarding}
       />
       <main className="relative ">
         <ProductShowcase />

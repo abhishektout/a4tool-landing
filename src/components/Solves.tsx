@@ -233,7 +233,7 @@ export default function Solves() {
                   onClick={() => setActiveIdx(idx)}
                   className={`w-full text-left p-4 rounded-xl border transition-all flex items-center justify-between cursor-pointer ${
                     isActive 
-                      ? "border-primary bg-foreground text-background shadow-md"
+                      ? "border-primary bg-[var(--card-active)] text-foreground shadow-md"
                       : "border-border-muted bg-card hover:bg-background text-text-muted hover:text-foreground"
                   }`}
                 >
@@ -243,7 +243,7 @@ export default function Solves() {
                     </div>
                     <span className="text-sm font-bold">{solve.title}</span>
                   </div>
-                  <ChevronRight className={`w-4 h-4 transition-transform ${isActive ? "translate-x-1" : "opacity-40"}`} />
+                  <ChevronRight className={`w-4 h-4 transition-transform ${isActive ? "text-primary translate-x-1" : "opacity-40"}`} />
                 </button>
               );
             })}

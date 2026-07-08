@@ -22,7 +22,7 @@ export default function Home() {
   useEffect(() => {
     const isCompleted = localStorage.getItem("a4tool_onboarded");
     const saved = localStorage.getItem("a4tool_selections");
-    
+
     if (isCompleted && saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -85,32 +85,32 @@ export default function Home() {
         </button>
       </div>
 
-      <Navbar 
-        activeSelections={activeSelections} 
-        onUpdateSelections={handleUpdateSelections} 
-        onResetOnboarding={handleResetOnboarding} 
+      <Navbar
+        activeSelections={activeSelections}
+        onUpdateSelections={handleUpdateSelections}
+        onResetOnboarding={handleResetOnboarding}
       />
 
       <main className="relative">
         {/* SECTION 1: DYNAMIC HERO */}
-        <Hero 
-          activeSelections={activeSelections} 
-          onSetSelection={(key) => handleUpdateSelections([key])} 
+        <Hero
+          activeSelections={activeSelections}
+          onSetSelection={(key) => handleUpdateSelections([key])}
         />
 
         {/* VIDEO SHOWCASE SECTION */}
         <div className="w-[80%] max-w-[1920px] mx-auto pb-12 md:pb-24">
           <figure className="w-full m-0 rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800">
-            <video 
-              className="w-full h-auto object-cover" 
+            <video
+              className="w-full h-auto object-cover"
               style={{ aspectRatio: '1920 / 950' }}
               width="1920"
               height="950"
-              autoPlay 
-              loop 
-              muted 
-              playsInline 
-              preload="auto" 
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
               src="/Generated%20video%201%20-%20MERGE%20-%20Videobolt.net.mp4"
             />
           </figure>
