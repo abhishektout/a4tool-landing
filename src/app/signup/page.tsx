@@ -5,19 +5,21 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Mail, User, Phone, ArrowRight } from "lucide-react";
 import AuthLayout from "@/components/auth/AuthLayout";
+import FieldError from "@/components/auth/FieldError";
+import { useFormValidation } from "@/hooks/useFormValidation";
+import { signupSchema } from "@/lib/validation";
 
 export default function SignupPage() {
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setTimeout(() => setIsLoading(false), 1500);
-  };
+  const form = useFormValidation({
+    initialValues: { firstName: "", lastName: "", email: "", phone: "" },
+    schema: signupSchema,
+    onSubmit: () => {
+      setIsLoading(true);
+      setTimeout(() => setIsLoading(false), 1500);
+    },
+  });
 
   return (
     <AuthLayout variant="signup">
@@ -32,7 +34,7 @@ export default function SignupPage() {
       </div>
 
       {/* Form */}
-      <form onSubmit={handleSubmit} className="space-y-3.5">
+      <form onSubmit={form.handleSubmit} className="space-y-3.5" noValidate>
         {/* First & Last Name */}
         <div className="grid grid-cols-2 gap-3">
           <div>
@@ -43,13 +45,18 @@ export default function SignupPage() {
               <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-primary transition-colors duration-300 pointer-events-none" />
               <input
                 type="text"
-                required
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
+                value={form.values.firstName}
+                onChange={form.handleChange("firstName")}
+                onBlur={form.handleBlur("firstName")}
                 placeholder="John"
-                className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-border-muted/60 bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:border-primary/60 focus:ring-4 focus:ring-primary/10 transition-all shadow-sm"
+                className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${
+                  form.hasError("firstName")
+                    ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
+                    : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
+                }`}
               />
             </div>
+            <FieldError message={form.getFieldError("firstName")} />
           </div>
           <div>
             <label className="block text-[11px] font-bold text-text-muted uppercase tracking-widest mb-1.5 ml-1">
@@ -59,13 +66,18 @@ export default function SignupPage() {
               <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-primary transition-colors duration-300 pointer-events-none" />
               <input
                 type="text"
-                required
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
+                value={form.values.lastName}
+                onChange={form.handleChange("lastName")}
+                onBlur={form.handleBlur("lastName")}
                 placeholder="Doe"
-                className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-border-muted/60 bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:border-primary/60 focus:ring-4 focus:ring-primary/10 transition-all shadow-sm"
+                className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${
+                  form.hasError("lastName")
+                    ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
+                    : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
+                }`}
               />
             </div>
+            <FieldError message={form.getFieldError("lastName")} />
           </div>
         </div>
 
@@ -78,13 +90,18 @@ export default function SignupPage() {
             <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-primary transition-colors duration-300 pointer-events-none" />
             <input
               type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={form.values.email}
+              onChange={form.handleChange("email")}
+              onBlur={form.handleBlur("email")}
               placeholder="john@company.com"
-              className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-border-muted/60 bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:border-primary/60 focus:ring-4 focus:ring-primary/10 transition-all shadow-sm"
+              className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${
+                form.hasError("email")
+                  ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
+                  : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
+              }`}
             />
           </div>
+          <FieldError message={form.getFieldError("email")} />
         </div>
 
         {/* Contact Number */}
@@ -96,13 +113,18 @@ export default function SignupPage() {
             <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-primary transition-colors duration-300 pointer-events-none" />
             <input
               type="tel"
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              value={form.values.phone}
+              onChange={form.handleChange("phone")}
+              onBlur={form.handleBlur("phone")}
               placeholder="+1 (555) 000-0000"
-              className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-border-muted/60 bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:border-primary/60 focus:ring-4 focus:ring-primary/10 transition-all shadow-sm"
+              className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${
+                form.hasError("phone")
+                  ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
+                  : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
+              }`}
             />
           </div>
+          <FieldError message={form.getFieldError("phone")} />
         </div>
 
         {/* Submit */}

@@ -13,43 +13,52 @@ import {
   Lock,
   ArrowRight
 } from "lucide-react";
+import { useFormValidation } from "@/hooks/useFormValidation";
+import { footerCTASchema } from "@/lib/validation";
+import FieldError from "@/components/auth/FieldError";
 
 export default function FooterCTA() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    size: "50-100"
-  });
+  const [size, setSize] = useState("50-100");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.phone) return;
+  const form = useFormValidation({
+    initialValues: { name: "", email: "", phone: "" },
+    schema: footerCTASchema,
+    onSubmit: (values) => {
+      setLoading(true);
+      // Simulate API call
+      setTimeout(() => {
+        setLoading(false);
+        setSubmitted(true);
+      }, 1200);
+    },
+  });
 
-    // Fire confetti from the button position
-    const submitter = (e.nativeEvent as any).submitter as HTMLElement | undefined;
-    if (submitter) {
-      const rect = submitter.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      confetti({
-        particleCount: 80,
-        spread: 60,
-        origin: { x: x / window.innerWidth, y: y / window.innerHeight },
-        colors: ['#3B82F6', '#60A5FA', '#FFFFFF', '#10B981']
-      });
-    } else {
-      confetti({ particleCount: 80, spread: 60, colors: ['#3B82F6', '#60A5FA', '#FFFFFF', '#10B981'] });
+  const handleFormSubmit = (e: React.FormEvent) => {
+    // Fire confetti only if form is valid
+    const currentErrors = Object.keys(footerCTASchema).some(
+      (key) => form.errors[key] !== null
+    );
+
+    if (!currentErrors) {
+      const submitter = (e.nativeEvent as any).submitter as HTMLElement | undefined;
+      if (submitter) {
+        const rect = submitter.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        confetti({
+          particleCount: 80,
+          spread: 60,
+          origin: { x: x / window.innerWidth, y: y / window.innerHeight },
+          colors: ['#3B82F6', '#60A5FA', '#FFFFFF', '#10B981']
+        });
+      } else {
+        confetti({ particleCount: 80, spread: 60, colors: ['#3B82F6', '#60A5FA', '#FFFFFF', '#10B981'] });
+      }
     }
 
-    setLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-    }, 1200);
+    form.handleSubmit(e);
   };
 
   return (
@@ -117,59 +126,75 @@ export default function FooterCTA() {
                 {!submitted ? (
                   <motion.form
                     key="form"
-                    onSubmit={handleSubmit}
+                    onSubmit={handleFormSubmit}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     className="space-y-4"
+                    noValidate
                   >
                     <div className="mb-4">
                       <h3 className="text-lg font-bold text-white">Book Product Walkthrough</h3>
                       <p className="text-xs text-slate-400 mt-0.5">Select a time and verify details for your company sandbox.</p>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
                       <div>
                         <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">FULL NAME</label>
                         <input 
                           type="text" 
-                          required
-                          value={formData.name}
-                          onChange={(e) => setFormData({...formData, name: e.target.value})}
+                          value={form.values.name}
+                          onChange={form.handleChange("name")}
+                          onBlur={form.handleBlur("name")}
                           placeholder="e.g. Amit Verma"
-                          className="w-full bg-slate-900 border border-slate-800 focus:border-slate-600 focus:outline-none rounded-lg px-3 py-2 text-xs text-white"
+                          className={`w-full bg-slate-900 border focus:outline-none rounded-lg px-3 py-2 text-xs text-white transition-colors ${
+                            form.hasError("name")
+                              ? "border-red-400/80 focus:border-red-400"
+                              : "border-slate-800 focus:border-slate-600"
+                          }`}
                         />
+                        <FieldError message={form.getFieldError("name")} />
                       </div>
                       <div>
                         <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">WORK EMAIL</label>
                         <input 
                           type="email" 
-                          required
-                          value={formData.email}
-                          onChange={(e) => setFormData({...formData, email: e.target.value})}
+                          value={form.values.email}
+                          onChange={form.handleChange("email")}
+                          onBlur={form.handleBlur("email")}
                           placeholder="e.g. a.verma@company.com"
-                          className="w-full bg-slate-900 border border-slate-800 focus:border-slate-600 focus:outline-none rounded-lg px-3 py-2 text-xs text-white"
+                          className={`w-full bg-slate-900 border focus:outline-none rounded-lg px-3 py-2 text-xs text-white transition-colors ${
+                            form.hasError("email")
+                              ? "border-red-400/80 focus:border-red-400"
+                              : "border-slate-800 focus:border-slate-600"
+                          }`}
                         />
+                        <FieldError message={form.getFieldError("email")} />
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
                       <div>
                         <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">PHONE NUMBER</label>
                         <input 
                           type="tel" 
-                          required
-                          value={formData.phone}
-                          onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                          value={form.values.phone}
+                          onChange={form.handleChange("phone")}
+                          onBlur={form.handleBlur("phone")}
                           placeholder="e.g. +91 99999 99999"
-                          className="w-full bg-slate-900 border border-slate-800 focus:border-slate-600 focus:outline-none rounded-lg px-3 py-2 text-xs text-white"
+                          className={`w-full bg-slate-900 border focus:outline-none rounded-lg px-3 py-2 text-xs text-white transition-colors ${
+                            form.hasError("phone")
+                              ? "border-red-400/80 focus:border-red-400"
+                              : "border-slate-800 focus:border-slate-600"
+                          }`}
                         />
+                        <FieldError message={form.getFieldError("phone")} />
                       </div>
                       <div>
                         <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">COMPANY SIZE</label>
                         <select 
-                          value={formData.size}
-                          onChange={(e) => setFormData({...formData, size: e.target.value})}
+                          value={size}
+                          onChange={(e) => setSize(e.target.value)}
                           className="w-full bg-slate-900 border border-slate-800 focus:border-slate-600 focus:outline-none rounded-lg px-3 py-2 text-[11px] text-white"
                         >
                           <option value="10-50">10 - 50 Employees</option>
@@ -178,6 +203,8 @@ export default function FooterCTA() {
                           <option value="250-1000">250 - 1,000 Employees</option>
                           <option value="1000+">1,000+ Employees</option>
                         </select>
+                        {/* Spacer to match FieldError height on other columns */}
+                        <div className="h-4 mt-1" />
                       </div>
                     </div>
 
@@ -214,7 +241,7 @@ export default function FooterCTA() {
                     <div>
                       <h3 className="text-xl font-bold text-white">Demo Scheduled Successfully!</h3>
                       <p className="text-xs text-slate-400 mt-2 max-w-sm mx-auto leading-relaxed">
-                        Thank you, {formData.name}. We've sent a custom invitation link to <strong>{formData.email}</strong>. Our Solution Chartered Advisor will call you within 2 business hours.
+                        Thank you, {form.values.name}. We've sent a custom invitation link to <strong>{form.values.email}</strong>. Our Solution Chartered Advisor will call you within 2 business hours.
                       </p>
                     </div>
 

@@ -5,22 +5,26 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
 import AuthLayout from "@/components/auth/AuthLayout";
+import FieldError from "@/components/auth/FieldError";
+import { useFormValidation } from "@/hooks/useFormValidation";
+import { loginSchema } from "@/lib/validation";
 
 type Role = "employer" | "employee";
 
 export default function LoginPage() {
   const [role, setRole] = useState<Role>("employee");
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    // Simulate API call
-    setTimeout(() => setIsLoading(false), 1500);
-  };
+  const form = useFormValidation({
+    initialValues: { email: "", password: "" },
+    schema: loginSchema,
+    onSubmit: () => {
+      setIsLoading(true);
+      // Simulate API call
+      setTimeout(() => setIsLoading(false), 1500);
+    },
+  });
 
   const roleConfig = {
     employer: {
@@ -83,7 +87,7 @@ export default function LoginPage() {
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-3">
+          <form onSubmit={form.handleSubmit} className="space-y-3" noValidate>
             {/* Email */}
             <div>
               <label className="block text-[11px] font-bold text-text-muted uppercase tracking-widest mb-1.5 ml-1">
@@ -93,13 +97,18 @@ export default function LoginPage() {
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-primary transition-colors duration-300 pointer-events-none" />
                 <input
                   type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  value={form.values.email}
+                  onChange={form.handleChange("email")}
+                  onBlur={form.handleBlur("email")}
                   placeholder="john@company.com"
-                  className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-border-muted/60 bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:border-primary/60 focus:ring-4 focus:ring-primary/10 transition-all shadow-sm"
+                  className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${
+                    form.hasError("email")
+                      ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
+                      : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
+                  }`}
                 />
               </div>
+              <FieldError message={form.getFieldError("email")} />
             </div>
 
             {/* Password */}
@@ -119,11 +128,15 @@ export default function LoginPage() {
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-primary transition-colors duration-300 pointer-events-none" />
                 <input
                   type={showPassword ? "text" : "password"}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  value={form.values.password}
+                  onChange={form.handleChange("password")}
+                  onBlur={form.handleBlur("password")}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-border-muted/60 bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:border-primary/60 focus:ring-4 focus:ring-primary/10 transition-all shadow-sm"
+                  className={`w-full pl-10 pr-10 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${
+                    form.hasError("password")
+                      ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
+                      : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
+                  }`}
                 />
                 <button
                   type="button"
@@ -134,6 +147,7 @@ export default function LoginPage() {
                   {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 </button>
               </div>
+              <FieldError message={form.getFieldError("password")} />
             </div>
 
             {/* Submit */}
