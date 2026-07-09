@@ -9,7 +9,7 @@ interface OrgChartNodeData {
 
 export default function OrgChartNode({ data }: { data: OrgChartNodeData }) {
   return (
-    <div className="relative flex flex-col items-center justify-center p-5 w-[280px] bg-bg-card/90 backdrop-blur-xl border border-border-muted/60 rounded-2xl shadow-lg transition-all hover:shadow-[0_8px_30px_-12px_rgba(251,191,36,0.3)] hover:-translate-y-1 hover:border-amber-500/50 group text-center">
+    <div className="relative flex flex-col items-center justify-center p-5 w-[280px] bg-white dark:bg-bg-card border-2 border-slate-200 dark:border-border-muted rounded-2xl shadow-md dark:shadow-lg transition-all hover:shadow-[0_8px_30px_-12px_rgba(146,64,14,0.3)] hover:-translate-y-1 hover:border-amber-600/50 group text-center">
       {/* Invisible Handles for connections */}
       <Handle type="target" position={Position.Top} className="!opacity-0 !border-0 !w-0 !h-0" />
 

@@ -59,7 +59,7 @@ export default function OrgChartPage() {
         <OrgChart />
       </div>*/}
       <div className="flex items-center justify-center min-h-screen pt-20">
-        <div className="w-[80vw] h-[75vh] border border-gray-300 rounded-2xl shadow-lg bg-white overflow-hidden">
+        <div className="w-[80vw] h-[75vh] border border-slate-200 dark:border-gray-700 rounded-2xl shadow-lg bg-slate-100 dark:bg-slate-900 overflow-hidden">
           <OrgChart />
         </div>
       </div>

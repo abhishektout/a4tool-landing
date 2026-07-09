@@ -26,7 +26,25 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
   const pathname = usePathname();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [hidden, setHidden] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const lastYRef = useRef(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y < 80) {
+        setHidden(false);
+      } else if (y > lastYRef.current + 5) {
+        setHidden(true);
+      } else if (y < lastYRef.current - 5) {
+        setHidden(false);
+      }
+      lastYRef.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -96,7 +114,12 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
   const isSelected = (key: ModuleKey) => activeSelections.includes(key);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border-muted bg-background/80 backdrop-blur-md transition-colors duration-250">
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 w-full border-b border-border-muted bg-background transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+          hidden ? "-translate-y-full" : "translate-y-0"
+        }`}
+      >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Left side: Logo & Personalization Pill */}
         <div className="flex items-center gap-6">
@@ -226,5 +249,8 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
         </div>
       </div>
     </header>
+      {/* Spacer to prevent content from hiding behind the fixed navbar */}
+      <div className="h-16" />
+    </>
   );
 }

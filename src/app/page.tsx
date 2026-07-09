@@ -72,7 +72,7 @@ export default function Home() {
   }
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground antialiased selection:bg-blue-600 selection:text-white overflow-hidden">
+    <div className="relative min-h-screen bg-background text-foreground antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
       {/* SHAPEGRID BACKGROUND */}
       <div className="fixed inset-0 z-0 w-full h-full opacity-50 dark:opacity-80 mix-blend-luminosity dark:mix-blend-normal pointer-events-auto">
         <ShapeGrid

@@ -96,20 +96,20 @@ export default function OrgChart() {
   const [edges, setEdges, onEdgesChange] = useEdgesState(layoutedEdges);
 
   return (
-    <div className="w-full h-full relative overflow-hidden bg-background">
+    <div className="w-full h-full relative overflow-hidden bg-zinc-200 dark:bg-background">
       <ReactFlow
         nodes={nodes}
         edges={edges}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         nodeTypes={nodeTypes as any}
-        connectionLineType={ConnectionLineType.Step}
+        connectionLineType={ConnectionLineType.SmoothStep}
         fitView
         fitViewOptions={{ padding: 0.2 }}
         minZoom={0.2}
         defaultEdgeOptions={{
-          type: 'step',
-          style: { stroke: '#fbbf24', strokeWidth: 2, opacity: 0.7 }, // Amber-400 to match hover states
+          type: 'smoothstep',
+          style: { stroke: '#92400e', strokeWidth: 2 }, // Amber-800 — visible on both light and dark
         }}
         nodesDraggable={false}
         nodesConnectable={false}
@@ -117,7 +117,7 @@ export default function OrgChart() {
         proOptions={{ hideAttribution: true }}
         className="bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(251,191,36,0.05),transparent_80%)]"
       >
-        <Background gap={24} color="#fbbf24" size={1} />
+        <Background gap={24} color="#d97706" size={1} />
         <Controls showInteractive={false} className="!bg-bg-card/80 !backdrop-blur-md border !border-border-muted !rounded-xl !overflow-hidden [&>button]:!bg-transparent [&>button]:!border-b [&>button]:!border-b-border-muted hover:[&>button]:!bg-border-muted/30 [&>button_svg]:!fill-foreground" />
       </ReactFlow>
 

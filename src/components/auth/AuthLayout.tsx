@@ -50,7 +50,7 @@ export default function AuthLayout({ children, variant = "login" }: AuthLayoutPr
       <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/10 blur-[120px] mix-blend-normal pointer-events-none opacity-60 dark:opacity-40" />
 
       {/* ───── ELEVATED CARD CONTAINER ───── */}
-      <div className="w-full max-w-[900px] flex rounded-3xl border border-border-muted/60 bg-bg-card/80 backdrop-blur-2xl overflow-hidden shadow-[0_8px_40px_-12px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)] transition-all duration-500 relative z-10 hover:shadow-[0_16px_60px_-12px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_16px_60px_-12px_rgba(0,0,0,0.7)]">
+      <div className="w-full max-w-[900px] lg:max-w-[1050px] xl:max-w-[1200px] 2xl:max-w-[1400px] flex rounded-3xl border border-border-muted/60 bg-bg-card/80 backdrop-blur-2xl overflow-hidden shadow-[0_8px_40px_-12px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)] transition-all duration-500 relative z-10 hover:shadow-[0_16px_60px_-12px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_16px_60px_-12px_rgba(0,0,0,0.7)]">
         {/* ───── LEFT BRANDING PANEL ───── */}
         <div className="hidden lg:flex lg:w-[50%] relative flex-col justify-between p-6 xl:p-8 overflow-hidden rounded-l-3xl bg-background/50">
           {/* Subtle gradient background */}
