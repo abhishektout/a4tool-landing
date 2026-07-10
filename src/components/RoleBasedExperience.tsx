@@ -264,8 +264,8 @@ export default function RoleBasedExperience() {
         </div>
 
         {/* Role Selector */}
-        <div className="flex overflow-x-auto md:overflow-visible pb-6 md:pb-0 mb-16 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-hide relative">
-          <div className="flex justify-start md:justify-center gap-4 min-w-max md:min-w-0 mx-auto px-4 md:px-0">
+        <div className="flex pb-6 md:pb-0 mb-10 md:mb-16 relative px-2 md:px-0">
+          <div className="flex flex-wrap justify-center gap-2.5 md:gap-4 mx-auto">
             {ROLES.map((role) => {
               const isActive = activeRole === role.id;
               const Icon = role.icon;
@@ -273,7 +273,7 @@ export default function RoleBasedExperience() {
                 <button
                   key={role.id}
                   onClick={() => handleManualSelect(role.id)}
-                  className={`relative flex flex-col items-center justify-center gap-3 w-[130px] h-[140px] rounded-2xl transition-all duration-200 outline-none cursor-pointer ${
+                  className={`relative flex flex-col items-center justify-center gap-1.5 md:gap-3 w-[85px] h-[95px] md:w-[130px] md:h-[140px] shrink-0 rounded-xl md:rounded-2xl transition-all duration-200 outline-none cursor-pointer ${
                     isActive 
                       ? "text-primary" 
                       : "border border-border-muted bg-bg-card hover:bg-primary/5 text-text-muted"
@@ -283,12 +283,12 @@ export default function RoleBasedExperience() {
                   {isActive && (
                     <motion.div
                       layoutId="activeRolePill"
-                      className="absolute inset-0 bg-primary/[0.07] border-2 border-primary rounded-2xl z-0"
+                      className="absolute inset-0 bg-primary/[0.07] border-2 border-primary rounded-xl md:rounded-2xl z-0"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
                   
-                  <div className="relative z-10 flex flex-col items-center gap-3">
+                  <div className="relative z-10 flex flex-col items-center gap-1.5 md:gap-3">
                     <motion.div 
                       animate={{ scale: isActive ? 1.15 : 1 }}
                       transition={{ type: "spring", stiffness: 500, damping: 12 }}
@@ -298,7 +298,7 @@ export default function RoleBasedExperience() {
                       {isActive && (
                         <svg
                           key={`ring-${role.id}-${timerKey}`}
-                          className="absolute -inset-2 w-[calc(100%+16px)] h-[calc(100%+16px)]"
+                          className="absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+12px)] md:-inset-2 md:w-[calc(100%+16px)] md:h-[calc(100%+16px)]"
                           viewBox="0 0 48 48"
                         >
                           {/* Background track */}
@@ -317,9 +317,9 @@ export default function RoleBasedExperience() {
                           />
                         </svg>
                       )}
-                      <Icon className="w-9 h-9" strokeWidth={isActive ? 2.2 : 1.5} />
+                      <Icon className="w-5 h-5 md:w-9 md:h-9" strokeWidth={isActive ? 2.2 : 1.5} />
                     </motion.div>
-                    <span className="font-semibold text-xs tracking-wide uppercase">
+                    <span className="font-semibold text-[10px] md:text-xs tracking-wide uppercase text-center px-1 leading-tight">
                       {role.name}
                     </span>
                   </div>
@@ -345,8 +345,8 @@ export default function RoleBasedExperience() {
                 style={{ transformStyle: "preserve-3d" }}
               >
                 {/* Without Card */}
-                <div className="bg-red-50/80 dark:bg-red-950/20 backdrop-blur-md rounded-[20px] p-6 shadow-sm border border-red-200/60 dark:border-red-900/40">
-                  <div className="flex items-center gap-3 mb-5">
+                <div className="bg-red-50/80 dark:bg-red-950/20 backdrop-blur-md rounded-[20px] p-5 md:p-6 shadow-sm border border-red-200/60 dark:border-red-900/40">
+                  <div className="flex items-center gap-3 mb-4 md:mb-5">
                     <motion.div 
                       initial={{ scale: 0, rotate: -180 }}
                       animate={{ scale: 1, rotate: 0 }}
@@ -378,7 +378,7 @@ export default function RoleBasedExperience() {
                   initial={{ opacity: 0, y: 30, scale: 0.95 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.2 }}
-                  className="bg-green-50/80 dark:bg-green-950/20 backdrop-blur-md rounded-[20px] p-6 shadow-xl border border-green-200 dark:border-green-900/40 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300"
+                  className="bg-green-50/80 dark:bg-green-950/20 backdrop-blur-md rounded-[20px] p-5 md:p-6 shadow-xl border border-green-200 dark:border-green-900/40 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300"
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="relative z-10">
@@ -414,7 +414,7 @@ export default function RoleBasedExperience() {
           </div>
 
           {/* Right Card: Browser Dashboard Preview */}
-          <div className="lg:col-span-7 h-full" style={{ perspective: "1200px" }}>
+          <div className="lg:col-span-7 h-[500px] md:h-[600px] lg:h-auto lg:min-h-[650px] mt-8 lg:mt-0" style={{ perspective: "1200px" }}>
             <AnimatePresence mode="wait">
               <motion.div
                 ref={dashboardRef}
@@ -432,16 +432,16 @@ export default function RoleBasedExperience() {
                 style={{ transformStyle: "preserve-3d" }}
               >
                 {/* Browser Top Bar */}
-                <div className="px-4 py-3 border-b border-border-muted flex items-center gap-4 bg-background">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-400/90 shadow-sm" />
-                    <div className="w-3 h-3 rounded-full bg-amber-400/90 shadow-sm" />
-                    <div className="w-3 h-3 rounded-full bg-green-400/90 shadow-sm" />
+                <div className="px-3 md:px-4 py-2.5 md:py-3 border-b border-border-muted flex items-center gap-3 md:gap-4 bg-background">
+                  <div className="flex items-center gap-1.5 md:gap-2 shrink-0">
+                    <div className="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-red-400/90 shadow-sm" />
+                    <div className="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-amber-400/90 shadow-sm" />
+                    <div className="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-green-400/90 shadow-sm" />
                   </div>
-                  <div className="flex-1 flex justify-center">
-                    <div className="bg-border-muted/50 text-text-muted text-xs px-24 py-1.5 rounded-md font-mono flex items-center gap-2">
-                      <Search className="w-3 h-3" />
-                      app.a4tool.com/{activeRole}
+                  <div className="flex-1 flex justify-center overflow-hidden px-2">
+                    <div className="bg-border-muted/50 text-text-muted text-[10px] md:text-xs px-4 md:px-24 py-1.5 rounded-md font-mono flex items-center gap-2 w-full max-w-[180px] md:max-w-md justify-center truncate">
+                      <Search className="w-3 h-3 shrink-0" />
+                      <span className="truncate">app.a4tool.com/{activeRole}</span>
                     </div>
                   </div>
                 </div>
@@ -450,9 +450,9 @@ export default function RoleBasedExperience() {
                 <div className="flex-1 flex flex-col bg-background">
                   
                   {/* Top Navigation */}
-                  <div className="px-6 py-4 flex items-center justify-between bg-bg-card border-b border-border-muted">
-                    <div className="font-bold text-foreground">{activeData.dashboard.title}</div>
-                    <div className="flex items-center gap-4 text-text-muted">
+                  <div className="px-4 md:px-6 py-3 md:py-4 flex items-center justify-between bg-bg-card border-b border-border-muted">
+                    <div className="font-bold text-sm md:text-base text-foreground truncate mr-2">{activeData.dashboard.title}</div>
+                    <div className="flex items-center gap-3 md:gap-4 text-text-muted shrink-0">
                       <Bell className="w-4 h-4 cursor-pointer hover:text-primary transition-colors" />
                       <Settings className="w-4 h-4 cursor-pointer hover:text-primary transition-colors" />
                       <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-primary-hover p-0.5">
@@ -470,34 +470,30 @@ export default function RoleBasedExperience() {
                       initial={{ opacity: 0, x: 60, y: -20 }}
                       animate={{ opacity: 1, x: 0, y: 0 }}
                       transition={{ type: "spring", stiffness: 200, damping: 12, delay: 0.7 }}
-                      className="absolute top-6 right-6 bg-bg-card shadow-2xl shadow-primary/10 border border-border-muted rounded-lg p-3 flex items-center gap-3 z-10 backdrop-blur-md"
+                      className="hidden md:flex absolute top-6 right-6 bg-bg-card shadow-2xl shadow-primary/10 border border-border-muted rounded-lg p-3 items-center gap-3 z-10 backdrop-blur-md"
                     >
-                      <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                      <div className="text-xs font-medium text-text-muted">Data synced successfully</div>
+                      <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shrink-0" />
+                      <div className="text-xs font-medium text-text-muted whitespace-nowrap">Data synced successfully</div>
                     </motion.div>
 
                     {/* Widget Grid - varied entrance directions */}
-                    <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 mt-8">
+                    <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4 mt-4 md:mt-8">
                       {activeData.dashboard.widgets.map((widget, idx) => {
                         const WIcon = getWidgetIcon(widget);
                         const col = idx % 4;
-                        const row = Math.floor(idx / 4);
-                        // Alternate entrance: even cols from left, odd from right, first row from top
-                        const initX = col % 2 === 0 ? -40 : 40;
-                        const initY = row === 0 ? -30 : 30;
                         return (
                           <motion.div 
                             key={idx}
-                            initial={{ opacity: 0, x: initX, y: initY, scale: 0.85, rotate: col % 2 === 0 ? -3 : 3 }}
-                            animate={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
-                            transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.15 + (idx * 0.07) }}
-                            className="bg-bg-card p-4 rounded-xl shadow-sm border border-border-muted hover:shadow-md hover:border-primary/50 transition-all cursor-pointer group hover:-translate-y-1"
+                            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            transition={{ type: "spring", stiffness: 120, damping: 16, delay: 0.15 + (idx * 0.05) }}
+                            className="bg-bg-card p-3 md:p-4 rounded-xl shadow-sm border border-border-muted hover:shadow-md hover:border-primary/50 transition-all cursor-pointer group hover:-translate-y-1"
                           >
                             <div className="flex justify-between items-start mb-4">
                               <motion.div 
-                                initial={{ scale: 0 }}
-                                animate={{ scale: 1 }}
-                                transition={{ type: "spring", stiffness: 500, damping: 15, delay: 0.3 + (idx * 0.07) }}
+                                initial={{ opacity: 0, scale: 0.5 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ type: "spring", stiffness: 200, damping: 18, delay: 0.25 + (idx * 0.05) }}
                                 className="p-2 rounded-lg bg-background group-hover:bg-primary/10 text-text-muted group-hover:text-primary transition-colors"
                               >
                                 <WIcon className="w-5 h-5" />
@@ -510,7 +506,7 @@ export default function RoleBasedExperience() {
                                 <motion.div 
                                   initial={{ width: 0, opacity: 0 }}
                                   animate={{ width: `${Math.floor(Math.random() * 60) + 40}%`, opacity: 1 }}
-                                  transition={{ type: "spring", stiffness: 80, damping: 12, delay: 0.5 + (idx * 0.1) }}
+                                  transition={{ type: "tween", ease: "easeOut", duration: 0.8, delay: 0.4 + (idx * 0.05) }}
                                   className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-primary-hover rounded-full"
                                 />
                               </div>

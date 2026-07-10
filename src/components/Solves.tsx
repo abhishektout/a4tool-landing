@@ -294,7 +294,7 @@ export default function Solves() {
           
           {/* LEFT: Selector Column — staggered scroll entrance */}
           <motion.div
-            className="lg:col-span-4 space-y-3"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 lg:col-span-4 gap-2 lg:gap-3"
             variants={selectorContainerVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
@@ -310,25 +310,26 @@ export default function Solves() {
                   whileHover={{ scale: 1.02, x: 4 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => setActiveIdx(idx)}
-                  className={`w-full text-left p-4 rounded-xl border transition-colors flex items-center justify-between cursor-pointer ${
+                  className={`w-full h-full text-left p-3 lg:p-4 rounded-xl border transition-colors flex flex-col lg:flex-row items-start lg:items-center justify-between gap-2 lg:gap-0 cursor-pointer ${
                     isActive 
                       ? "border-primary bg-[var(--card-active)] text-foreground shadow-md"
                       : "border-border-muted bg-card hover:bg-background text-text-muted hover:text-foreground"
                   }`}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-col lg:flex-row items-start lg:items-center gap-2 lg:gap-3">
                     <motion.div
-                      className={`p-2 rounded-lg ${isActive ? "bg-primary text-white" : "bg-background border border-border-muted text-text-muted"}`}
+                      className={`p-2 rounded-lg shrink-0 ${isActive ? "bg-primary text-white" : "bg-background border border-border-muted text-text-muted"}`}
                       animate={isActive ? { rotate: [0, -8, 8, 0] } : { rotate: 0 }}
                       transition={isActive ? { type: "tween", duration: 0.4, ease: "easeInOut" } : { type: "spring", stiffness: 400, damping: 12 }}
                     >
                       <Icon className="w-4 h-4" />
                     </motion.div>
-                    <span className="text-sm font-bold">{solve.title}</span>
+                    <span className="text-[10px] sm:text-xs lg:text-sm font-bold leading-tight">{solve.title}</span>
                   </div>
                   <motion.div
                     animate={isActive ? { x: 4, opacity: 1 } : { x: 0, opacity: 0.4 }}
                     transition={contentSpring}
+                    className="hidden lg:block shrink-0"
                   >
                     <ChevronRight className={`w-4 h-4 ${isActive ? "text-primary" : ""}`} />
                   </motion.div>

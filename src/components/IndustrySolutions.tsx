@@ -114,7 +114,7 @@ export default function IndustrySolutions() {
         </div>
 
         {/* Tab Selection */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
           {INDUSTRIES.map((ind) => {
             const Icon = ind.icon;
             const isActive = ind.id === activeTab;
@@ -123,13 +123,13 @@ export default function IndustrySolutions() {
               <button
                 key={ind.id}
                 onClick={() => setActiveTab(ind.id)}
-                className={`flex items-center gap-2 px-5 py-3 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
+                className={`flex items-center justify-center gap-2 p-3 sm:px-4 sm:py-3 rounded-xl border text-[11px] sm:text-xs md:text-sm font-bold transition-all cursor-pointer h-full ${
                   isActive 
                     ? "bg-foreground text-background border-foreground shadow-md"
                     : "border-border-muted bg-card text-text-muted hover:bg-background hover:text-foreground"
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-4 h-4 shrink-0" />
                 <span>{ind.name}</span>
               </button>
             );
@@ -138,7 +138,7 @@ export default function IndustrySolutions() {
 
         {/* Comparison Details Dashboard */}
         <div className="max-w-5xl mx-auto border border-border-muted rounded-2xl bg-card p-6 md:p-10 shadow-xs relative overflow-hidden">
-          <div className="absolute top-0 right-0 bg-background text-text-muted text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl border-l border-b border-border-muted">
+          <div className="hidden md:block absolute top-0 right-0 bg-background text-text-muted text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl border-l border-b border-border-muted max-w-[50%] truncate">
             {currentIndustry.useCase}
           </div>
 
@@ -172,10 +172,10 @@ export default function IndustrySolutions() {
                 </div>
               </div>
 
-              <div className="pt-6 border-t border-border-muted">
+              <div className="pt-6 border-t border-border-muted mt-4">
                 <a 
                   href="#demo"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-foreground text-background font-bold text-xs hover:opacity-90 transition-opacity shadow-xs"
+                  className="inline-flex w-full lg:w-auto justify-center items-center gap-2 px-5 py-3 rounded-lg bg-foreground text-background font-bold text-xs hover:opacity-90 transition-opacity shadow-xs"
                 >
                   Configure For My Industry
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -184,7 +184,7 @@ export default function IndustrySolutions() {
             </div>
 
             {/* Right: Metrics & Outcomes */}
-            <div className="lg:col-span-6 border-l border-border-muted lg:pl-10 flex flex-col justify-between space-y-6">
+            <div className="lg:col-span-6 border-t pt-8 mt-4 lg:border-t-0 lg:pt-0 lg:mt-0 lg:border-l border-border-muted lg:pl-10 flex flex-col justify-between space-y-6">
               <div className="space-y-6">
                 <h4 className="text-xs font-bold text-text-muted uppercase tracking-wide flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-emerald-500" />

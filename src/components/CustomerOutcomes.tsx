@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { 
   BarChart3, 
   Clock, 
@@ -58,9 +59,9 @@ export default function CustomerOutcomes() {
 
               {/* Slider Input */}
               <div className="space-y-3 p-4 bg-background border border-border-muted rounded-xl mb-6">
-                <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold text-foreground uppercase">EMPLOYEE COUNT</span>
-                  <span className="text-lg font-extrabold text-primary">{teamSize} Employees</span>
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-0">
+                  <span className="text-[10px] md:text-xs font-bold text-foreground uppercase tracking-wider">Employee Count</span>
+                  <span className="text-base md:text-lg font-extrabold text-primary">{teamSize} Employees</span>
                 </div>
                 <input 
                   type="range" 
@@ -69,7 +70,7 @@ export default function CustomerOutcomes() {
                   step="10"
                   value={teamSize}
                   onChange={(e) => setTeamSize(Number(e.target.value))}
-                  className="w-full h-1.5 bg-border-muted rounded-lg appearance-none cursor-pointer accent-primary"
+                  className="w-full h-2 rounded-lg cursor-pointer accent-primary"
                 />
                 <div className="flex justify-between text-[10px] text-text-muted">
                   <span>20</span>
@@ -81,29 +82,31 @@ export default function CustomerOutcomes() {
               {/* Comparison Visual Bars */}
               <div className="space-y-4">
                 {/* Legacy */}
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs">
-                    <span className="text-text-muted font-semibold">Legacy Tools & Spreadsheets (Audit Prep time)</span>
+                <div className="space-y-1.5">
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center text-xs gap-1 sm:gap-0">
+                    <span className="text-text-muted font-semibold">Legacy Tools & Spreadsheets <span className="hidden sm:inline">(Audit Prep time)</span></span>
                     <span className="font-bold text-red-500">{legacyHours} Hours / month</span>
                   </div>
                   <div className="w-full h-2.5 bg-border-muted rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-red-400 transition-all duration-300"
-                      style={{ width: `${Math.min((legacyHours / 150) * 100, 100)}%` }}
+                    <motion.div 
+                      className="h-full bg-red-400"
+                      animate={{ width: `${Math.min((legacyHours / 150) * 100, 100)}%` }}
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   </div>
                 </div>
 
                 {/* A4Tool */}
-                <div className="space-y-1">
-                  <div className="flex justify-between text-xs">
-                    <span className="text-foreground font-bold">A4Tool Platform (Sync Database)</span>
+                <div className="space-y-1.5">
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center text-xs gap-1 sm:gap-0">
+                    <span className="text-foreground font-bold">A4Tool Platform <span className="hidden sm:inline">(Sync Database)</span></span>
                     <span className="font-bold text-emerald-500">{a4toolHours} Hours / month</span>
                   </div>
                   <div className="w-full h-2.5 bg-border-muted rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-emerald-500 transition-all duration-300"
-                      style={{ width: `${Math.min((a4toolHours / 150) * 100, 100)}%` }}
+                    <motion.div 
+                      className="h-full bg-emerald-500"
+                      animate={{ width: `${Math.min((a4toolHours / 150) * 100, 100)}%` }}
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   </div>
                 </div>

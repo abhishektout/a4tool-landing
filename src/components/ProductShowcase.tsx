@@ -60,7 +60,7 @@ export default function ProductShowcase() {
         </div>
 
         {/* Modular Navigation Tabs */}
-        <div className="flex flex-wrap justify-center gap-2 mb-8 md:mb-12">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 lg:gap-3 mb-8 md:mb-12">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = tab.id === activeTab;
@@ -69,16 +69,18 @@ export default function ProductShowcase() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as ModuleType)}
-                className={`flex items-center gap-2.5 px-4 py-3 rounded-xl border text-xs md:text-sm font-bold transition-all cursor-pointer ${
+                className={`flex flex-col lg:flex-row items-center lg:items-start text-center lg:text-left gap-2 p-3 rounded-xl border text-[11px] md:text-sm font-bold transition-all cursor-pointer h-full ${
+                  tab.id === "assets" ? "col-span-2 lg:col-span-1" : ""
+                } ${
                   isActive 
                     ? "bg-foreground text-background border-foreground shadow-lg" 
                     : "border-border-muted bg-card text-text-muted hover:border-text-muted hover:text-foreground"
                 }`}
               >
-                <Icon className="w-4 h-4" />
-                <div className="text-left">
-                  <div className="font-bold leading-none">{tab.label}</div>
-                  <div className={`text-[10px] mt-0.5 font-medium ${isActive ? "text-primary font-extrabold" : "text-text-muted"}`}>
+                <Icon className="w-5 h-5 shrink-0" />
+                <div>
+                  <div className="font-bold leading-tight">{tab.label}</div>
+                  <div className={`text-[9px] lg:text-[10px] mt-1 font-medium ${isActive ? "text-primary font-extrabold" : "text-text-muted"}`}>
                     {tab.subtitle}
                   </div>
                 </div>
@@ -91,14 +93,14 @@ export default function ProductShowcase() {
         <div className="max-w-6xl mx-auto border border-border-muted rounded-2xl bg-card p-2 md:p-4 shadow-2xl relative">
           
           {/* Top Bar of the Mock Window */}
-          <div className="flex items-center justify-between border-b border-border-muted pb-3 mb-4 text-xs text-text-muted">
-            <div className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-full bg-border-muted"></span>
-              <span className="w-3 h-3 rounded-full bg-border-muted"></span>
-              <span className="w-3 h-3 rounded-full bg-border-muted"></span>
-              <span className="ml-2 font-mono text-[11px] text-text-muted/80">https://console.a4tool.com/workspace/hrms</span>
+          <div className="flex items-center justify-between border-b border-border-muted pb-3 mb-4 text-xs text-text-muted gap-2">
+            <div className="flex items-center gap-1.5 overflow-hidden">
+              <span className="w-3 h-3 shrink-0 rounded-full bg-border-muted"></span>
+              <span className="w-3 h-3 shrink-0 rounded-full bg-border-muted"></span>
+              <span className="w-3 h-3 shrink-0 rounded-full bg-border-muted"></span>
+              <span className="ml-2 font-mono text-[11px] text-text-muted/80 truncate">https://console.a4tool.com/workspace/hrms</span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 md:gap-3 shrink-0">
               <span className="px-2 py-0.5 rounded bg-background border border-border-muted text-[10px] text-text-muted font-semibold">
                 Enterprise Plan
               </span>
@@ -192,32 +194,34 @@ function PayrollShowcase() {
           </div>
         </div>
 
-        <div className="border border-border-muted rounded-xl overflow-hidden text-xs bg-card">
-          <div className="grid grid-cols-5 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
-            <div>Employee ID & Name</div>
-            <div>Department</div>
-            <div>Monthly CTC</div>
-            <div>Deductions (TDS/PF)</div>
-            <div className="text-right">Net Payout</div>
-          </div>
-          <div className="divide-y divide-border-muted">
-            {[
-              { id: "EMP-042", name: "Aarav Mehta", dept: "Engineering", ctc: "₹1,20,000", ded: "₹18,400", net: "₹1,01,600" },
-              { id: "EMP-089", name: "Dia Sen", dept: "Product Mgmt", ctc: "₹95,000", ded: "₹11,200", net: "₹83,800" },
-              { id: "EMP-104", name: "Kabir Roy", dept: "Customer Success", ctc: "₹65,000", ded: "₹6,800", net: "₹58,200" },
-              { id: "EMP-173", name: "Priya Nair", dept: "Marketing", ctc: "₹50,000", ded: "₹5,400", net: "₹44,600" },
-            ].map((emp) => (
-              <div key={emp.id} className="grid grid-cols-5 p-3 items-center hover:bg-background/50">
-                <div>
-                  <div className="font-semibold text-foreground">{emp.name}</div>
-                  <div className="text-[10px] text-text-muted">{emp.id}</div>
+        <div className="border border-border-muted rounded-xl overflow-x-auto text-xs bg-card">
+          <div className="min-w-[700px]">
+            <div className="grid grid-cols-5 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
+              <div>Employee ID & Name</div>
+              <div>Department</div>
+              <div>Monthly CTC</div>
+              <div>Deductions (TDS/PF)</div>
+              <div className="text-right">Net Payout</div>
+            </div>
+            <div className="divide-y divide-border-muted">
+              {[
+                { id: "EMP-042", name: "Aarav Mehta", dept: "Engineering", ctc: "₹1,20,000", ded: "₹18,400", net: "₹1,01,600" },
+                { id: "EMP-089", name: "Dia Sen", dept: "Product Mgmt", ctc: "₹95,000", ded: "₹11,200", net: "₹83,800" },
+                { id: "EMP-104", name: "Kabir Roy", dept: "Customer Success", ctc: "₹65,000", ded: "₹6,800", net: "₹58,200" },
+                { id: "EMP-173", name: "Priya Nair", dept: "Marketing", ctc: "₹50,000", ded: "₹5,400", net: "₹44,600" },
+              ].map((emp) => (
+                <div key={emp.id} className="grid grid-cols-5 p-3 items-center hover:bg-background/50">
+                  <div>
+                    <div className="font-semibold text-foreground">{emp.name}</div>
+                    <div className="text-[10px] text-text-muted">{emp.id}</div>
+                  </div>
+                  <div className="text-text-muted">{emp.dept}</div>
+                  <div className="text-foreground font-mono">{emp.ctc}</div>
+                  <div className="text-red-500 font-mono">{emp.ded}</div>
+                  <div className="text-right text-emerald-500 font-bold font-mono">{emp.net}</div>
                 </div>
-                <div className="text-text-muted">{emp.dept}</div>
-                <div className="text-foreground font-mono">{emp.ctc}</div>
-                <div className="text-red-500 font-mono">{emp.ded}</div>
-                <div className="text-right text-emerald-500 font-bold font-mono">{emp.net}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
@@ -288,33 +292,35 @@ function AttendanceShowcase() {
           </div>
         </div>
 
-        <div className="border border-border-muted rounded-xl overflow-hidden text-xs bg-card">
-          <div className="grid grid-cols-5 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
-            <div>Employee</div>
-            <div>Punch In</div>
-            <div>Punch Out</div>
-            <div>Status</div>
-            <div className="text-right">LOP Action</div>
-          </div>
-          <div className="divide-y divide-border-muted">
-            {[
-              { name: "Varun Verma", in: "09:02 AM", out: "06:05 PM", status: "On Time", action: "None", statusColor: "bg-emerald-500/10 text-emerald-500" },
-              { name: "Renu Bala", in: "09:34 AM", out: "06:00 PM", status: "Late In", action: "0.5 LOP Warning", statusColor: "bg-amber-500/10 text-amber-500" },
-              { name: "Suresh Gupta", in: "--:--", out: "--:--", status: "Absent", action: "1.0 LOP Deduct", statusColor: "bg-red-500/10 text-red-500" },
-              { name: "Ishaan Dev", in: "08:58 AM", out: "06:12 PM", status: "On Time", action: "None", statusColor: "bg-emerald-500/10 text-emerald-500" },
-            ].map((row, i) => (
-              <div key={i} className="grid grid-cols-5 p-3 items-center hover:bg-background/50">
-                <div className="font-semibold text-foreground">{row.name}</div>
-                <div className="text-text-muted font-mono">{row.in}</div>
-                <div className="text-text-muted font-mono">{row.out}</div>
-                <div>
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${row.statusColor}`}>
-                    {row.status}
-                  </span>
+        <div className="border border-border-muted rounded-xl overflow-x-auto text-xs bg-card">
+          <div className="min-w-[650px]">
+            <div className="grid grid-cols-5 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
+              <div>Employee</div>
+              <div>Punch In</div>
+              <div>Punch Out</div>
+              <div>Status</div>
+              <div className="text-right">LOP Action</div>
+            </div>
+            <div className="divide-y divide-border-muted">
+              {[
+                { name: "Varun Verma", in: "09:02 AM", out: "06:05 PM", status: "On Time", action: "None", statusColor: "bg-emerald-500/10 text-emerald-500" },
+                { name: "Renu Bala", in: "09:34 AM", out: "06:00 PM", status: "Late In", action: "0.5 LOP Warning", statusColor: "bg-amber-500/10 text-amber-500" },
+                { name: "Suresh Gupta", in: "--:--", out: "--:--", status: "Absent", action: "1.0 LOP Deduct", statusColor: "bg-red-500/10 text-red-500" },
+                { name: "Ishaan Dev", in: "08:58 AM", out: "06:12 PM", status: "On Time", action: "None", statusColor: "bg-emerald-500/10 text-emerald-500" },
+              ].map((row, i) => (
+                <div key={i} className="grid grid-cols-5 p-3 items-center hover:bg-background/50">
+                  <div className="font-semibold text-foreground">{row.name}</div>
+                  <div className="text-text-muted font-mono">{row.in}</div>
+                  <div className="text-text-muted font-mono">{row.out}</div>
+                  <div>
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${row.statusColor}`}>
+                      {row.status}
+                    </span>
+                  </div>
+                  <div className="text-right text-foreground font-semibold">{row.action}</div>
                 </div>
-                <div className="text-right text-foreground font-semibold">{row.action}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
@@ -368,31 +374,33 @@ function ComplianceShowcase() {
           </button>
         </div>
 
-        <div className="border border-border-muted rounded-xl overflow-hidden text-xs bg-card">
-          <div className="grid grid-cols-4 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
-            <div>Statutory Component</div>
-            <div>Due Date</div>
-            <div>Filing Date</div>
-            <div className="text-right">Status</div>
-          </div>
-          <div className="divide-y divide-border-muted">
-            {[
-              { component: "EPF Monthly Deposit (May)", due: "15 Jun 2026", date: "14 Jun 2026", status: "Deposited", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
-              { component: "ESIC Monthly Payout (May)", due: "15 Jun 2026", date: "14 Jun 2026", status: "Deposited", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
-              { component: "PT Deposit (Karnataka / TN)", due: "20 Jun 2026", date: "19 Jun 2026", status: "Deposited", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
-              { component: "TDS Filing Form 24Q (Q1)", due: "31 Jul 2026", date: "Pending Run", status: "Ready", color: "text-primary bg-primary/10 border-primary/20" },
-            ].map((row, idx) => (
-              <div key={idx} className="grid grid-cols-4 p-3 items-center hover:bg-background/50">
-                <div className="font-semibold text-foreground">{row.component}</div>
-                <div className="text-text-muted">{row.due}</div>
-                <div className="text-text-muted">{row.date}</div>
-                <div className="text-right">
-                  <span className={`px-2 py-0.5 border rounded text-[10px] font-bold ${row.color}`}>
-                    {row.status}
-                  </span>
+        <div className="border border-border-muted rounded-xl overflow-x-auto text-xs bg-card">
+          <div className="min-w-[650px]">
+            <div className="grid grid-cols-4 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
+              <div>Statutory Component</div>
+              <div>Due Date</div>
+              <div>Filing Date</div>
+              <div className="text-right">Status</div>
+            </div>
+            <div className="divide-y divide-border-muted">
+              {[
+                { component: "EPF Monthly Deposit (May)", due: "15 Jun 2026", date: "14 Jun 2026", status: "Deposited", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
+                { component: "ESIC Monthly Payout (May)", due: "15 Jun 2026", date: "14 Jun 2026", status: "Deposited", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
+                { component: "PT Deposit (Karnataka / TN)", due: "20 Jun 2026", date: "19 Jun 2026", status: "Deposited", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
+                { component: "TDS Filing Form 24Q (Q1)", due: "31 Jul 2026", date: "Pending Run", status: "Ready", color: "text-primary bg-primary/10 border-primary/20" },
+              ].map((row, idx) => (
+                <div key={idx} className="grid grid-cols-4 p-3 items-center hover:bg-background/50">
+                  <div className="font-semibold text-foreground">{row.component}</div>
+                  <div className="text-text-muted">{row.due}</div>
+                  <div className="text-text-muted">{row.date}</div>
+                  <div className="text-right">
+                    <span className={`px-2 py-0.5 border rounded text-[10px] font-bold ${row.color}`}>
+                      {row.status}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -456,29 +464,31 @@ function EmployeesShowcase() {
           </button>
         </div>
 
-        <div className="border border-border-muted rounded-xl overflow-hidden text-xs bg-card">
-          <div className="grid grid-cols-4 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
-            <div>Employee Profile</div>
-            <div>UAN Number</div>
-            <div>Bank Accounts</div>
-            <div className="text-right">Custom Attributes</div>
-          </div>
-          <div className="divide-y divide-border-muted">
-            {[
-              { name: "Rahul Deshmukh", id: "EMP-003", uan: "100984859012", bank: "HDFC •••• 9802", custom: "T-Shirt: L • Blood: O+" },
-              { name: "Sneha Patil", id: "EMP-045", uan: "100584739103", bank: "ICICI •••• 1042", custom: "T-Shirt: S • Blood: A-" },
-              { name: "Vicky Kaushal", id: "EMP-092", uan: "100293849501", bank: "SBI •••• 4093", custom: "T-Shirt: XL • Blood: B+" },
-            ].map((row, i) => (
-              <div key={i} className="grid grid-cols-4 p-3 items-center hover:bg-background/50">
-                <div>
-                  <div className="font-semibold text-foreground">{row.name}</div>
-                  <div className="text-[10px] text-text-muted">{row.id}</div>
+        <div className="border border-border-muted rounded-xl overflow-x-auto text-xs bg-card">
+          <div className="min-w-[650px]">
+            <div className="grid grid-cols-4 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
+              <div>Employee Profile</div>
+              <div>UAN Number</div>
+              <div>Bank Accounts</div>
+              <div className="text-right">Custom Attributes</div>
+            </div>
+            <div className="divide-y divide-border-muted">
+              {[
+                { name: "Rahul Deshmukh", id: "EMP-003", uan: "100984859012", bank: "HDFC •••• 9802", custom: "T-Shirt: L • Blood: O+" },
+                { name: "Sneha Patil", id: "EMP-045", uan: "100584739103", bank: "ICICI •••• 1042", custom: "T-Shirt: S • Blood: A-" },
+                { name: "Vicky Kaushal", id: "EMP-092", uan: "100293849501", bank: "SBI •••• 4093", custom: "T-Shirt: XL • Blood: B+" },
+              ].map((row, i) => (
+                <div key={i} className="grid grid-cols-4 p-3 items-center hover:bg-background/50">
+                  <div>
+                    <div className="font-semibold text-foreground">{row.name}</div>
+                    <div className="text-[10px] text-text-muted">{row.id}</div>
+                  </div>
+                  <div className="text-text-muted font-mono">{row.uan}</div>
+                  <div className="text-text-muted font-mono">{row.bank}</div>
+                  <div className="text-right text-text-muted">{row.custom}</div>
                 </div>
-                <div className="text-text-muted font-mono">{row.uan}</div>
-                <div className="text-text-muted font-mono">{row.bank}</div>
-                <div className="text-right text-text-muted">{row.custom}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -527,35 +537,37 @@ function AssetsShowcase() {
           </button>
         </div>
 
-        <div className="border border-border-muted rounded-xl overflow-hidden text-xs bg-card">
-          <div className="grid grid-cols-4 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
-            <div>Serial No & Model</div>
-            <div>Assigned To</div>
-            <div>State</div>
-            <div className="text-right">SaaS Access</div>
-          </div>
-          <div className="divide-y divide-border-muted">
-            {[
-              { serial: "SN-MB-908A", model: "MacBook Pro M3 Max", owner: "Aditya Roy (Engineering)", state: "Active", access: "Slack, GitHub, AWS" },
-              { serial: "SN-DL-809C", model: "Dell Latitude 5440", owner: "Priyanka Roy (Sales)", state: "Active", access: "Slack, Salesforce" },
-              { serial: "SN-MB-208B", model: "MacBook Air 15\"", owner: "Meeta Nair (Design)", state: "Exit Pending", access: "Slack, Figma" },
-            ].map((row, i) => (
-              <div key={i} className="grid grid-cols-4 p-3 items-center hover:bg-background/50">
-                <div>
-                  <div className="font-semibold text-foreground">{row.serial}</div>
-                  <div className="text-[10px] text-text-muted">{row.model}</div>
+        <div className="border border-border-muted rounded-xl overflow-x-auto text-xs bg-card">
+          <div className="min-w-[700px]">
+            <div className="grid grid-cols-4 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
+              <div>Serial No & Model</div>
+              <div>Assigned To</div>
+              <div>State</div>
+              <div className="text-right">SaaS Access</div>
+            </div>
+            <div className="divide-y divide-border-muted">
+              {[
+                { serial: "SN-MB-908A", model: "MacBook Pro M3 Max", owner: "Aditya Roy (Engineering)", state: "Active", access: "Slack, GitHub, AWS" },
+                { serial: "SN-DL-809C", model: "Dell Latitude 5440", owner: "Priyanka Roy (Sales)", state: "Active", access: "Slack, Salesforce" },
+                { serial: "SN-MB-208B", model: "MacBook Air 15\"", owner: "Meeta Nair (Design)", state: "Exit Pending", access: "Slack, Figma" },
+              ].map((row, i) => (
+                <div key={i} className="grid grid-cols-4 p-3 items-center hover:bg-background/50">
+                  <div>
+                    <div className="font-semibold text-foreground">{row.serial}</div>
+                    <div className="text-[10px] text-text-muted">{row.model}</div>
+                  </div>
+                  <div className="text-foreground font-semibold">{row.owner}</div>
+                  <div>
+                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${
+                      row.state === "Active" ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500 animate-pulse"
+                    }`}>
+                      {row.state}
+                    </span>
+                  </div>
+                  <div className="text-right text-text-muted font-mono text-[10px]">{row.access}</div>
                 </div>
-                <div className="text-foreground font-semibold">{row.owner}</div>
-                <div>
-                  <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${
-                    row.state === "Active" ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500 animate-pulse"
-                  }`}>
-                    {row.state}
-                  </span>
-                </div>
-                <div className="text-right text-text-muted font-mono text-[10px]">{row.access}</div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>

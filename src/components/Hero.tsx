@@ -114,11 +114,9 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
           </motion.h1>
 
           {/* Subtitle */}
-
-
           <SplitText
             text={subtitle}
-            className="text-2xl font-semibold text-center"
+            className="text-base sm:text-lg md:text-xl lg:text-2xl font-medium md:font-semibold text-center text-text-muted leading-relaxed mb-6 md:mb-8"
             delay={50}
             duration={1.25}
             ease="power3.out"
@@ -165,8 +163,8 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
           className="relative max-w-5xl mx-auto border border-border-muted rounded-2xl bg-card p-1.5 md:p-2 shadow-2xl dashboard-shadow overflow-hidden transition-all duration-250"
         >
           {/* Header Controls of Dashboard */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 border-b border-border-muted bg-card rounded-t-xl">
-            <div className="flex items-center gap-1.5">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-between gap-3 px-3 py-2 border-b border-border-muted bg-card rounded-t-xl">
+            <div className="flex items-center gap-1.5 w-full sm:w-auto justify-center sm:justify-start">
               <span className="w-2.5 h-2.5 rounded-full bg-border-muted"></span>
               <span className="w-2.5 h-2.5 rounded-full bg-border-muted"></span>
               <span className="w-2.5 h-2.5 rounded-full bg-border-muted"></span>
@@ -174,7 +172,7 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
             </div>
 
             {/* Interactive Module Tabs */}
-            <div className="flex items-center gap-1 bg-background p-0.5 rounded-lg border border-border-muted">
+            <div className="flex flex-wrap items-center justify-center gap-1 bg-background p-1 rounded-lg border border-border-muted w-full sm:w-auto">
               {[
                 { key: "payroll", label: "Payroll", icon: CreditCard },
                 { key: "attendance", label: "Attendance", icon: Clock },
@@ -186,7 +184,7 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
                   <button
                     key={tab.key}
                     onClick={() => setActiveTab(tab.key as ModuleKey)}
-                    className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${activeTab === tab.key
+                    className={`flex items-center justify-center gap-1.5 px-2 py-1.5 sm:px-2.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer flex-1 min-w-[45%] sm:flex-none sm:min-w-0 ${activeTab === tab.key
                       ? "bg-card text-foreground shadow-sm"
                       : "text-text-muted hover:text-foreground"
                       }`}
@@ -477,10 +475,10 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.25 }}
-          className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] font-bold text-text-muted uppercase tracking-wider"
+          className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[10px] font-bold text-text-muted uppercase tracking-wider"
         >
-          <span>Trusted by 400+ Indian fast-growth firms:</span>
-          <div className="flex items-center gap-4 opacity-75">
+          <span className="text-center w-full sm:w-auto">Trusted by 400+ Indian fast-growth firms:</span>
+          <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4 opacity-75">
             <span className="font-extrabold text-xs tracking-wider text-foreground">PAYTM</span>
             <span className="font-extrabold text-xs tracking-wider text-foreground">RAZORPAY</span>
             <span className="font-extrabold text-xs tracking-wider text-foreground">SPINNY</span>

@@ -121,7 +121,7 @@ export default function WorkforceLifecycle() {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          <div className="flex flex-col md:flex-row items-stretch justify-between gap-1 md:gap-2">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
             {LIFECYCLE_STEPS.map((step) => {
               const Icon = step.icon;
               const isActive = step.id === activeStep;
@@ -133,11 +133,11 @@ export default function WorkforceLifecycle() {
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => setActiveStep(step.id)}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-left text-xs md:text-sm font-bold transition-colors relative ${
+                  className={`flex flex-col lg:flex-row items-center lg:items-start justify-center lg:justify-start gap-2 lg:gap-3 p-3 rounded-xl text-center lg:text-left text-[11px] lg:text-sm font-bold transition-colors relative h-full w-full ${
                     isActive 
                       ? "bg-primary text-white shadow-md shadow-primary/10" 
                       : "hover:bg-background text-text-muted hover:text-foreground"
-                  } flex-1 cursor-pointer`}
+                  } cursor-pointer`}
                 >
                   <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-white" : "text-text-muted"}`} />
                   <span>{step.label}</span>
