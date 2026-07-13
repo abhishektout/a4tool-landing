@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Sun, Moon, TrendingUp, CheckCircle2 } from "lucide-react";
+import { Sun, Moon, TrendingUp, CheckCircle2, ArrowLeft } from "lucide-react";
 import ShapeGrid from "../../Animations/ShapeGrid";
 
 interface AuthLayoutProps {
@@ -12,6 +13,7 @@ interface AuthLayoutProps {
 }
 
 export default function AuthLayout({ children, variant = "login" }: AuthLayoutProps) {
+  const router = useRouter();
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
@@ -32,7 +34,24 @@ export default function AuthLayout({ children, variant = "login" }: AuthLayoutPr
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex items-center justify-center transition-colors duration-500 p-4 sm:p-6 relative overflow-hidden">
+    <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center transition-colors duration-500 p-4 sm:p-6 gap-3 relative overflow-hidden">
+      {/* Back Button — in-flow, above card */}
+      <motion.div
+        initial={{ opacity: 0, x: -16 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
+        className="w-full max-w-[900px] lg:max-w-[1050px] xl:max-w-[1200px] 2xl:max-w-[1400px] relative z-20"
+      >
+        <button
+          onClick={() => router.back()}
+          className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border-muted/60 bg-bg-card/70 backdrop-blur-xl text-text-muted hover:text-foreground hover:border-primary/30 hover:bg-bg-card/90 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 cursor-pointer active:scale-95"
+          aria-label="Go back"
+        >
+          <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-0.5" />
+          <span className="text-xs font-semibold tracking-wide">Back</span>
+        </button>
+      </motion.div>
+
       {/* Animated ShapeGrid Background */}
       <div className="absolute inset-0 z-0 pointer-events-auto">
         <ShapeGrid

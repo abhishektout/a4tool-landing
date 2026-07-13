@@ -1,6 +1,7 @@
 "use client";
 
-import { Building2, ShieldCheck, HelpCircle } from "lucide-react";
+import { Building2, ShieldCheck, HelpCircle, PhoneCall } from "lucide-react";
+import GlareHover from "@/Animations/GlareHover";
 
 export default function Footer() {
   return (
@@ -29,6 +30,22 @@ export default function Footer() {
               <div><strong>Headquarters:</strong> Bangalore, Karnataka, India</div>
               <div><strong>Contact:</strong> compliance@a4tool.com | +91 9999 999 999</div>
             </div>
+
+            <a
+              href="tel:+919999999999"
+              className="inline-flex -ml-3"
+            >
+              <GlareHover
+                width="auto"
+                height="auto"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-400 hover:text-white px-3 py-2 rounded-lg transition-colors !border-0"
+                borderRadius="0.5rem"
+                background=""
+              >
+                <PhoneCall className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
+                <span>Speak to Expert</span>
+              </GlareHover>
+            </a>
 
             <div className="flex items-center gap-4 pt-2">
               <div className="flex items-center gap-1 text-[10px] text-slate-600 bg-slate-900 px-2.5 py-1 rounded border border-slate-900">

@@ -96,7 +96,7 @@ export default function OrgChart() {
   const [edges, setEdges, onEdgesChange] = useEdgesState(layoutedEdges);
 
   return (
-    <div className="w-full h-full relative overflow-hidden bg-zinc-200 dark:bg-background">
+    <div className="w-full h-full relative overflow-hidden bg-background">
       <ReactFlow
         nodes={nodes}
         edges={edges}

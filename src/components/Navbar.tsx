@@ -7,6 +7,7 @@ import { ModuleKey } from "./Onboarding";
 import { Layers, ChevronDown, Check, Sparkles, PhoneCall, Sun, Moon, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import GlareHover from "../Animations/GlareHover";
+import { AnimatedThemeToggler } from "./ui/animated-theme-toggler";
 
 interface NavbarProps {
   activeSelections: ModuleKey[];
@@ -70,16 +71,9 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
     setTheme(isDark ? "dark" : "light");
   }, []);
 
-  const toggleTheme = () => {
-    const nextTheme = theme === "light" ? "dark" : "light";
-    if (nextTheme === "dark") {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("a4tool_theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("a4tool_theme", "light");
-    }
-    setTheme(nextTheme);
+  const handleThemeChange = (newTheme: "light" | "dark") => {
+    setTheme(newTheme);
+    localStorage.setItem("a4tool_theme", newTheme);
   };
 
   const toggleSelection = (key: ModuleKey) => {
@@ -118,216 +112,245 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 w-full border-b border-border-muted bg-background transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
-          hidden ? "-translate-y-full" : "translate-y-0"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-40 w-full border-b border-border-muted bg-background transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${hidden ? "-translate-y-full" : "translate-y-0"
+          }`}
       >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Left side: Logo & Personalization Pill */}
-        <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-lg tracking-tight shadow-sm shadow-primary/20">
-              A
-            </div>
-            <span className="font-bold text-lg text-foreground tracking-tight">
-              A4Tool <span className="text-primary font-semibold text-xs border border-primary/20 bg-primary/5 rounded px-1.5 py-0.5 ml-1">HRMS</span>
-            </span>
-          </Link>
-
-          {/* Personalization Dropdown Control */}
-          <div className="relative hidden md:block" ref={dropdownRef}>
-            <button
-              onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/10 bg-primary/5 hover:bg-primary/10 text-xs font-semibold text-primary transition-all duration-200 active:scale-95 cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>
-                Personalized: {activeSelections.includes("complete") ? "All Modules" : `${activeSelections.filter(k => k !== "complete").length} Modules`}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          {/* Left side: Logo & Personalization Pill */}
+          <div className="flex items-center gap-6">
+            <Link href="/" className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-lg tracking-tight shadow-sm shadow-primary/20">
+                A
+              </div>
+              <span className="font-bold text-lg text-foreground tracking-tight">
+                A4Tool <span className="text-primary font-semibold text-xs border border-primary/20 bg-primary/5 rounded px-1.5 py-0.5 ml-1">HRMS</span>
               </span>
-              <ChevronDown className="w-3.5 h-3.5 opacity-60" />
-            </button>
+            </Link>
 
-            {dropdownOpen && (
-              <>
-                <div className={`absolute left-0 mt-2 w-72 rounded-xl border border-border-muted p-3 shadow-xl z-20 ${theme === 'dark' ? 'bg-slate-900' : 'bg-[#f0f8ff]'}`}>
-                  <div className="flex justify-between items-center mb-2 pb-2 border-b border-border-muted">
-                    <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Workspace Mode</span>
-                    <button
-                      onClick={() => {
-                        onResetOnboarding();
-                        setDropdownOpen(false);
-                      }}
-                      className="text-[10px] text-primary hover:underline font-semibold"
-                    >
-                      Reset Onboarding
-                    </button>
-                  </div>
-                  <div className="space-y-1">
-                    <button
-                      onClick={() => toggleSelection("complete")}
-                      className={`flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors ${isSelected("complete")
-                        ? "bg-primary/10 text-primary font-semibold"
-                        : "hover:bg-background text-foreground"
-                        }`}
-                    >
-                      <span>Complete Suite</span>
-                      {isSelected("complete") && <Check className="w-3.5 h-3.5 text-primary" />}
-                    </button>
-                    <div className="h-px bg-border-muted my-1" />
-                    {MODULE_OPTIONS.map((item) => (
+            {/* Personalization Dropdown Control */}
+            <div className="relative hidden md:block" ref={dropdownRef}>
+              <button
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/10 bg-primary/5 hover:bg-primary/10 text-xs font-semibold text-primary transition-all duration-200 active:scale-95 cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>
+                  Personalized: {activeSelections.includes("complete") ? "All Modules" : `${activeSelections.filter(k => k !== "complete").length} Modules`}
+                </span>
+                <ChevronDown className="w-3.5 h-3.5 opacity-60" />
+              </button>
+
+              {dropdownOpen && (
+                <>
+                  <div className={`absolute left-0 mt-2 w-72 rounded-xl border border-border-muted p-3 shadow-xl z-20 ${theme === 'dark' ? 'bg-slate-900' : 'bg-[#f0f8ff]'}`}>
+                    <div className="flex justify-between items-center mb-2 pb-2 border-b border-border-muted">
+                      <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Workspace Mode</span>
                       <button
-                        key={item.key}
-                        onClick={() => toggleSelection(item.key)}
-                        className={`flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors ${isSelected(item.key)
-                          ? "bg-primary/5 text-foreground font-semibold"
-                          : "hover:bg-background text-text-muted hover:text-foreground"
+                        onClick={() => {
+                          onResetOnboarding();
+                          setDropdownOpen(false);
+                        }}
+                        className="text-[10px] text-primary hover:underline font-semibold"
+                      >
+                        Reset Onboarding
+                      </button>
+                    </div>
+                    <div className="space-y-1">
+                      <button
+                        onClick={() => toggleSelection("complete")}
+                        className={`flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors ${isSelected("complete")
+                          ? "bg-primary/10 text-primary font-semibold"
+                          : "hover:bg-background text-foreground"
                           }`}
                       >
-                        <span>{item.label}</span>
-                        {isSelected(item.key) && <Check className="w-3.5 h-3.5 text-primary" />}
+                        <span>Complete Suite</span>
+                        {isSelected("complete") && <Check className="w-3.5 h-3.5 text-primary" />}
                       </button>
-                    ))}
+                      <div className="h-px bg-border-muted my-1" />
+                      {MODULE_OPTIONS.map((item) => (
+                        <button
+                          key={item.key}
+                          onClick={() => toggleSelection(item.key)}
+                          className={`flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors ${isSelected(item.key)
+                            ? "bg-primary/5 text-foreground font-semibold"
+                            : "hover:bg-background text-text-muted hover:text-foreground"
+                            }`}
+                        >
+                          <span>{item.label}</span>
+                          {isSelected(item.key) && <Check className="w-3.5 h-3.5 text-primary" />}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </>
-            )}
+                </>
+              )}
+            </div>
           </div>
-        </div>
 
-        {/* Center: Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-8">
-          {[
-            { href: "/challenges", label: "Challenges" },
-            { href: "/solutions", label: "Solutions" },
-            { href: "/platform", label: "Platform" },
-            { href: "/why-a4tool", label: "Why A4Tool" },
-            { href: "/pricing", label: "Pricing" },
-          ].map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-sm transition-colors ${isActive
-                  ? "font-bold text-primary"
-                  : "font-semibold text-text-muted hover:text-foreground"
-                  }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+          {/* Center: Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-8">
+            {[
+              { href: "/challenges", label: "Challenges" },
+              { href: "/solutions", label: "Solutions" },
+              { href: "/platform", label: "Platform" },
+              { href: "/why-a4tool", label: "Why A4Tool" },
+              { href: "/about-us", label: "About Us" },
+              { href: "/pricing", label: "Pricing" },
+            ].map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`text-sm transition-colors ${isActive
+                    ? "font-bold text-primary"
+                    : "font-semibold text-text-muted hover:text-foreground"
+                    }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-        {/* Right side: CTAs */}
-        <div className="flex items-center gap-3">
-          {/* Theme Toggler Switch */}
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-lg border border-border-muted hover:bg-card text-text-muted hover:text-foreground transition-colors cursor-pointer"
-            aria-label="Toggle Theme"
-          >
-            {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-          </button>
+          {/* Right side: CTAs */}
+          <div className="flex items-center gap-3">
+            {/* Theme Toggler Switch */}
+            <AnimatedThemeToggler
+              theme={theme}
+              onThemeChange={handleThemeChange}
+              variant="circle"
+              className="p-2 rounded-lg border border-border-muted hover:bg-card text-text-muted hover:text-foreground transition-colors cursor-pointer flex items-center justify-center [&_svg]:w-4 [&_svg]:h-4"
+              aria-label="Toggle Theme"
+            />
 
-          <a
+            {/*<a
             href="tel:+919999999999"
             className="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-text-muted hover:text-foreground px-3 py-2 rounded-lg transition-colors"
           >
             <PhoneCall className="w-4 h-4 text-text-muted" />
             <span>Speak to Expert</span>
-          </a>
-          <a 
-            href="#demo" 
-            className="hidden lg:inline-flex"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-          >
-            <GlareHover
-              width="auto"
-              height="auto"
-              className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-all duration-200 active:scale-95 shadow-sm shadow-primary/10 !border-0"
-              borderRadius="0.5rem"
-              background=""
+          </a>*/}
+            <Link
+              href="/login"
+              className="hidden lg:inline-flex"
             >
-              Book Demo
-            </GlareHover>
-          </a>
+              <GlareHover
+                width="auto"
+                height="auto"
+                className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-all duration-200 active:scale-95 shadow-sm shadow-primary/10 !border-0"
+                borderRadius="0.5rem"
+                background=""
+              >
+                Login
+              </GlareHover>
+            </Link>
+            <a
+              href="#demo"
+              className="hidden lg:inline-flex"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
+              <GlareHover
+                width="auto"
+                height="auto"
+                className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-bold text-sm transition-all duration-200 active:scale-95 shadow-sm shadow-primary/10 !border-0"
+                borderRadius="0.5rem"
+                background=""
+              >
+                Book Demo
+              </GlareHover>
+            </a>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg border border-border-muted hover:bg-card text-text-muted hover:text-foreground transition-colors cursor-pointer"
-            aria-label="Toggle Mobile Menu"
-          >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
+            {/* Mobile Menu Toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2 rounded-lg border border-border-muted hover:bg-card text-text-muted hover:text-foreground transition-colors cursor-pointer"
+              aria-label="Toggle Mobile Menu"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Mobile Menu Dropdown */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden border-b border-border-muted bg-background overflow-hidden"
-          >
-            <div className="px-4 py-4 flex flex-col gap-2">
-              {[
-                { href: "/challenges", label: "Challenges" },
-                { href: "/solutions", label: "Solutions" },
-                { href: "/platform", label: "Platform" },
-                { href: "/why-a4tool", label: "Why A4Tool" },
-                { href: "/pricing", label: "Pricing" },
-              ].map((link) => {
-                const isActive = pathname === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`block text-base py-3 px-4 rounded-lg transition-colors ${
-                      isActive
+        {/* Mobile Menu Dropdown */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="lg:hidden border-b border-border-muted bg-background overflow-hidden"
+            >
+              <div className="px-4 py-4 flex flex-col gap-2">
+                {[
+                  { href: "/challenges", label: "Challenges" },
+                  { href: "/solutions", label: "Solutions" },
+                  { href: "/platform", label: "Platform" },
+                  { href: "/why-a4tool", label: "Why A4Tool" },
+                  { href: "/about-us", label: "About Us" },
+                  { href: "/pricing", label: "Pricing" },
+                ].map((link) => {
+                  const isActive = pathname === link.href;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`block text-base py-3 px-4 rounded-lg transition-colors ${isActive
                         ? "bg-primary/5 font-bold text-primary"
                         : "font-medium text-text-muted hover:bg-card hover:text-foreground"
-                    }`}
+                        }`}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+
+                <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-border-muted">
+                  <Link
+                    href="/login"
+                    className="col-span-2 block"
+                    onClick={() => setMobileMenuOpen(false)}
                   >
-                    {link.label}
+                    <GlareHover
+                      width="100%"
+                      height="auto"
+                      className="flex w-full items-center justify-center gap-2 text-sm font-semibold text-white bg-primary py-2.5 rounded-lg active:scale-95 transition-transform shadow-sm shadow-primary/20"
+                      borderRadius="0.5rem"
+                      background=""
+                    >
+                      <span>Login</span>
+                    </GlareHover>
                   </Link>
-                );
-              })}
-              
-              <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-border-muted">
-                <a
-                  href="tel:+919999999999"
-                  className="flex items-center justify-center gap-2 text-sm font-semibold text-foreground bg-card border border-border-muted py-2.5 rounded-lg active:scale-95 transition-transform"
-                >
-                  <PhoneCall className="w-4 h-4 text-text-muted" />
-                  <span>Call Us</span>
-                </a>
-                <a
-                  href="#demo"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    setTimeout(() => {
-                      document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
-                  }}
-                  className="flex items-center justify-center gap-2 text-sm font-semibold text-white bg-primary py-2.5 rounded-lg active:scale-95 transition-transform shadow-sm shadow-primary/20"
-                >
-                  <span>Book Demo</span>
-                </a>
+                  <a
+                    href="tel:+919999999999"
+                    className="flex items-center justify-center gap-2 text-sm font-semibold text-foreground bg-card border border-border-muted py-2.5 rounded-lg active:scale-95 transition-transform"
+                  >
+                    <PhoneCall className="w-4 h-4 text-text-muted" />
+                    <span>Call Us</span>
+                  </a>
+                  <a
+                    href="#demo"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setMobileMenuOpen(false);
+                      setTimeout(() => {
+                        document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' });
+                      }, 100);
+                    }}
+                    className="flex items-center justify-center gap-2 text-sm font-semibold text-white bg-primary py-2.5 rounded-lg active:scale-95 transition-transform shadow-sm shadow-primary/20"
+                  >
+                    <span>Book Demo</span>
+                  </a>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
       {/* Spacer to prevent content from hiding behind the fixed navbar */}
       <div className="h-16" />
     </>
