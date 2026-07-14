@@ -290,11 +290,11 @@ export default function Solves() {
         </div>
 
         {/* Tab-driven Problem/Solution Board */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* LEFT: Selector Column — staggered scroll entrance */}
           <motion.div
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 lg:col-span-4 gap-2 lg:gap-3"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 lg:col-span-4 gap-2 lg:gap-3 lg:h-full"
             variants={selectorContainerVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}

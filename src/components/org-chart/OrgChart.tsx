@@ -35,7 +35,7 @@ const initialEdges: Edge[] = [
   // This edge tells the layout engine to place Himani (8) next to Subham (3),
   // but `hidden: true` means no visible line will be drawn from Swati (2).
   { id: 'e2-8', source: '2', target: '8', hidden: true },
-  { id: 'e2-9', source: '2', target: '9', hidden: true },
+  { id: 'e2-9', source: '1', target: '9', hidden: true },
 
   { id: 'e3-4', source: '3', target: '4' },
   { id: 'e3-5', source: '3', target: '5' },

@@ -141,13 +141,6 @@ export default function WorkforceLifecycle() {
                 >
                   <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-white" : "text-text-muted"}`} />
                   <span>{step.label}</span>
-                  {isActive && (
-                    <motion.div 
-                      layoutId="activeIndicator"
-                      className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-primary rounded-full hidden md:block"
-                      transition={contentSpring}
-                    />
-                  )}
                 </motion.button>
               );
             })}
