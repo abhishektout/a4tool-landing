@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Cookies from "js-cookie";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PayrollCalculatorContent from "@/components/PayrollCalculatorContent";
@@ -11,7 +12,7 @@ export default function PayrollCalculatorPage() {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem("a4tool_selections");
+    const saved = Cookies.get("a4tool_selections");
     if (saved) {
       try { setActiveSelections(JSON.parse(saved)); } catch (e) { }
     }
@@ -20,12 +21,14 @@ export default function PayrollCalculatorPage() {
 
   const handleUpdateSelections = (selections: ModuleKey[]) => {
     setActiveSelections(selections);
-    localStorage.setItem("a4tool_selections", JSON.stringify(selections));
+    Cookies.set("a4tool_selections", JSON.stringify(selections), { expires: 365, path: '/' });
+    window.dispatchEvent(new Event("a4tool_selections_updated"));
   };
 
   const handleResetOnboarding = () => {
-    localStorage.removeItem("a4tool_onboarded");
-    localStorage.removeItem("a4tool_selections");
+    Cookies.remove("a4tool_onboarded", { path: '/' });
+    Cookies.remove("a4tool_selections", { path: '/' });
+    window.dispatchEvent(new Event("a4tool_selections_updated"));
     window.location.href = "/";
   };
 

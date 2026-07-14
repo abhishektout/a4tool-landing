@@ -1,107 +1,61 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import Navbar from "@/components/Navbar";
+import NavbarWrapper from "@/components/NavbarWrapper";
 import Footer from "@/components/Footer";
 import FooterCTA from "@/components/FooterCTA";
 import TestimonialsSection from "@/components/testimonial";
-import { ModuleKey } from "@/components/Onboarding";
 import { Shield, Layers, Layout, Sparkles, Globe, Cpu, Award, ShieldCheck, Target } from "lucide-react";
 import Link from "next/link";
-import GlareHover from "@/Animations/GlareHover";
+import AboutHeroCTA from "@/components/AboutHeroCTA";
 import OrgChart from "@/components/org-chart/OrgChart";
 
+const excellenceFeatures = [
+  {
+    title: "Architectural Automation",
+    desc: "Precision-engineered workflows that eliminate manual overhead.",
+    icon: Cpu,
+    color: "bg-blue-600",
+  },
+  {
+    title: "Vault Security",
+    desc: "ISO-27001, PCI Compliance, and SOC2 certified. Military-grade encryption for your most sensitive human capital data.",
+    icon: Shield,
+    color: "bg-purple-600",
+  },
+  {
+    title: "Infinite Scalability",
+    desc: "A foundation built to support organizations of any magnitude.",
+    icon: Layers,
+    color: "bg-purple-500",
+  },
+  {
+    title: "Standard UX",
+    desc: "The A4 standard of design: clean, functional, and undeniably premium.",
+    icon: Layout,
+    color: "bg-cyan-500",
+  },
+  {
+    title: "Predictive Intelligence",
+    desc: "Anticipate organizational needs before they manifest.",
+    icon: Sparkles,
+    color: "bg-pink-500",
+  },
+  {
+    title: "Global Nexus",
+    desc: "Seamlessly connect distributed teams across every timezone.",
+    icon: Globe,
+    color: "bg-orange-500",
+  },
+];
+
+const complianceBadges = [
+  { title: "ISO-27001", subtitle: "DATA SECURITY STANDARD", icon: Shield },
+  { title: "PCI DSS", subtitle: "PAYMENT COMPLIANCE", icon: Award },
+  { title: "SOC2 Type II", subtitle: "OPERATIONAL SECURITY", icon: ShieldCheck },
+];
+
 export default function AboutUsPage() {
-  const [activeSelections, setActiveSelections] = useState<ModuleKey[]>([]);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    const saved = localStorage.getItem("a4tool_selections");
-    if (saved) {
-      try {
-        setActiveSelections(JSON.parse(saved));
-      } catch (e) { }
-    }
-    setHydrated(true);
-  }, []);
-
-  const handleUpdateSelections = (selections: ModuleKey[]) => {
-    setActiveSelections(selections);
-    localStorage.setItem("a4tool_selections", JSON.stringify(selections));
-  };
-
-  const handleResetOnboarding = () => {
-    localStorage.removeItem("a4tool_onboarded");
-    localStorage.removeItem("a4tool_selections");
-    window.location.href = "/";
-  };
-
-  if (!hydrated) return null;
-
-  const excellenceFeatures = [
-    {
-      title: "Architectural Automation",
-      desc: "Precision-engineered workflows that eliminate manual overhead.",
-      icon: Cpu,
-      color: "bg-blue-600",
-    },
-    {
-      title: "Vault Security",
-      desc: "ISO-27001, PCI Compliance, and SOC2 certified. Military-grade encryption for your most sensitive human capital data.",
-      icon: Shield,
-      color: "bg-purple-600",
-    },
-    {
-      title: "Infinite Scalability",
-      desc: "A foundation built to support organizations of any magnitude.",
-      icon: Layers,
-      color: "bg-purple-500",
-    },
-    {
-      title: "Standard UX",
-      desc: "The A4 standard of design: clean, functional, and undeniably premium.",
-      icon: Layout,
-      color: "bg-cyan-500",
-    },
-    {
-      title: "Predictive Intelligence",
-      desc: "Anticipate organizational needs before they manifest.",
-      icon: Sparkles,
-      color: "bg-pink-500",
-    },
-    {
-      title: "Global Nexus",
-      desc: "Seamlessly connect distributed teams across every timezone.",
-      icon: Globe,
-      color: "bg-orange-500",
-    },
-  ];
-
-  const complianceBadges = [
-    {
-      title: "ISO-27001",
-      subtitle: "DATA SECURITY STANDARD",
-      icon: Shield,
-    },
-    {
-      title: "PCI DSS",
-      subtitle: "PAYMENT COMPLIANCE",
-      icon: Award,
-    },
-    {
-      title: "SOC2 Type II",
-      subtitle: "OPERATIONAL SECURITY",
-      icon: ShieldCheck,
-    },
-  ];
-
   return (
     <div className="relative min-h-screen bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary">
-      <Navbar
-        activeSelections={activeSelections}
-        onUpdateSelections={handleUpdateSelections}
-        onResetOnboarding={handleResetOnboarding}
-      />
+      <NavbarWrapper />
 
       <main className="relative pt-24 overflow-hidden">
 
@@ -120,23 +74,7 @@ export default function AboutUsPage() {
             A4 Tool is the definitive standard for modern HR. We bring architectural precision to workforce management, helping you scale with intelligent, 3D-optimized workflows.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="#demo"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              <GlareHover
-                width="auto"
-                height="auto"
-                background=""
-                className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-base transition-all duration-200 active:scale-95 shadow-lg shadow-primary/25 !border-0"
-                borderRadius="0.75rem"
-              >
-                Book a Demo
-              </GlareHover>
-            </a>
+            <AboutHeroCTA />
             <Link
               href="/platform"
               className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl border-2 border-border-muted bg-transparent hover:bg-primary/5 hover:border-primary/30 text-foreground font-bold text-base transition-all duration-200 active:scale-95"
@@ -167,9 +105,7 @@ export default function AboutUsPage() {
                   <feature.icon className="w-7 h-7" strokeWidth={2.5} />
                 </div>
                 <h3 className="font-bold text-xl text-foreground mb-3">{feature.title}</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  {feature.desc}
-                </p>
+                <p className="text-sm text-text-muted leading-relaxed">{feature.desc}</p>
               </div>
             ))}
           </div>
@@ -230,7 +166,7 @@ export default function AboutUsPage() {
                 We build for evolution.
               </p>
               <p className="text-base text-text-muted leading-relaxed mb-10">
-                A4 Tool isn't just a platform; it's a philosophy. We believe that HR should be as precise as engineering and as inspiring as art. Our mission is to provide the architectural framework for the next generation of global enterprises.
+                A4 Tool isn&apos;t just a platform; it&apos;s a philosophy. We believe that HR should be as precise as engineering and as inspiring as art. Our mission is to provide the architectural framework for the next generation of global enterprises.
               </p>
 
               <div className="grid grid-cols-2 gap-y-8 gap-x-4 border-l-2 border-primary/20 pl-6">

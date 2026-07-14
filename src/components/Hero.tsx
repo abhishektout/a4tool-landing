@@ -127,7 +127,6 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
             rootMargin="-100px"
             textAlign="center"
             onLetterAnimationComplete={handleAnimationComplete}
-            showCallback
           />
 
 

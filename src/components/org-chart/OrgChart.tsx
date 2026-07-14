@@ -10,6 +10,7 @@ import {
   Controls,
   Edge,
   Node,
+  Position,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import dagre from 'dagre';
@@ -71,8 +72,8 @@ const getLayoutedElements = (nodes: Node[], edges: Edge[], direction = 'TB') => 
     const nodeWithPosition = dagreGraph.node(node.id);
     const newNode = { ...node };
 
-    newNode.targetPosition = isHorizontal ? 'left' : 'top';
-    newNode.sourcePosition = isHorizontal ? 'right' : 'bottom';
+    newNode.targetPosition = isHorizontal ? Position.Left : Position.Top;
+    newNode.sourcePosition = isHorizontal ? Position.Right : Position.Bottom;
 
     // Shift dagre anchor point to React Flow top-left anchor point
     newNode.position = {

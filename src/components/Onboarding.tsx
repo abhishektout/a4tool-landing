@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Cookies from "js-cookie";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CreditCard,
@@ -102,15 +103,15 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
   const handleFinish = () => {
     // If nothing selected, default to complete
     const finalSelections: ModuleKey[] = selected.length === 0 ? ["complete"] : selected;
-    localStorage.setItem("a4tool_onboarded", "true");
-    localStorage.setItem("a4tool_selections", JSON.stringify(finalSelections));
+    Cookies.set("a4tool_onboarded", "true", { expires: 365, path: '/' });
+    Cookies.set("a4tool_selections", JSON.stringify(finalSelections), { expires: 365, path: '/' });
     onComplete(finalSelections);
   };
 
   // Skip animations on load and check if already selected
   useEffect(() => {
-    const isCompleted = localStorage.getItem("a4tool_onboarded");
-    const saved = localStorage.getItem("a4tool_selections");
+    const isCompleted = Cookies.get("a4tool_onboarded");
+    const saved = Cookies.get("a4tool_selections");
     if (isCompleted && saved) {
       try {
         onComplete(JSON.parse(saved) as ModuleKey[]);

@@ -71,11 +71,11 @@ const staggerContainer = {
 };
 const staggerItem = {
   hidden: { opacity: 0, x: -30, scale: 0.93 },
-  visible: { opacity: 1, x: 0, scale: 1, transition: { type: "spring", stiffness: 260, damping: 20, mass: 0.8 } },
+  visible: { opacity: 1, x: 0, scale: 1, transition: { type: "spring" as const, stiffness: 260, damping: 20, mass: 0.8 } },
 };
 const panelVariants = {
   hidden: { opacity: 0, y: 30, scale: 0.96 },
-  visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 200, damping: 22, delay: 0.3 } },
+  visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring" as const, stiffness: 200, damping: 22, delay: 0.3 } },
 };
 const contentSpring = { type: "spring" as const, stiffness: 300, damping: 24, mass: 0.7 };
 const detailStagger = {
@@ -208,7 +208,7 @@ export default function WorkforceLifecycle() {
           {/* Right panel: compliance ledger output and simulator */}
           <motion.div
             className="lg:col-span-5 border border-border-muted rounded-2xl p-6 bg-card flex flex-col justify-between shadow-xs relative overflow-hidden"
-            variants={{ hidden: { opacity: 0, y: 30, scale: 0.96 }, visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 200, damping: 22, delay: 0.45 } } }}
+            variants={{ hidden: { opacity: 0, y: 30, scale: 0.96 }, visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring" as const, stiffness: 200, damping: 22, delay: 0.45 } } }}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
           >

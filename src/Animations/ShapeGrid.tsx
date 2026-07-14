@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useRef, useEffect } from 'react';
 
 type CanvasStrokeStyle = string | CanvasGradient | CanvasPattern;
@@ -393,11 +395,27 @@ const ShapeGrid: React.FC<ShapeGridProps> = ({
         canvas.addEventListener('mouseleave', handleMouseLeave);
         requestRef.current = requestAnimationFrame(updateAnimation);
 
+        // Pause animation when tab is backgrounded to save CPU/GPU
+        const handleVisibilityChange = () => {
+            if (document.hidden) {
+                if (requestRef.current) {
+                    cancelAnimationFrame(requestRef.current);
+                    requestRef.current = null;
+                }
+            } else {
+                if (!requestRef.current) {
+                    requestRef.current = requestAnimationFrame(updateAnimation);
+                }
+            }
+        };
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+
         return () => {
             window.removeEventListener('resize', resizeCanvas);
             if (requestRef.current) cancelAnimationFrame(requestRef.current);
             canvas.removeEventListener('mousemove', handleMouseMove);
             canvas.removeEventListener('mouseleave', handleMouseLeave);
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
         };
     }, [direction, speed, borderColor, hoverFillColor, squareSize, shape, hoverTrailAmount]);
 

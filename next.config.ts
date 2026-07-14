@@ -1,12 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverActions: {
-    allowedOrigins: [
-      'localhost:3000', 
-      '*.ngrok-free.dev', 
-      '*.ngrok.app', 
-      '*.ngrok.io'
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "i.pravatar.cc",
+      },
     ],
   },
 };

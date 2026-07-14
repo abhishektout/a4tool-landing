@@ -213,7 +213,7 @@ const selectorItemVariants = {
     x: 0,
     scale: 1,
     transition: {
-      type: "spring",
+      type: "spring" as const,
       stiffness: 260,
       damping: 20,
       mass: 0.8,
@@ -228,7 +228,7 @@ const panelEntranceVariants = {
     y: 0,
     scale: 1,
     transition: {
-      type: "spring",
+      type: "spring" as const,
       stiffness: 200,
       damping: 22,
       mass: 1,

@@ -1,5 +1,6 @@
 import { Handle, Position } from '@xyflow/react';
 import React from 'react';
+import Image from 'next/image';
 
 interface OrgChartNodeData {
   name: string;
@@ -15,10 +16,12 @@ export default function OrgChartNode({ data }: { data: OrgChartNodeData }) {
 
       {/* Profile Image */}
       <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-border-muted group-hover:border-amber-500/50 transition-colors mb-3 shadow-sm relative">
-        <img
+        <Image
           src={data.imageUrl}
           alt={data.name}
-          className="w-full h-full object-cover"
+          fill
+          className="object-cover"
+          sizes="64px"
         />
       </div>
 
