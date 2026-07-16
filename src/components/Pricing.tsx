@@ -1,61 +1,273 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Sparkles } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Check, ArrowRight, ShieldCheck, Clock, Zap, Smartphone, Sparkles } from "lucide-react";
+
+import ShinyButton from "@/Animations/ShinyButton";
+import { cn } from "@/lib/utils";
+
+type PlanId = "starter" | "growth" | "scale" | "enterprise";
+
+const plansData = {
+  starter: {
+    name: "Starter",
+    priceMonthly: 49,
+    modules: [
+      { id: "core_hr", name: "Core HR & Employee DB" },
+      { id: "attendance", name: "Time & Attendance" },
+      { id: "leave", name: "Leave Management" },
+      { id: "reports_basic", name: "Basic Reports" },
+      { id: "ess", name: "Employee Self-Service" }
+    ]
+  },
+  growth: {
+    name: "Growth",
+    priceMonthly: 95,
+    modules: [
+      { id: "core_hr", name: "Core HR & Employee DB" },
+      { id: "attendance", name: "Time & Attendance" },
+      { id: "leave", name: "Leave Management" },
+      { id: "payroll", name: "Payroll Management" },
+      { id: "payroll_advanced", name: "Advanced Payroll ( Compliance, Bonus , FNF )" },
+      { id: "hiring", name: "Hiring & Onboarding" },
+      { id: "asset", name: "Asset Management" },
+      { id: "invoicing", name: "Invoicing & Payments" },
+      { id: "workflows", name: "Workflow Automation" },
+      { id: "ess", name: "Employee Self-Service" },
+      { id: "reports_basic", name: "Basic Reports" },
+      { id: "reports_advanced", name: "Advanced Reports and Analytics" }
+    ]
+  },
+  scale: {
+    name: "Scale",
+    priceMonthly: 159,
+    modules: [
+      { id: "core_hr", name: "Core HR & Employee DB" },
+      { id: "attendance", name: "Time & Attendance" },
+      { id: "leave", name: "Leave Management" },
+      { id: "payroll", name: "Payroll Management" },
+      { id: "payroll_advanced", name: "Advanced Payroll ( Compliance, Bonus , FNF )" },
+      { id: "hiring", name: "Hiring & Onboarding" },
+      { id: "asset", name: "Asset Management" },
+      { id: "invoicing", name: "Invoicing & Payments" },
+      { id: "workflows", name: "Workflow Automation" },
+      { id: "ess", name: "Employee Self-Service" },
+      { id: "reports_basic", name: "Basic Reports" },
+      { id: "reports_advanced", name: "Advanced Reports and Analytics" },
+      { id: "performance", name: "Performance & Career" },
+      { id: "okrs", name: "OKRs / Goal Tracking" },
+      { id: "compliance", name: "Data Protection & Controls" },
+      { id: "api", name: "API Integrations" },
+      { id: "offboarding", name: "Offboarding and Full & Final Settlements " },
+      { id: "rbam", name: "Role-based Access & Audit Logs" },
+      { id: "priority", name: "Priority Support" }
+    ]
+  },
+  enterprise: {
+    name: "Enterprise",
+    priceMonthly: 0,
+    modules: [
+      { id: "all_features", name: "All Scale Features" },
+      { id: "account_mgr", name: "Dedicated Account Manager" },
+      { id: "custom_int", name: "Custom Integrations" },
+      { id: "sla", name: "SLA & Security Controls" }
+    ]
+  }
+};
 
 export default function Pricing() {
+  const [isAnnual, setIsAnnual] = useState(true);
+
+  const [selectedPlan, setSelectedPlan] = useState<PlanId>("growth");
   const [employees, setEmployees] = useState(10);
+  const router = useRouter();
 
-  const services = [
-    { id: "core", name: "Core HR", pricePerEmployee: 10 },
-    { id: "payroll", name: "Payroll", pricePerEmployee: 10 },
-    { id: "attendance", name: "Attendance", pricePerEmployee: 10 },
-    { id: "performance", name: "Performance", pricePerEmployee: 10 },
-    { id: "recruitment", name: "Recruitment", pricePerEmployee: 10 },
-    { id: "expenses", name: "Expenses", pricePerEmployee: 10 },
-  ];
+  const currentPlan = plansData[selectedPlan];
+  const ratePerEmployee = selectedPlan === "enterprise"
+    ? 0
+    : (isAnnual ? Math.floor(currentPlan.priceMonthly * 0.8) : currentPlan.priceMonthly);
 
-  const [selectedServices, setSelectedServices] = useState(["core"]);
-
-  const toggleService = (id: string) => {
-    if (selectedServices.includes(id)) {
-      if (selectedServices.length > 1) {
-        setSelectedServices(selectedServices.filter(s => s !== id));
-      }
-    } else {
-      setSelectedServices([...selectedServices, id]);
-    }
-  };
-
-  const totalPricePerEmployee = selectedServices.length * 10;
-  const estimatedMonthly = employees * totalPricePerEmployee;
+  const estimatedMonthly = employees * ratePerEmployee;
 
   return (
-    <section id="pricing" className="py-8 md:py-12 bg-background border-y border-border-muted transition-colors duration-250 relative overflow-hidden">
-      {/* Background decorations */}
+    <section id="pricing" className="pt-10 pb-10 md:pt-16 md:pb-16 bg-background border-y border-border-muted relative overflow-hidden transition-colors duration-250">
+      {/* Background */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-      <div className="absolute -top-48 -left-48 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-48 -right-48 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl pointer-events-none transform translate-x-1/3 -translate-y-1/3" />
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-3xl pointer-events-none transform -translate-x-1/3 translate-y-1/3" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/5 border border-primary/10 px-3 py-1 rounded-full mb-4 inline-block">
-            Transparent Pricing
-          </span>
+        <div className="text-center max-w-4xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mb-6">
-            Pricing tailored to your needs
+            Simple, Transparent Pricing for Your Entire HR Operations
           </h2>
-          <p className="text-lg text-text-muted">
-            An all-in-one platform for HR, Payroll, and Finance. Start with Core, add more as you grow.
+          <p className="text-lg md:text-xl text-text-muted mb-8 max-w-3xl mx-auto leading-relaxed">
+            Rated 4.9/5 by 500+ Indian Startups. The only HRMS that handles the "Indian Compliance Nightmare" automatically. Save 10 hours a week and keep your employees happy.
           </p>
+
+          {/* Billing Toggle */}
+          <div className="flex items-center justify-center gap-3">
+            <span className={cn("text-sm font-semibold", !isAnnual ? "text-foreground" : "text-text-muted")}>Monthly</span>
+            <button
+              onClick={() => setIsAnnual(!isAnnual)}
+              className="relative inline-flex h-7 w-14 items-center rounded-full bg-primary/20 border border-primary/30 transition-colors focus:outline-none"
+            >
+              <span className={cn("inline-block h-5 w-5 transform rounded-full bg-primary transition-transform", isAnnual ? "translate-x-8" : "translate-x-1")} />
+            </button>
+            <span className={cn("text-sm font-semibold flex items-center gap-2", isAnnual ? "text-foreground" : "text-text-muted")}>
+              Yearly <span className="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400 text-xs py-0.5 px-2 rounded-full font-bold">20% discount</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Pricing Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
+
+          {/* Starter */}
+          <div
+            onClick={() => setSelectedPlan("starter")}
+            className={cn("bg-card border rounded-3xl p-8 flex flex-col relative transition-all cursor-pointer", selectedPlan === "starter" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-border-muted shadow-sm hover:border-primary/30")}
+          >
+            <div className="mb-8">
+              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-2">Starter</h3>
+              <p className="text-sm text-text-muted mb-6 h-10">For small companies / startups (5-20 employees)</p>
+              <div className="flex items-baseline gap-1 mb-2">
+                <span className="text-4xl font-extrabold text-foreground">₹{isAnnual ? Math.floor(49 * 0.8) : 49}</span>
+                <span className="text-text-muted font-medium">/ user / mo</span>
+              </div>
+              <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium h-4">{isAnnual ? "Billed annually (1 month free)" : ""}</p>
+            </div>
+
+            <button className="w-full py-3 px-4 rounded-xl bg-foreground text-background font-bold mb-8 hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+              Get Started for Free <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <div className="flex-1">
+              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-4">What's Included</p>
+              <ul className="space-y-4 text-sm text-text-muted">
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Time & Attendance</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Employee Database (Core HR)</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Basic Reports</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Leave Management</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Employee Self-Service (ESS)</span></li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Growth */}
+          <div
+            onClick={() => setSelectedPlan("growth")}
+            className={cn("bg-card border-2 rounded-3xl p-8 shadow-xl flex flex-col relative transform lg:-translate-y-4 z-10 transition-all cursor-pointer", selectedPlan === "growth" ? "border-primary ring-4 ring-primary/20 bg-primary/5" : "border-primary/50 shadow-primary/10 hover:border-primary")}
+          >
+            <div className="absolute -top-4 inset-x-0 flex justify-center">
+              <span className="bg-primary text-white text-xs font-bold uppercase tracking-wider py-1.5 px-4 rounded-full shadow-md">Most Popular Choice</span>
+            </div>
+            <div className="mb-8 mt-4">
+              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-2">Growth</h3>
+              <p className="text-sm text-text-muted mb-6 h-10">For growing companies (best for fast growing startup)</p>
+              <div className="flex items-baseline gap-1 mb-2">
+                <span className="text-4xl font-extrabold text-foreground">₹{isAnnual ? Math.floor(95 * 0.8) : 95}</span>
+                <span className="text-text-muted font-medium">/ user / mo</span>
+              </div>
+              <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium h-4">{isAnnual ? "Billed annually (1 month free)" : ""}</p>
+            </div>
+
+            <div className="mb-8 w-full">
+              <ShinyButton className="w-full flex justify-center gap-2 py-3 rounded-xl shadow-lg shadow-primary/25">
+                Start My Free Trial <ArrowRight className="w-4 h-4" />
+              </ShinyButton>
+            </div>
+
+            <div className="flex-1">
+              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-4">What's Included</p>
+              <ul className="space-y-4 text-sm text-text-muted">
+                <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span><strong>Everything in Starter +</strong></span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span>Payroll Management</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span>Hiring & Onboarding</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span>Asset Management</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span>Advanced Payroll (compliance, bonuses)</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span>Invoicing & Payments</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span>Workflow Automation</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span>Advanced Reports & Analytics</span></li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Scale */}
+          <div
+            onClick={() => setSelectedPlan("scale")}
+            className={cn("bg-card border rounded-3xl p-8 flex flex-col relative transition-all cursor-pointer", selectedPlan === "scale" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-border-muted shadow-sm hover:border-primary/30")}
+          >
+            <div className="mb-8">
+              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-2">Scale</h3>
+              <p className="text-sm text-text-muted mb-6 h-10">For large teams / scaling companies</p>
+              <div className="flex items-baseline gap-1 mb-2">
+                <span className="text-4xl font-extrabold text-foreground">₹{isAnnual ? Math.floor(159 * 0.8) : 159}</span>
+                <span className="text-text-muted font-medium">/ user / mo</span>
+              </div>
+              <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium h-4">{isAnnual ? "Billed annually (1 month free)" : ""}</p>
+            </div>
+
+            <button className="w-full py-3 px-4 rounded-xl bg-foreground text-background font-bold mb-8 hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+              Upgrade My HR Now <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <div className="flex-1">
+              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-4">What's Included</p>
+              <ul className="space-y-4 text-sm text-text-muted">
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span><strong>Everything in Growth +</strong></span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Performance & Career Management</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>OKRs / Goal Tracking</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Offboarding & Final Settlement</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Data Protection & Controls</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Role-based Access & Audit Logs</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>API Integrations / Customization</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Priority Support</span></li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Enterprise */}
+          <div
+            onClick={() => setSelectedPlan("enterprise")}
+            className={cn("bg-card border rounded-3xl p-8 flex flex-col relative transition-all cursor-pointer", selectedPlan === "enterprise" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-border-muted shadow-sm hover:border-primary/30")}
+          >
+            <div className="mb-8">
+              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-2">Enterprise</h3>
+              <p className="text-sm text-text-muted mb-6 h-10">Custom clients</p>
+              <div className="flex items-baseline gap-1 mb-2">
+                <span className="text-4xl font-extrabold text-foreground">Custom</span>
+              </div>
+              <p className="text-xs text-transparent font-medium h-4">Custom pricing</p>
+            </div>
+
+            <button className="w-full py-3 px-4 rounded-xl bg-background border border-border-muted text-foreground font-bold mb-8 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 shadow-sm">
+              Contact Sales <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <div className="flex-1">
+              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-4">What's Included</p>
+              <ul className="space-y-4 text-sm text-text-muted">
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span><strong>All features</strong></span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Dedicated Account Manager</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Custom integrations</span></li>
+                <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>SLA & security controls</span></li>
+              </ul>
+            </div>
+          </div>
+
         </div>
 
         {/* Pricing Calculator */}
-        <div className="bg-card border border-border-muted rounded-3xl shadow-2xl p-6 md:p-10 mb-16 backdrop-blur-sm">
+        <div className="bg-card border border-border-muted rounded-3xl shadow-2xl p-6 md:p-10 mb-24 backdrop-blur-sm relative overflow-hidden">
+          {/* Background decorations for calculator */}
+          <div className="absolute -top-48 -left-48 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="flex flex-col lg:flex-row gap-12">
+          <div className="flex flex-col lg:flex-row gap-12 relative z-10">
 
             {/* Left Column: Configuration */}
             <div className="flex-1 space-y-12">
@@ -76,7 +288,7 @@ export default function Pricing() {
                     max="500"
                     value={employees}
                     onChange={(e) => setEmployees(parseInt(e.target.value))}
-                    className="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer focus:outline-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-lg [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:bg-primary [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:shadow-lg [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none"
+                    className="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full appearance-none cursor-pointer focus:outline-none [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-7 [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-4 [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:shadow-xl [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:w-7 [&::-moz-range-thumb]:h-7 [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-4 [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:shadow-xl [&::-moz-range-thumb]:cursor-pointer [&::-moz-range-thumb]:appearance-none shadow-inner"
                     style={{
                       backgroundSize: `${((employees - 10) / 490) * 100}% 100%`,
                       backgroundImage: `linear-gradient(to right, #6366f1, #8b5cf6)`,
@@ -95,32 +307,17 @@ export default function Pricing() {
 
               {/* Services Selection */}
               <div>
-                <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">Select Services</h3>
-                <p className="text-sm text-text-muted mb-6">Choose the modules you need. ₹10 per employee for each service.</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {services.map((service) => {
-                    const isSelected = selectedServices.includes(service.id);
+                <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">Included in {currentPlan.name} Plan</h3>
+                <p className="text-sm text-text-muted mb-6">These modules are included based on your selected plan.</p>
+                <div className="flex flex-wrap gap-3">
+                  {currentPlan.modules.map((service) => {
                     return (
                       <div
                         key={service.id}
-                        onClick={() => toggleService(service.id)}
-                        className={`p-4 rounded-xl border-1 cursor-pointer transition-all duration-200 flex items-center justify-between group ${isSelected
-                          ? "border-primary bg-primary/5 shadow-sm shadow-primary/10"
-                          : "border-border-muted bg-background/50 hover:border-primary/50"
-                          }`}
+                        className="px-4 py-2.5 rounded-full border border-border-muted bg-background/50 flex items-center gap-2.5 text-sm font-semibold text-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary transition-all shadow-sm"
                       >
-                        <div className="flex items-center gap-4">
-                          <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${isSelected ? "bg-primary text-white border-primary" : "bg-transparent border-2 border-slate-300 dark:border-slate-600 group-hover:border-primary/50"
-                            }`}>
-                            {isSelected && <div className="w-2.5 h-2.5 rounded-full bg-white" />}
-                          </div>
-                          <div>
-                            <p className={`font-bold text-base ${isSelected ? "text-primary" : "text-foreground"}`}>{service.name}</p>
-                          </div>
-                        </div>
-                        {/* <span className={`text-sm font-bold ${isSelected ? "text-primary" : "text-text-muted"}`}>
-                          ₹10
-                        </span> */}
+                        <Check className="w-4 h-4 text-emerald-500" />
+                        {service.name}
                       </div>
                     );
                   })}
@@ -131,53 +328,77 @@ export default function Pricing() {
 
             {/* Right Column: Estimate */}
             <div className="w-full lg:w-[420px] shrink-0">
-              <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl border border-slate-700 p-8 h-full flex flex-col relative overflow-hidden shadow-2xl">
-                <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
-                  <Sparkles className="w-32 h-32 text-primary" />
+              <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-[2rem] border border-slate-700/50 p-8 h-full flex flex-col relative overflow-hidden shadow-2xl shadow-primary/10">
+                <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary/30 rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute top-0 right-0 p-6 opacity-20 pointer-events-none mix-blend-overlay">
+                  <Sparkles className="w-40 h-40 text-primary" />
                 </div>
 
-                <div className="relative z-10">
-                  <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/20 px-3 py-1 rounded-full mb-3 inline-block">
-                    Your Estimate
-                  </span>
-                  <h3 className="text-2xl font-bold mb-1">Estimated Monthly Plan</h3>
-                  <p className="text-slate-400 text-sm mb-5">Instant estimate based on your team size and selected modules.</p>
+                <div className="relative z-10 flex flex-col h-full">
+                  <div>
+                    <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/20 border border-primary/20 px-3 py-1 rounded-full mb-4 inline-block shadow-[0_0_15px_rgba(var(--primary),0.3)]">
+                      Your Estimate
+                    </span>
+                    <h3 className="text-2xl font-bold mb-2 text-slate-50">Estimated Monthly Plan</h3>
+                    <p className="text-slate-400 text-sm mb-6">Instant estimate based on your team size and {currentPlan.name} plan.</p>
 
-                  <div className="flex items-end gap-2 mb-1">
-                    <span className="text-5xl font-black text-white">₹{estimatedMonthly.toLocaleString()}</span>
-                    <span className="text-slate-400 font-medium mb-1">/ month</span>
+                    <div className="flex items-end gap-2 mb-2">
+                      <span className="text-5xl font-black text-white tracking-tight drop-shadow-md">{selectedPlan === "enterprise" ? "Custom" : `₹${estimatedMonthly.toLocaleString()}`}</span>
+                      {selectedPlan !== "enterprise" && <span className="text-slate-400 font-medium mb-1.5">/ month</span>}
+                    </div>
                   </div>
 
-                  <div className="space-y-2 mt-5 pt-4 border-t border-slate-700">
+                  <div className="space-y-3 mt-6 pt-6 border-t border-slate-700/50">
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-slate-400">Rate per employee</span>
-                      <span className="font-bold text-white text-lg">₹{totalPricePerEmployee}</span>
+                      <span className="font-bold text-white text-base bg-slate-800/50 px-3 py-1 rounded-lg border border-slate-700/50">{selectedPlan === "enterprise" ? "Custom" : `₹${ratePerEmployee}`}</span>
                     </div>
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-slate-400">Total Employees</span>
-                      <span className="font-bold text-white text-lg">{employees}</span>
+                      <span className="font-bold text-white text-base bg-slate-800/50 px-3 py-1 rounded-lg border border-slate-700/50">{employees}</span>
                     </div>
                     <div className="flex justify-between items-center text-sm">
-                      <span className="text-slate-400">Modules Selected</span>
-                      <span className="font-bold text-white text-lg">{selectedServices.length}</span>
+                      <span className="text-slate-400">Modules Included</span>
+                      <span className="font-bold text-emerald-400 text-base bg-emerald-900/20 px-3 py-1 rounded-lg border border-emerald-900/50">{currentPlan.modules.length} modules</span>
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-slate-700 grid grid-cols-2 gap-y-3 gap-x-2">
-                    {services.map(service => {
-                      const isSelected = selectedServices.includes(service.id);
+                  <div className="mt-6 pt-6 border-t border-slate-700/50 grid grid-cols-2 gap-y-3 gap-x-3 mb-6">
+                    {currentPlan.modules.slice(0, 8).map(service => {
                       return (
-                        <div key={service.id} className={`flex items-center gap-2 text-sm transition-opacity duration-200 ${isSelected ? "text-slate-300" : "text-slate-600 opacity-50"}`}>
-                          <Check className={`w-4 h-4 shrink-0 transition-colors duration-200 ${isSelected ? "text-emerald-400" : "text-slate-700"}`} />
+                        <div key={service.id} className="flex items-center gap-2 text-sm transition-opacity duration-200 text-slate-300">
+                          <Check className="w-4 h-4 shrink-0 transition-colors duration-200 text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]" />
                           <span className="truncate">{service.name}</span>
                         </div>
                       );
                     })}
+                    {currentPlan.modules.length > 8 && (
+                      <div className="flex items-center gap-2 text-sm text-slate-500 italic font-medium">
+                        + {currentPlan.modules.length - 8} more...
+                      </div>
+                    )}
                   </div>
 
-                  <button className="w-full mt-5 bg-primary hover:bg-primary-hover text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-primary/25 transition-all active:scale-[0.98]">
-                    Continue
-                  </button>
+                  <div className="mt-auto pt-4">
+                    <ShinyButton
+                      className="w-full py-4 text-base rounded-xl shadow-[0_0_20px_rgba(var(--primary),0.3)]"
+                      onClick={() => {
+                        if (selectedPlan === "enterprise") {
+                          document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
+                        } else {
+                          const params = new URLSearchParams({
+                            plan: selectedPlan,
+                            employees: String(employees),
+                            billing: isAnnual ? "annual" : "monthly",
+                          });
+                          router.push(`/signup?${params.toString()}`);
+                        }
+                      }}
+                    >
+                      {selectedPlan === "enterprise" ? "Contact Sales" : "Continue with " + currentPlan.name}
+                    </ShinyButton>
+                  </div>
                 </div>
               </div>
             </div>
@@ -185,25 +406,158 @@ export default function Pricing() {
           </div>
         </div>
 
-        {/* Enterprise Plan */}
-        <div className="bg-card border border-border-muted rounded-3xl shadow-xl p-8 md:p-10 backdrop-blur-sm flex flex-col md:flex-row items-center justify-between gap-8">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
-                For 500+ Employees
-              </span>
-              <h3 className="text-2xl md:text-3xl font-extrabold text-foreground">Enterprise Plan</h3>
+        {/* Feature Breakdown Table */}
+        <div className="mb-32">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-extrabold text-foreground mb-4">Feature Breakdown</h2>
+            <p className="text-text-muted">Because we know you love details. No hidden terms.</p>
+          </div>
+
+          <div className="overflow-x-auto rounded-3xl border border-border-muted bg-card shadow-sm">
+            <table className="w-full min-w-[800px] text-left border-collapse">
+              <thead>
+                <tr className="border-b border-border-muted bg-slate-50 dark:bg-slate-900/50">
+                  <th className="p-6 text-xs font-bold text-text-muted uppercase tracking-wider w-1/3">Feature</th>
+                  <th className="p-6 text-sm font-bold text-foreground text-center">Starter</th>
+                  <th className="p-6 text-sm font-bold text-primary text-center">Growth</th>
+                  <th className="p-6 text-sm font-bold text-foreground text-center">Scale</th>
+                  <th className="p-6 text-sm font-bold text-foreground text-center">Enterprise</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border-muted text-sm">
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+                  <td className="p-6 font-semibold text-foreground">Payroll & Compliance</td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-primary mx-auto" /></td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+                  <td className="p-6 font-semibold text-foreground">Attendance & Leave</td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-primary mx-auto" /></td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+                  <td className="p-6 font-semibold text-foreground">Hiring & ATS</td>
+                  <td className="p-6 text-center text-text-muted">—</td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-primary mx-auto" /></td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+                  <td className="p-6 font-semibold text-foreground">Asset Management</td>
+                  <td className="p-6 text-center text-text-muted">—</td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-primary mx-auto" /></td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+                  <td className="p-6 font-semibold text-foreground">Performance & OKRs</td>
+                  <td className="p-6 text-center text-text-muted">—</td>
+                  <td className="p-6 text-center text-text-muted">—</td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
+                  <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+                  <td className="p-6 font-semibold text-foreground">Custom Workflows</td>
+                  <td className="p-6 text-center text-text-muted">—</td>
+                  <td className="p-6 text-center font-semibold text-primary">Limited</td>
+                  <td className="p-6 text-center text-text-muted">Unlimited</td>
+                  <td className="p-6 text-center text-text-muted">Unlimited</td>
+                </tr>
+                <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+                  <td className="p-6 font-semibold text-foreground">Data Residency</td>
+                  <td className="p-6 text-center text-text-muted">India</td>
+                  <td className="p-6 text-center font-semibold text-primary">India</td>
+                  <td className="p-6 text-center text-text-muted">India</td>
+                  <td className="p-6 text-center text-text-muted">India</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* HR Without the Hassle */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground mb-6">
+            HR Without the Hassle
+          </h2>
+          <p className="text-xl text-text-muted">
+            We built A4 tool to give you back your time. Focus on your people, not your paperwork.
+          </p>
+        </div>
+
+        {/* Value Proposition */}
+        <div className="grid md:grid-cols-3 gap-8 mb-32 relative">
+          <div className="bg-card border border-border-muted p-8 rounded-3xl hover:border-primary/30 transition-colors group shadow-sm">
+            <div className="w-14 h-14 bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <ShieldCheck className="w-7 h-7" />
             </div>
-            <p className="text-text-muted max-w-2xl text-lg">
-              Get dedicated account management, custom module development, direct banking APIs, SOC2/ISO audit log rooms, and volume pricing tailored for scale.
+            <h4 className="text-xl font-bold text-foreground mb-3">Zero Compliance Risk</h4>
+            <p className="text-text-muted leading-relaxed">
+              Tired of worrying about PF/ESI deadlines? Our system auto-calculates and flags everything before it's too late. Sleep better at night.
             </p>
           </div>
-          <button className="w-full md:w-auto whitespace-nowrap bg-foreground hover:opacity-90 text-background font-bold py-4 px-8 rounded-xl shadow-lg transition-all active:scale-[0.98]">
-            Contact Sales
-          </button>
+
+          <div className="bg-card border border-border-muted p-8 rounded-3xl hover:border-primary/30 transition-colors group shadow-sm">
+            <div className="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <Smartphone className="w-7 h-7" />
+            </div>
+            <h4 className="text-xl font-bold text-foreground mb-3">Happy Employees</h4>
+            <p className="text-text-muted leading-relaxed">
+              Give your team a modern mobile app to track leaves, view payslips, and claim expenses. A happy team is a productive team.
+            </p>
+          </div>
+
+          <div className="bg-card border border-border-muted p-8 rounded-3xl hover:border-primary/30 transition-colors group shadow-sm">
+            <div className="w-14 h-14 bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <Zap className="w-7 h-7" />
+            </div>
+            <h4 className="text-xl font-bold text-foreground mb-3">1-Click Everything</h4>
+            <p className="text-text-muted leading-relaxed">
+              From payroll to onboarding, we've removed every unnecessary click. What used to take days now takes minutes. Literally.
+            </p>
+          </div>
         </div>
+
+        {/* CTA Banner */}
+        <div className="bg-primary/5 border border-primary/20 rounded-[2.5rem] p-10 md:p-16 text-center mb-0 relative overflow-hidden shadow-xl shadow-primary/5">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none transform translate-x-1/3 -translate-y-1/3" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none transform -translate-x-1/3 translate-y-1/3" />
+
+          <h2 className="text-3xl md:text-5xl font-extrabold text-foreground mb-6 relative z-10 max-w-3xl mx-auto leading-tight">
+            Join 500+ Indian startups who have reclaimed their time.
+          </h2>
+          <p className="text-lg text-text-muted mb-10 relative z-10">
+            Your first 7 days are on us.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
+            <ShinyButton className="w-full sm:w-auto px-8 py-4 text-base rounded-xl">
+              Start My Free Trial
+            </ShinyButton>
+            <button className="w-full sm:w-auto bg-background text-foreground border border-border-muted hover:border-primary/50 font-bold py-4 px-8 rounded-xl shadow-sm transition-all active:scale-[0.98]"
+              onClick={() => {
+                document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              Book a 15-Min Demo
+            </button>
+          </div>
+
+          <div className="mt-12 flex flex-wrap justify-center gap-6 md:gap-12 text-sm font-semibold text-text-muted relative z-10">
+            <span className="flex items-center gap-2"><ShieldCheck className="w-5 h-5 text-primary" /> Bank-Grade Security</span>
+            <span className="flex items-center gap-2"><Clock className="w-5 h-5 text-primary" /> 48-Hour Setup</span>
+            <span className="flex items-center gap-2"><Check className="w-5 h-5 text-primary" /> Made for India</span>
+          </div>
+        </div>
+
+
 
       </div>
     </section>
   );
 }
+

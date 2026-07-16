@@ -2,41 +2,52 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  CreditCard, 
-  Clock, 
-  ShieldAlert, 
-  Users, 
-  Laptop, 
-  Check, 
-  ArrowRight,
+import {
+  CreditCard,
+  Clock,
+  ShieldCheck,
+  Laptop,
+  Check,
   TrendingUp,
   Download,
   Filter,
   Plus,
   Search,
-  Sliders,
   Settings,
-  Mail,
-  ShieldCheck,
-  Smartphone,
-  MapPin,
-  Calendar,
-  AlertCircle
+  AlertCircle,
+  Target,
+  UserPlus,
+  Receipt,
+  LogOut,
+  Star,
+  Lock,
+  FileCheck2,
+  ClipboardList,
 } from "lucide-react";
 
-type ModuleType = "payroll" | "attendance" | "compliance" | "employees" | "assets";
+type ModuleType =
+  | "payroll"
+  | "performance"
+  | "attendance"
+  | "recruitment"
+  | "assets"
+  | "billing"
+  | "offboarding"
+  | "security";
 
 export default function ProductShowcase() {
   const [activeTab, setActiveTab] = useState<ModuleType>("payroll");
 
   const tabs = [
-    { id: "payroll", label: "Payroll Engine", icon: CreditCard, subtitle: "1-Click Statutory Payroll" },
-    { id: "attendance", label: "Attendance & Rosters", icon: Clock, subtitle: "Biometric & Geofenced Sync" },
-    { id: "compliance", label: "Statutory Compliance", icon: ShieldAlert, subtitle: "Provident Fund, ESIC & TDS" },
-    { id: "employees", label: "Employee Lifecycle", icon: Users, subtitle: "Onboarding & Directory" },
-    { id: "assets", label: "IT Asset Ledger", icon: Laptop, subtitle: "Hardware & SaaS Control" },
-  ];
+    { id: "payroll", label: "Payroll Management", icon: CreditCard, subtitle: "1-Click Statutory Payroll" },
+    { id: "performance", label: "Performance & Growth", icon: Target, subtitle: "Goals, Reviews & Feedback" },
+    { id: "attendance", label: "Time Tracking & Attendance", icon: Clock, subtitle: "Biometric & Geofenced Sync" },
+    { id: "recruitment", label: "Recruitment & Onboarding", icon: UserPlus, subtitle: "Hiring Pipeline & Day-1 Setup" },
+    { id: "assets", label: "Asset Management", icon: Laptop, subtitle: "Hardware & SaaS Control" },
+    { id: "billing", label: "Billing & Payments", icon: Receipt, subtitle: "Invoices & Subscription" },
+    { id: "offboarding", label: "Offboarding & F&F", icon: LogOut, subtitle: "Exit Workflow & Settlement" },
+    { id: "security", label: "Data Security & Compliance", icon: ShieldCheck, subtitle: "PF, ESIC, TDS & Access Control" },
+  ] as const;
 
   return (
     <section id="showcase" className="py-8 md:py-12 bg-background border-b border-border-muted overflow-hidden relative transition-colors duration-250">
@@ -45,7 +56,7 @@ export default function ProductShowcase() {
       <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[radial-gradient(circle_at_center,rgba(29,78,216,0.025),transparent_60%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/5 border border-primary/10 px-3 py-1 rounded-full">
@@ -55,27 +66,25 @@ export default function ProductShowcase() {
             Designed for Operators. Loved by Finance.
           </h2>
           <p className="text-base md:text-lg text-text-muted">
-            A single, comprehensive platform. Switch between payroll runs, compliance checks, shift schedules, and IT assignments instantly.
+            One platform, the entire employee lifecycle. Switch between payroll, performance, attendance,
+            hiring, assets, billing, offboarding, and compliance instantly.
           </p>
         </div>
 
         {/* Modular Navigation Tabs */}
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 lg:gap-3 mb-8 md:mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 lg:gap-3 mb-8 md:mb-12">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = tab.id === activeTab;
-            
+
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as ModuleType)}
-                className={`flex flex-col lg:flex-row items-center lg:items-start text-center lg:text-left gap-2 p-3 rounded-xl border text-[11px] md:text-sm font-bold transition-all cursor-pointer h-full ${
-                  tab.id === "assets" ? "col-span-2 lg:col-span-1" : ""
-                } ${
-                  isActive 
-                    ? "bg-foreground text-background border-foreground shadow-lg" 
+                className={`flex flex-col lg:flex-row items-center lg:items-start text-center lg:text-left gap-2 p-3 rounded-xl border text-[11px] md:text-sm font-bold transition-all cursor-pointer h-full ${isActive
+                    ? "bg-foreground text-background border-foreground shadow-lg"
                     : "border-border-muted bg-card text-text-muted hover:border-text-muted hover:text-foreground"
-                }`}
+                  }`}
               >
                 <Icon className="w-5 h-5 shrink-0" />
                 <div>
@@ -91,7 +100,7 @@ export default function ProductShowcase() {
 
         {/* High Fidelity Screen Mockup */}
         <div className="max-w-6xl mx-auto border border-border-muted rounded-2xl bg-card p-2 md:p-4 shadow-2xl relative">
-          
+
           {/* Top Bar of the Mock Window */}
           <div className="flex items-center justify-between border-b border-border-muted pb-3 mb-4 text-xs text-text-muted gap-2">
             <div className="flex items-center gap-1.5 overflow-hidden">
@@ -120,10 +129,13 @@ export default function ProductShowcase() {
                 className="w-full h-full text-text-muted"
               >
                 {activeTab === "payroll" && <PayrollShowcase />}
+                {activeTab === "performance" && <PerformanceShowcase />}
                 {activeTab === "attendance" && <AttendanceShowcase />}
-                {activeTab === "compliance" && <ComplianceShowcase />}
-                {activeTab === "employees" && <EmployeesShowcase />}
+                {activeTab === "recruitment" && <RecruitmentShowcase />}
                 {activeTab === "assets" && <AssetsShowcase />}
+                {activeTab === "billing" && <BillingShowcase />}
+                {activeTab === "offboarding" && <OffboardingShowcase />}
+                {activeTab === "security" && <SecurityShowcase />}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -237,6 +249,105 @@ function PayrollShowcase() {
 }
 
 /* ============================================================================
+   PERFORMANCE & GROWTH SHOWCASE COMPONENT
+   ============================================================================ */
+function PerformanceShowcase() {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-2 md:p-4">
+      {/* Left review cycle summary */}
+      <div className="lg:col-span-4 space-y-4">
+        <div>
+          <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Review Cycle</span>
+          <h3 className="text-xl font-bold text-foreground mt-0.5">H1 2026 Appraisal</h3>
+          <p className="text-xs text-text-muted">Self-review window closes 25 Jun</p>
+        </div>
+
+        <div className="h-px bg-border-muted" />
+
+        <div className="space-y-3">
+          <div className="p-3 bg-background rounded-xl border border-border-muted">
+            <span className="text-[10px] text-text-muted font-bold uppercase block">Goals On Track</span>
+            <div className="text-lg font-bold text-foreground mt-1">86%</div>
+            <div className="text-[10px] text-emerald-500 mt-1 flex items-center gap-1">
+              <TrendingUp className="w-3 h-3" /> Up 6 pts vs last quarter
+            </div>
+          </div>
+
+          <div className="p-3 bg-background rounded-xl border border-border-muted">
+            <span className="text-[10px] text-text-muted font-bold uppercase block">360° Feedback Collected</span>
+            <div className="text-lg font-bold text-foreground mt-1">148 / 182</div>
+            <div className="text-[10px] text-text-muted mt-1">34 pending manager sign-off</div>
+          </div>
+        </div>
+
+        <div className="p-3.5 bg-primary/5 border border-primary/10 rounded-xl">
+          <h4 className="text-xs font-bold text-primary">Continuous Feedback</h4>
+          <p className="text-[11px] text-text-muted mt-1 leading-relaxed">
+            Managers and peers can log praise or coaching notes anytime, auto-linked to the relevant OKR at review time.
+          </p>
+        </div>
+      </div>
+
+      {/* Main OKR / review board */}
+      <div className="lg:col-span-8 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-text-muted">Cycle Status:</span>
+            <span className="px-2 py-0.5 bg-primary/10 text-primary border border-primary/20 rounded text-[10px] font-bold">
+              Self-Review In Progress
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button className="px-2.5 py-1 bg-background hover:bg-card text-[11px] font-bold rounded border border-border-muted flex items-center gap-1.5 cursor-pointer">
+              <Filter className="w-3 h-3" /> Filter
+            </button>
+            <button className="px-3 py-1 bg-primary hover:bg-primary-hover text-white text-[11px] font-bold rounded flex items-center gap-1.5 cursor-pointer">
+              Send Reminders
+            </button>
+          </div>
+        </div>
+
+        <div className="border border-border-muted rounded-xl overflow-x-auto text-xs bg-card">
+          <div className="min-w-[700px]">
+            <div className="grid grid-cols-5 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
+              <div>Employee</div>
+              <div>Key Goal</div>
+              <div>Progress</div>
+              <div>Manager Rating</div>
+              <div className="text-right">Review Status</div>
+            </div>
+            <div className="divide-y divide-border-muted">
+              {[
+                { name: "Aarav Mehta", goal: "Ship v2 billing engine", progress: "92%", rating: "4.6 / 5", status: "Complete", color: "text-emerald-500 bg-emerald-500/10" },
+                { name: "Dia Sen", goal: "Reduce churn by 8%", progress: "70%", rating: "4.1 / 5", status: "In Review", color: "text-primary bg-primary/10" },
+                { name: "Kabir Roy", goal: "CSAT above 92%", progress: "88%", rating: "Pending", status: "Awaiting Manager", color: "text-amber-500 bg-amber-500/10" },
+                { name: "Priya Nair", goal: "Launch Q2 campaign", progress: "55%", rating: "Pending", status: "Self-Review Due", color: "text-amber-500 bg-amber-500/10" },
+              ].map((row, i) => (
+                <div key={i} className="grid grid-cols-5 p-3 items-center hover:bg-background/50">
+                  <div className="font-semibold text-foreground">{row.name}</div>
+                  <div className="text-text-muted">{row.goal}</div>
+                  <div className="text-foreground font-mono">{row.progress}</div>
+                  <div className="text-text-muted flex items-center gap-1">
+                    {row.rating !== "Pending" && <Star className="w-3 h-3 text-amber-500" />} {row.rating}
+                  </div>
+                  <div className="text-right">
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${row.color}`}>{row.status}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="p-3 bg-background rounded-lg border border-border-muted text-xs text-text-muted">
+          Calibration meeting for Engineering & Product scheduled for 28 Jun, auto-synced to reviewer calendars.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
    ATTENDANCE SHOWCASE COMPONENT
    ============================================================================ */
 function AttendanceShowcase() {
@@ -249,7 +360,7 @@ function AttendanceShowcase() {
           <h3 className="text-xl font-bold text-foreground mt-0.5">22 Jun 2026</h3>
           <p className="text-xs text-text-muted">Last synchronized 3 minutes ago</p>
         </div>
-        
+
         <div className="h-px bg-border-muted" />
 
         <div className="grid grid-cols-2 gap-2 text-center text-xs">
@@ -287,7 +398,7 @@ function AttendanceShowcase() {
           </div>
           <div className="flex items-center gap-2">
             <button className="px-3 py-1 bg-background hover:bg-card text-[11px] font-bold rounded border border-border-muted flex items-center gap-1 cursor-pointer">
-              <Calendar className="w-3.5 h-3.5" /> Shift Roster Planner
+              <Clock className="w-3.5 h-3.5" /> Shift Roster Planner
             </button>
           </div>
         </div>
@@ -334,92 +445,17 @@ function AttendanceShowcase() {
 }
 
 /* ============================================================================
-   COMPLIANCE SHOWCASE COMPONENT
+   RECRUITMENT & ONBOARDING SHOWCASE COMPONENT
    ============================================================================ */
-function ComplianceShowcase() {
+function RecruitmentShowcase() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-2 md:p-4">
-      {/* Left Compliance Score */}
+      {/* Left pipeline summary */}
       <div className="lg:col-span-4 space-y-4">
         <div>
-          <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Compliance Score</span>
-          <h3 className="text-2xl font-extrabold text-foreground mt-0.5">100%</h3>
-          <p className="text-xs text-text-muted">Fully aligned with Indian Central & State laws</p>
-        </div>
-
-        <div className="h-px bg-border-muted" />
-
-        <div className="p-3 bg-background rounded-xl border border-border-muted space-y-2 text-xs">
-          <div className="flex justify-between items-center text-text-muted">
-            <span>EPF ECR Return</span>
-            <span className="text-emerald-500 font-bold flex items-center gap-1"><Check className="w-3.5 h-3.5" /> Filed</span>
-          </div>
-          <div className="flex justify-between items-center text-text-muted">
-            <span>ESIC Monthly Challan</span>
-            <span className="text-emerald-500 font-bold flex items-center gap-1"><Check className="w-3.5 h-3.5" /> Filed</span>
-          </div>
-          <div className="flex justify-between items-center text-text-muted">
-            <span>Form 24Q (TDS Run)</span>
-            <span className="text-emerald-500 font-bold flex items-center gap-1"><Check className="w-3.5 h-3.5" /> Ready</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Right Compliance Ledger */}
-      <div className="lg:col-span-8 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs font-bold text-text-muted">Statutory Submissions Status:</span>
-          <button className="px-2.5 py-1 bg-background hover:bg-card text-[11px] font-bold rounded border border-border-muted flex items-center gap-1 cursor-pointer">
-            <Download className="w-3.5 h-3.5" /> Download ECR Text File
-          </button>
-        </div>
-
-        <div className="border border-border-muted rounded-xl overflow-x-auto text-xs bg-card">
-          <div className="min-w-[650px]">
-            <div className="grid grid-cols-4 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
-              <div>Statutory Component</div>
-              <div>Due Date</div>
-              <div>Filing Date</div>
-              <div className="text-right">Status</div>
-            </div>
-            <div className="divide-y divide-border-muted">
-              {[
-                { component: "EPF Monthly Deposit (May)", due: "15 Jun 2026", date: "14 Jun 2026", status: "Deposited", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
-                { component: "ESIC Monthly Payout (May)", due: "15 Jun 2026", date: "14 Jun 2026", status: "Deposited", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
-                { component: "PT Deposit (Karnataka / TN)", due: "20 Jun 2026", date: "19 Jun 2026", status: "Deposited", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
-                { component: "TDS Filing Form 24Q (Q1)", due: "31 Jul 2026", date: "Pending Run", status: "Ready", color: "text-primary bg-primary/10 border-primary/20" },
-              ].map((row, idx) => (
-                <div key={idx} className="grid grid-cols-4 p-3 items-center hover:bg-background/50">
-                  <div className="font-semibold text-foreground">{row.component}</div>
-                  <div className="text-text-muted">{row.due}</div>
-                  <div className="text-text-muted">{row.date}</div>
-                  <div className="text-right">
-                    <span className={`px-2 py-0.5 border rounded text-[10px] font-bold ${row.color}`}>
-                      {row.status}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ============================================================================
-   EMPLOYEES SHOWCASE COMPONENT
-   ============================================================================ */
-function EmployeesShowcase() {
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-2 md:p-4">
-      {/* Onboarding Funnel */}
-      <div className="lg:col-span-4 space-y-4">
-        <div>
-          <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Candidate Funnel</span>
-          <h3 className="text-xl font-bold text-foreground mt-0.5">Active Onboardings</h3>
-          <p className="text-xs text-text-muted">Candidates with pending document checks</p>
+          <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Hiring Pipeline</span>
+          <h3 className="text-xl font-bold text-foreground mt-0.5">12 Open Roles</h3>
+          <p className="text-xs text-text-muted">3 offers rolled out this week</p>
         </div>
 
         <div className="h-px bg-border-muted" />
@@ -445,47 +481,54 @@ function EmployeesShowcase() {
             </span>
           </div>
         </div>
+
+        <div className="p-3.5 bg-primary/5 border border-primary/10 rounded-xl">
+          <h4 className="text-xs font-bold text-primary">Automated Day-1 Kit</h4>
+          <p className="text-[11px] text-text-muted mt-1 leading-relaxed">
+            Offer letter, laptop assignment, and email account are auto-provisioned the moment a candidate accepts.
+          </p>
+        </div>
       </div>
 
-      {/* Employee Registry */}
+      {/* Main candidate pipeline board */}
       <div className="lg:col-span-8 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative w-64">
             <Search className="w-3.5 h-3.5 text-text-muted absolute left-3 top-2.5" />
-            <input 
-              type="text" 
-              placeholder="Search by name, ID or UAN..." 
+            <input
+              type="text"
+              placeholder="Search by candidate or role..."
               className="w-full bg-background border border-border-muted rounded-lg py-1.5 pl-9 pr-4 text-xs text-foreground focus:outline-none focus:border-text-muted"
               readOnly
             />
           </div>
           <button className="px-3 py-1.5 bg-primary hover:bg-primary-hover text-white text-xs font-bold rounded-lg flex items-center gap-1 cursor-pointer">
-            <Plus className="w-3.5 h-3.5" /> Add Employee
+            <Plus className="w-3.5 h-3.5" /> Add Candidate
           </button>
         </div>
 
         <div className="border border-border-muted rounded-xl overflow-x-auto text-xs bg-card">
           <div className="min-w-[650px]">
             <div className="grid grid-cols-4 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
-              <div>Employee Profile</div>
-              <div>UAN Number</div>
-              <div>Bank Accounts</div>
-              <div className="text-right">Custom Attributes</div>
+              <div>Candidate</div>
+              <div>Role Applied</div>
+              <div>Stage</div>
+              <div className="text-right">Next Step</div>
             </div>
             <div className="divide-y divide-border-muted">
               {[
-                { name: "Rahul Deshmukh", id: "EMP-003", uan: "100984859012", bank: "HDFC •••• 9802", custom: "T-Shirt: L • Blood: O+" },
-                { name: "Sneha Patil", id: "EMP-045", uan: "100584739103", bank: "ICICI •••• 1042", custom: "T-Shirt: S • Blood: A-" },
-                { name: "Vicky Kaushal", id: "EMP-092", uan: "100293849501", bank: "SBI •••• 4093", custom: "T-Shirt: XL • Blood: B+" },
+                { name: "Meera Iyer", role: "Backend Engineer", stage: "Interview R2", color: "text-primary bg-primary/10", next: "Panel scheduled 24 Jun" },
+                { name: "Farhan Ali", role: "Sales Executive", stage: "Offer Sent", color: "text-emerald-500 bg-emerald-500/10", next: "Awaiting acceptance" },
+                { name: "Neha Kapoor", role: "UI Designer", stage: "Screening", color: "text-amber-500 bg-amber-500/10", next: "Recruiter call pending" },
+                { name: "Vikram Joshi", role: "Ops Associate", stage: "Background Check", color: "text-text-muted bg-background", next: "Verification in progress" },
               ].map((row, i) => (
                 <div key={i} className="grid grid-cols-4 p-3 items-center hover:bg-background/50">
+                  <div className="font-semibold text-foreground">{row.name}</div>
+                  <div className="text-text-muted">{row.role}</div>
                   <div>
-                    <div className="font-semibold text-foreground">{row.name}</div>
-                    <div className="text-[10px] text-text-muted">{row.id}</div>
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${row.color}`}>{row.stage}</span>
                   </div>
-                  <div className="text-text-muted font-mono">{row.uan}</div>
-                  <div className="text-text-muted font-mono">{row.bank}</div>
-                  <div className="text-right text-text-muted">{row.custom}</div>
+                  <div className="text-right text-text-muted">{row.next}</div>
                 </div>
               ))}
             </div>
@@ -558,13 +601,266 @@ function AssetsShowcase() {
                   </div>
                   <div className="text-foreground font-semibold">{row.owner}</div>
                   <div>
-                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${
-                      row.state === "Active" ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500 animate-pulse"
-                    }`}>
+                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${row.state === "Active" ? "bg-emerald-500/10 text-emerald-500" : "bg-red-500/10 text-red-500 animate-pulse"
+                      }`}>
                       {row.state}
                     </span>
                   </div>
                   <div className="text-right text-text-muted font-mono text-[10px]">{row.access}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   BILLING & PAYMENTS SHOWCASE COMPONENT
+   ============================================================================ */
+function BillingShowcase() {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-2 md:p-4">
+      {/* Left plan summary */}
+      <div className="lg:col-span-4 space-y-4">
+        <div>
+          <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Current Plan</span>
+          <h3 className="text-xl font-bold text-foreground mt-0.5">Enterprise · Annual</h3>
+          <p className="text-xs text-text-muted">Renews on 01 Jan 2027</p>
+        </div>
+
+        <div className="h-px bg-border-muted" />
+
+        <div className="space-y-3">
+          <div className="p-3 bg-background rounded-xl border border-border-muted">
+            <span className="text-[10px] text-text-muted font-bold uppercase block">Next Invoice</span>
+            <div className="text-lg font-bold text-foreground mt-1">₹4,86,000</div>
+            <div className="text-[10px] text-text-muted mt-1">Billed for 182 active seats</div>
+          </div>
+
+          <div className="p-3 bg-background rounded-xl border border-border-muted">
+            <span className="text-[10px] text-text-muted font-bold uppercase block">Payment Method</span>
+            <div className="text-lg font-bold text-foreground mt-1">HDFC •••• 4821</div>
+            <div className="text-[10px] text-emerald-500 mt-1">Auto-debit enabled</div>
+          </div>
+        </div>
+
+        <div className="p-3.5 bg-primary/5 border border-primary/10 rounded-xl">
+          <h4 className="text-xs font-bold text-primary">GST-Ready Invoicing</h4>
+          <p className="text-[11px] text-text-muted mt-1 leading-relaxed">
+            Every invoice is generated with GSTIN details pre-filled and pushed straight to your accounting export.
+          </p>
+        </div>
+      </div>
+
+      {/* Main invoice ledger */}
+      <div className="lg:col-span-8 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-text-muted">Billing Status:</span>
+            <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 rounded text-[10px] font-bold">
+              No Overdue Invoices
+            </span>
+          </div>
+          <button className="px-2.5 py-1 bg-background hover:bg-card text-[11px] font-bold rounded border border-border-muted flex items-center gap-1.5 cursor-pointer">
+            <Download className="w-3 h-3" /> Download GST Invoices
+          </button>
+        </div>
+
+        <div className="border border-border-muted rounded-xl overflow-x-auto text-xs bg-card">
+          <div className="min-w-[650px]">
+            <div className="grid grid-cols-4 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
+              <div>Invoice</div>
+              <div>Billing Period</div>
+              <div>Amount</div>
+              <div className="text-right">Status</div>
+            </div>
+            <div className="divide-y divide-border-muted">
+              {[
+                { inv: "INV-2026-0512", period: "May 2026", amount: "₹4,79,200", status: "Paid", color: "text-emerald-500 bg-emerald-500/10" },
+                { inv: "INV-2026-0413", period: "Apr 2026", amount: "₹4,71,600", status: "Paid", color: "text-emerald-500 bg-emerald-500/10" },
+                { inv: "INV-2026-0314", period: "Mar 2026", amount: "₹4,68,900", status: "Paid", color: "text-emerald-500 bg-emerald-500/10" },
+                { inv: "INV-2026-0611", period: "Jun 2026", amount: "₹4,86,000", status: "Upcoming", color: "text-primary bg-primary/10" },
+              ].map((row, i) => (
+                <div key={i} className="grid grid-cols-4 p-3 items-center hover:bg-background/50">
+                  <div className="font-semibold text-foreground font-mono">{row.inv}</div>
+                  <div className="text-text-muted">{row.period}</div>
+                  <div className="text-foreground font-mono">{row.amount}</div>
+                  <div className="text-right">
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${row.color}`}>{row.status}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   OFFBOARDING & F&F SHOWCASE COMPONENT
+   ============================================================================ */
+function OffboardingShowcase() {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-2 md:p-4">
+      {/* Left exit summary */}
+      <div className="lg:col-span-4 space-y-4">
+        <div>
+          <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Exit Overview</span>
+          <h3 className="text-xl font-bold text-foreground mt-0.5">3 Active Exits</h3>
+          <p className="text-xs text-text-muted">Avg. clearance time: 6 days</p>
+        </div>
+
+        <div className="h-px bg-border-muted" />
+
+        <div className="p-3 bg-background rounded-xl border border-border-muted space-y-2 text-xs">
+          <span className="text-[10px] text-text-muted font-bold uppercase block">Clearance Checklist</span>
+          <div className="flex justify-between items-center">
+            <span className="text-text-muted flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-500" /> IT Asset Return</span>
+            <span className="text-emerald-500 font-bold">Done</span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span className="text-text-muted flex items-center gap-1.5"><ClipboardList className="w-3.5 h-3.5 text-amber-500" /> Manager Sign-off</span>
+            <span className="text-amber-500 font-bold">Pending</span>
+          </div>
+          <div className="flex justify-between items-center">
+            <span className="text-text-muted flex items-center gap-1.5"><ClipboardList className="w-3.5 h-3.5 text-amber-500" /> Finance Clearance</span>
+            <span className="text-amber-500 font-bold">Pending</span>
+          </div>
+        </div>
+
+        <div className="p-3.5 bg-primary/5 border border-primary/10 rounded-xl">
+          <h4 className="text-xs font-bold text-primary">Auto-Computed F&F</h4>
+          <p className="text-[11px] text-text-muted mt-1 leading-relaxed">
+            Final settlement factors in unpaid leave encashment, notice pay, and pending deductions automatically.
+          </p>
+        </div>
+      </div>
+
+      {/* Main exit ledger */}
+      <div className="lg:col-span-8 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs font-bold text-text-muted">Full & Final Settlement Queue:</span>
+          <button className="px-3 py-1 bg-primary hover:bg-primary-hover text-white text-[11px] font-bold rounded flex items-center gap-1.5 cursor-pointer">
+            Run F&F Settlement
+          </button>
+        </div>
+
+        <div className="border border-border-muted rounded-xl overflow-x-auto text-xs bg-card">
+          <div className="min-w-[700px]">
+            <div className="grid grid-cols-5 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
+              <div>Employee</div>
+              <div>Last Working Day</div>
+              <div>Leave Encashment</div>
+              <div>Deductions</div>
+              <div className="text-right">Net Settlement</div>
+            </div>
+            <div className="divide-y divide-border-muted">
+              {[
+                { name: "Meeta Nair", lwd: "30 Jun 2026", enc: "₹18,400", ded: "₹4,200", net: "₹1,02,600" },
+                { name: "Rohan Kulkarni", lwd: "05 Jul 2026", enc: "₹9,800", ded: "₹2,100", net: "₹64,300" },
+                { name: "Simran Bedi", lwd: "12 Jul 2026", enc: "₹22,000", ded: "₹3,500", net: "₹1,18,900" },
+              ].map((row, i) => (
+                <div key={i} className="grid grid-cols-5 p-3 items-center hover:bg-background/50">
+                  <div className="font-semibold text-foreground">{row.name}</div>
+                  <div className="text-text-muted">{row.lwd}</div>
+                  <div className="text-emerald-500 font-mono">{row.enc}</div>
+                  <div className="text-red-500 font-mono">{row.ded}</div>
+                  <div className="text-right text-foreground font-bold font-mono">{row.net}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="p-3 bg-background p-3 rounded-lg border border-border-muted text-xs text-text-muted">
+          Relieving letters and experience certificates are generated automatically once finance clearance is marked complete.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   DATA SECURITY & COMPLIANCE SHOWCASE COMPONENT
+   ============================================================================ */
+function SecurityShowcase() {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-2 md:p-4">
+      {/* Left Compliance Score */}
+      <div className="lg:col-span-4 space-y-4">
+        <div>
+          <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider block">Compliance Score</span>
+          <h3 className="text-2xl font-extrabold text-foreground mt-0.5">100%</h3>
+          <p className="text-xs text-text-muted">Fully aligned with Indian Central & State laws</p>
+        </div>
+
+        <div className="h-px bg-border-muted" />
+
+        <div className="p-3 bg-background rounded-xl border border-border-muted space-y-2 text-xs">
+          <div className="flex justify-between items-center text-text-muted">
+            <span>EPF ECR Return</span>
+            <span className="text-emerald-500 font-bold flex items-center gap-1"><Check className="w-3.5 h-3.5" /> Filed</span>
+          </div>
+          <div className="flex justify-between items-center text-text-muted">
+            <span>ESIC Monthly Challan</span>
+            <span className="text-emerald-500 font-bold flex items-center gap-1"><Check className="w-3.5 h-3.5" /> Filed</span>
+          </div>
+          <div className="flex justify-between items-center text-text-muted">
+            <span>Form 24Q (TDS Run)</span>
+            <span className="text-emerald-500 font-bold flex items-center gap-1"><Check className="w-3.5 h-3.5" /> Ready</span>
+          </div>
+        </div>
+
+        <div className="p-3.5 bg-primary/5 border border-primary/10 rounded-xl">
+          <h4 className="text-xs font-bold text-primary flex items-center gap-1.5"><Lock className="w-3.5 h-3.5" /> Data Encryption</h4>
+          <p className="text-[11px] text-text-muted mt-1 leading-relaxed">
+            AES-256 encryption at rest and TLS 1.3 in transit, with role-based access control on every module.
+          </p>
+        </div>
+      </div>
+
+      {/* Right Compliance & Security Ledger */}
+      <div className="lg:col-span-8 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs font-bold text-text-muted">Statutory & Security Audit Status:</span>
+          <button className="px-2.5 py-1 bg-background hover:bg-card text-[11px] font-bold rounded border border-border-muted flex items-center gap-1 cursor-pointer">
+            <Download className="w-3.5 h-3.5" /> Download ECR Text File
+          </button>
+        </div>
+
+        <div className="border border-border-muted rounded-xl overflow-x-auto text-xs bg-card">
+          <div className="min-w-[650px]">
+            <div className="grid grid-cols-4 bg-background p-3 font-bold text-text-muted border-b border-border-muted">
+              <div>Component</div>
+              <div>Due Date</div>
+              <div>Filing / Audit Date</div>
+              <div className="text-right">Status</div>
+            </div>
+            <div className="divide-y divide-border-muted">
+              {[
+                { component: "EPF Monthly Deposit (May)", due: "15 Jun 2026", date: "14 Jun 2026", status: "Deposited", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
+                { component: "ESIC Monthly Payout (May)", due: "15 Jun 2026", date: "14 Jun 2026", status: "Deposited", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
+                { component: "PT Deposit (Karnataka / TN)", due: "20 Jun 2026", date: "19 Jun 2026", status: "Deposited", color: "text-emerald-500 bg-emerald-500/10 border-emerald-500/20" },
+                { component: "TDS Filing Form 24Q (Q1)", due: "31 Jul 2026", date: "Pending Run", status: "Ready", color: "text-primary bg-primary/10 border-primary/20" },
+                { component: "SOC 2 Access Log Audit", due: "30 Jun 2026", date: "Scheduled", status: "In Queue", color: "text-text-muted bg-background border-border-muted" },
+              ].map((row, idx) => (
+                <div key={idx} className="grid grid-cols-4 p-3 items-center hover:bg-background/50">
+                  <div className="font-semibold text-foreground flex items-center gap-1.5">
+                    {row.component.includes("SOC") && <FileCheck2 className="w-3.5 h-3.5 text-text-muted" />}
+                    {row.component}
+                  </div>
+                  <div className="text-text-muted">{row.due}</div>
+                  <div className="text-text-muted">{row.date}</div>
+                  <div className="text-right">
+                    <span className={`px-2 py-0.5 border rounded text-[10px] font-bold ${row.color}`}>
+                      {row.status}
+                    </span>
+                  </div>
                 </div>
               ))}
             </div>

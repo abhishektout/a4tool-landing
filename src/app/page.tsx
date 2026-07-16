@@ -15,7 +15,7 @@ export default async function Home() {
   try {
     const saved = cookieStore.get("a4tool_selections")?.value;
     if (saved) initialSelections = JSON.parse(saved);
-  } catch (e) {}
+  } catch (e) { }
 
   return (
     <div className="relative min-h-screen bg-background text-foreground antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">

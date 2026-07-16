@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
-import { 
-  Calendar, 
-  ShieldCheck, 
-  Users, 
-  PhoneCall, 
+import {
+  Calendar,
+  ShieldCheck,
+  Users,
+  PhoneCall,
   CheckCircle,
   Clock,
   Lock,
@@ -68,7 +68,7 @@ export default function FooterCTA() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
+
           {/* LEFT: Persuasive copy & Trust points */}
           <div className="lg:col-span-6 space-y-8">
             <div>
@@ -109,7 +109,7 @@ export default function FooterCTA() {
             <div className="pt-6 border-t border-slate-800 flex flex-wrap items-center gap-6 text-xs text-slate-400">
               <div className="flex items-center gap-2">
                 <PhoneCall className="w-4 h-4 text-slate-500" />
-                <span>Direct Line: <strong className="text-white">+91 9999 999 999</strong></span>
+                <span>Direct Line: <strong className="text-white">+91 9630303150</strong></span>
               </div>
               <div className="flex items-center gap-2">
                 <Lock className="w-4 h-4 text-slate-500" />
@@ -121,7 +121,7 @@ export default function FooterCTA() {
           {/* RIGHT: Booking Sandbox / Interactive Form */}
           <div className="lg:col-span-6">
             <div className="border border-slate-800 rounded-2xl bg-slate-950/50 p-6 md:p-8 shadow-2xl relative">
-              
+
               <AnimatePresence mode="wait">
                 {!submitted ? (
                   <motion.form
@@ -141,33 +141,31 @@ export default function FooterCTA() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
                       <div>
                         <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">FULL NAME</label>
-                        <input 
-                          type="text" 
+                        <input
+                          type="text"
                           value={form.values.name}
                           onChange={form.handleChange("name")}
                           onBlur={form.handleBlur("name")}
                           placeholder="e.g. Amit Verma"
-                          className={`w-full bg-slate-900 border focus:outline-none rounded-lg px-3 py-2 text-xs text-white transition-colors ${
-                            form.hasError("name")
-                              ? "border-red-400/80 focus:border-red-400"
-                              : "border-slate-800 focus:border-slate-600"
-                          }`}
+                          className={`w-full bg-slate-900 border focus:outline-none rounded-lg px-3 py-2 text-xs text-white transition-colors ${form.hasError("name")
+                            ? "border-red-400/80 focus:border-red-400"
+                            : "border-slate-800 focus:border-slate-600"
+                            }`}
                         />
                         <FieldError message={form.getFieldError("name")} />
                       </div>
                       <div>
                         <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">WORK EMAIL</label>
-                        <input 
-                          type="email" 
+                        <input
+                          type="email"
                           value={form.values.email}
                           onChange={form.handleChange("email")}
                           onBlur={form.handleBlur("email")}
                           placeholder="e.g. a.verma@company.com"
-                          className={`w-full bg-slate-900 border focus:outline-none rounded-lg px-3 py-2 text-xs text-white transition-colors ${
-                            form.hasError("email")
-                              ? "border-red-400/80 focus:border-red-400"
-                              : "border-slate-800 focus:border-slate-600"
-                          }`}
+                          className={`w-full bg-slate-900 border focus:outline-none rounded-lg px-3 py-2 text-xs text-white transition-colors ${form.hasError("email")
+                            ? "border-red-400/80 focus:border-red-400"
+                            : "border-slate-800 focus:border-slate-600"
+                            }`}
                         />
                         <FieldError message={form.getFieldError("email")} />
                       </div>
@@ -176,23 +174,22 @@ export default function FooterCTA() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
                       <div>
                         <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">PHONE NUMBER</label>
-                        <input 
-                          type="tel" 
+                        <input
+                          type="tel"
                           value={form.values.phone}
                           onChange={form.handleChange("phone")}
                           onBlur={form.handleBlur("phone")}
                           placeholder="e.g. +91 99999 99999"
-                          className={`w-full bg-slate-900 border focus:outline-none rounded-lg px-3 py-2 text-xs text-white transition-colors ${
-                            form.hasError("phone")
-                              ? "border-red-400/80 focus:border-red-400"
-                              : "border-slate-800 focus:border-slate-600"
-                          }`}
+                          className={`w-full bg-slate-900 border focus:outline-none rounded-lg px-3 py-2 text-xs text-white transition-colors ${form.hasError("phone")
+                            ? "border-red-400/80 focus:border-red-400"
+                            : "border-slate-800 focus:border-slate-600"
+                            }`}
                         />
                         <FieldError message={form.getFieldError("phone")} />
                       </div>
                       <div>
                         <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">COMPANY SIZE</label>
-                        <select 
+                        <select
                           value={size}
                           onChange={(e) => setSize(e.target.value)}
                           className="w-full bg-slate-900 border border-slate-800 focus:border-slate-600 focus:outline-none rounded-lg px-3 py-2 text-[11px] text-white"
@@ -252,7 +249,7 @@ export default function FooterCTA() {
                       <div>• Platform: <strong>Google Meet / Sandbox Live</strong></div>
                     </div>
 
-                    <button 
+                    <button
                       onClick={() => setSubmitted(false)}
                       className="text-xs text-slate-500 hover:text-white underline cursor-pointer"
                     >

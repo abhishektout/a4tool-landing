@@ -1,7 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { Calculator, IndianRupee, Building2, Shield, Gift, TrendingDown, BarChart3, FileText, Scale, ArrowRight, CheckCircle2, X, AlertTriangle, ExternalLink } from "lucide-react";
+import { useState, useMemo } from "react";
+import { Calculator, IndianRupee, Building2, Shield, Gift, TrendingDown, BarChart3, FileText, Scale, ArrowRight, CheckCircle2, X, AlertTriangle, ExternalLink, Wallet, MinusCircle, PlusCircle } from "lucide-react";
+
+/* ─── currency formatter ─── */
+const inr = (n: number) =>
+  `₹${Math.round(n).toLocaleString("en-IN")}`;
 
 /* ─── compliance popup ─── */
 function CompliancePopup({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -64,6 +68,199 @@ const mpWages = [
   { category: "Highly Skilled", basic: "₹11,864", vda: "₹1,536", total: "₹13,400" },
 ];
 
+/* ─── quick preset salaries ─── */
+const presets = [15000, 25000, 40000, 75000, 150000];
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SIMULATED PAYROLL CALCULATOR
+   ══════════════════════════════════════════════════════════════════════════ */
+function PayrollCalculatorWidget() {
+  const [salary, setSalary] = useState(30000);
+
+  const result = useMemo(() => {
+    const gross = Math.max(0, salary);
+
+    // Wages (Basic + DA + Retaining Allowance) — minimum 50% rule
+    const wages = gross * 0.5;
+
+    // Provident Fund — 12% each side, computed on wages
+    const pfEmployee = wages * 0.12;
+    const pfEmployer = wages * 0.12;
+
+    // ESIC — applicable only if wages <= ₹21,000/month
+    const esicApplicable = wages <= 21000;
+    const esicEmployee = esicApplicable ? wages * 0.0075 : 0;
+    const esicEmployer = esicApplicable ? wages * 0.0325 : 0;
+
+    // Professional Tax — Madhya Pradesh slabs, FY 2026-27
+    let pt = 0;
+    if (gross <= 18750) pt = 0;
+    else if (gross <= 25000) pt = 125;
+    else if (gross <= 33333) pt = 166;
+    else pt = 208;
+
+    const totalEmployeeDeductions = pfEmployee + esicEmployee + pt;
+    const netTakeHome = gross - totalEmployeeDeductions;
+    const employerCost = gross + pfEmployer + esicEmployer;
+
+    return { gross, wages, pfEmployee, pfEmployer, esicApplicable, esicEmployee, esicEmployer, pt, totalEmployeeDeductions, netTakeHome, employerCost };
+  }, [salary]);
+
+  const takeHomePct = result.gross > 0 ? (result.netTakeHome / result.gross) * 100 : 0;
+
+  return (
+    <div className="enterprise-card rounded-3xl p-6 md:p-10 max-w-5xl mx-auto border-primary/20 bg-gradient-to-br from-primary/[0.03] via-bg-card to-transparent">
+      <div className="grid md:grid-cols-2 gap-8 md:gap-10">
+
+        {/* ── Input side ── */}
+        <div className="flex flex-col">
+          <div className="flex items-center gap-2 text-xs font-bold text-primary uppercase tracking-wider mb-2">
+            <Calculator className="w-3.5 h-3.5" /> Simulated Calculator
+          </div>
+          <h3 className="text-xl md:text-2xl font-extrabold mb-1">Estimate Your Monthly Payroll</h3>
+          <p className="text-sm text-text-muted mb-6">Move the slider or enter a gross monthly salary to see an instant breakdown.</p>
+
+          <label className="text-xs font-bold text-text-muted uppercase tracking-wide mb-2 block">Gross Monthly Salary</label>
+          <div className="flex items-center gap-2 mb-4">
+            <div className="relative flex-1">
+              <IndianRupee className="w-4 h-4 text-text-muted absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="number"
+                min={0}
+                step={500}
+                value={salary}
+                onChange={(e) => setSalary(Math.max(0, Number(e.target.value) || 0))}
+                className="w-full bg-background border border-border-muted rounded-xl py-3 pl-9 pr-4 text-lg font-bold text-foreground focus:outline-none focus:border-primary transition-colors"
+              />
+            </div>
+            <button
+              onClick={() => setSalary((s) => Math.max(0, s - 1000))}
+              aria-label="Decrease salary"
+              className="w-11 h-11 shrink-0 rounded-xl border border-border-muted flex items-center justify-center text-text-muted hover:border-primary hover:text-primary transition-colors cursor-pointer"
+            >
+              <MinusCircle className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setSalary((s) => s + 1000)}
+              aria-label="Increase salary"
+              className="w-11 h-11 shrink-0 rounded-xl border border-border-muted flex items-center justify-center text-text-muted hover:border-primary hover:text-primary transition-colors cursor-pointer"
+            >
+              <PlusCircle className="w-4 h-4" />
+            </button>
+          </div>
+
+          <input
+            type="range"
+            min={5000}
+            max={200000}
+            step={500}
+            value={salary}
+            onChange={(e) => setSalary(Number(e.target.value))}
+            className="w-full accent-[color:var(--primary)] mb-4"
+          />
+
+          <div className="flex flex-wrap gap-2 mb-6">
+            {presets.map((p) => (
+              <button
+                key={p}
+                onClick={() => setSalary(p)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${salary === p
+                  ? "bg-primary text-white border-primary"
+                  : "border-border-muted text-text-muted hover:border-primary hover:text-primary"
+                  }`}
+              >
+                {inr(p)}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-auto p-4 rounded-xl bg-background border border-border-muted">
+            <div className="flex items-center justify-between text-xs mb-2">
+              <span className="text-text-muted font-bold uppercase tracking-wide">Take-Home %</span>
+              <span className="font-bold text-foreground">{takeHomePct.toFixed(1)}%</span>
+            </div>
+            <div className="h-2 rounded-full bg-border-muted overflow-hidden">
+              <div
+                className="h-full bg-primary rounded-full transition-all duration-300"
+                style={{ width: `${Math.min(100, Math.max(0, takeHomePct))}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* ── Results side ── */}
+        <div className="flex flex-col">
+          <div className="flex items-center gap-3 mb-4 p-4 rounded-2xl bg-primary text-white">
+            <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+              <Wallet className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-white/80 block">Estimated Net Take-Home</span>
+              <span className="text-2xl font-extrabold">{inr(result.netTakeHome)}<span className="text-sm font-semibold text-white/80"> / month</span></span>
+            </div>
+          </div>
+
+          <div className="space-y-2 text-sm">
+            <ResultRow label="Gross Monthly Salary" value={inr(result.gross)} />
+            <ResultRow label="Wages (Basic + DA, 50% rule)" value={inr(result.wages)} muted />
+            <div className="h-px bg-border-muted my-1" />
+            <ResultRow label="PF – Employee (12% of wages)" value={`– ${inr(result.pfEmployee)}`} negative />
+            <ResultRow
+              label={result.esicApplicable ? "ESIC – Employee (0.75% of wages)" : "ESIC – Employee (wages > ₹21,000, N/A)"}
+              value={result.esicApplicable ? `– ${inr(result.esicEmployee)}` : "– ₹0"}
+              negative={result.esicApplicable}
+            />
+            <ResultRow label="Professional Tax (MP slab)" value={`– ${inr(result.pt)}`} negative />
+            <div className="h-px bg-border-muted my-1" />
+            <ResultRow label="Total Employee Deductions" value={`– ${inr(result.totalEmployeeDeductions)}`} negative bold />
+            <ResultRow label="Net Take-Home" value={inr(result.netTakeHome)} highlight bold />
+          </div>
+
+          <div className="mt-4 p-3 rounded-xl bg-background border border-border-muted text-xs text-text-muted flex items-start gap-2">
+            <Building2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+            <span>
+              Employer's total cost, including PF ({inr(result.pfEmployer)}) and ESIC ({inr(result.esicEmployer)}) contributions, is approximately{" "}
+              <strong className="text-foreground">{inr(result.employerCost)}</strong> per month.
+            </span>
+          </div>
+
+          <p className="text-[11px] text-text-muted text-center mt-4">
+            Indicative estimate only, based on standard Wage Code rules and Madhya Pradesh PT slabs. Excludes income tax, HRA, gratuity, and company-specific structures.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ResultRow({
+  label,
+  value,
+  negative = false,
+  highlight = false,
+  bold = false,
+  muted = false,
+}: {
+  label: string;
+  value: string;
+  negative?: boolean;
+  highlight?: boolean;
+  bold?: boolean;
+  muted?: boolean;
+}) {
+  return (
+    <div className={`flex items-center justify-between py-1.5 ${highlight ? "px-3 -mx-3 rounded-lg bg-primary/5" : ""}`}>
+      <span className={`${muted ? "text-text-muted" : "text-foreground"} ${bold ? "font-bold" : ""}`}>{label}</span>
+      <span
+        className={`font-mono ${bold ? "font-bold" : "font-semibold"} ${negative ? "text-red-500" : highlight ? "text-primary text-base" : "text-foreground"
+          }`}
+      >
+        {value}
+      </span>
+    </div>
+  );
+}
+
 /* ─── main component ─── */
 export default function PayrollCalculatorContent() {
   const [popupOpen, setPopupOpen] = useState(false);
@@ -85,17 +282,18 @@ export default function PayrollCalculatorContent() {
           <p className="text-lg md:text-xl text-text-muted max-w-3xl mx-auto mb-6 leading-relaxed">
             Smart payroll calculator with PF, ESIC, PT, and real-time salary insights. Designed for the modern Indian workforce.
           </p>
-          {/* try calculator and view Demo button */}
-          {/*<div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="https://aistudio.google.com/apps/dd9a5a9f-358c-4398-b28d-9363c5b4ff67?showAssistant=true&appParams=calculator&showPreview=true&fullscreenApplet=true" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-white font-bold text-base hover:bg-primary-hover transition-all shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5">
-              <Calculator className="w-5 h-5" /> Try Calculator <ExternalLink className="w-4 h-4" />
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#calculator" className="flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-white font-bold text-base hover:bg-primary-hover transition-all shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5">
+              <Calculator className="w-5 h-5" /> Try the Calculator
             </a>
-            <button onClick={() => setPopupOpen(true)} className="flex items-center gap-2 px-8 py-4 rounded-xl border border-border-muted bg-bg-card font-bold text-base hover:border-primary transition-all hover:-translate-y-0.5">
-              View Demo <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>*/}
+          </div>
         </div>
       </section>
+
+      {/* ══════ SIMULATED PAYROLL CALCULATOR ══════ */}
+      <Section id="calculator">
+        <PayrollCalculatorWidget />
+      </Section>
 
       {/* ══════ HOW PAYROLL WORKS ══════ */}
       <Section id="how-it-works">
@@ -149,7 +347,7 @@ export default function PayrollCalculatorContent() {
           <InfoCard icon={FileText} title="🧾 Professional Tax (PT) – MP Slabs FY 2026-27">
             <ul className="list-disc pl-5 space-y-1">
               <li>Up to ₹18,750 per month: <strong>Nil</strong></li>
-              <li>₹18,751 - ₹25,000 per month: <strong>₹125/month</strong></li>
+              <li>₹18,751 - ₹25,000 per month: <strong>₹125/month</strong> (₹174 in March)</li>
               <li>₹25,001 - ₹33,333 per month: <strong>₹166/month</strong> (₹174 in March)</li>
               <li>Above ₹33,334 per month: <strong>₹208/month</strong> (₹212 in March)</li>
             </ul>
@@ -277,22 +475,6 @@ export default function PayrollCalculatorContent() {
           </table>
         </div>
       </Section>
-
-      {/* ══════ CTA BANNER ══════ */}
-      {/*<Section className="bg-primary/[0.02]">
-        <div className="enterprise-card rounded-3xl p-8 md:p-12 text-center bg-gradient-to-br from-primary/10 via-bg-card to-primary/5 border-primary/20">
-          <h2 className="text-2xl md:text-3xl font-extrabold mb-3">Simplify Payroll. Stay Compliant.</h2>
-          <p className="text-text-muted mb-8 max-w-lg mx-auto">Join hundreds of Indian businesses automating their payroll with A4 Tool.</p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="https://aistudio.google.com/apps/dd9a5a9f-358c-4398-b28d-9363c5b4ff67?showAssistant=true&appParams=calculator&showPreview=true&fullscreenApplet=true" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-white font-bold hover:bg-primary-hover transition-all shadow-lg shadow-primary/25 hover:-translate-y-0.5">
-              Start Free with A4 Tool <ArrowRight className="w-4 h-4" />
-            </a>
-            <button onClick={() => setPopupOpen(true)} className="flex items-center gap-2 px-6 py-3 rounded-xl border border-border-muted text-sm font-semibold hover:border-primary transition-all">
-              <AlertTriangle className="w-4 h-4 text-amber-500" /> Compliance Update
-            </button>
-          </div>
-        </div>
-      </Section>*/}
 
       {/* ══════ FINAL CTA ══════ */}
       <section className="py-12 md:py-16 text-center">

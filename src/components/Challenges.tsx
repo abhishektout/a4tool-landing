@@ -11,7 +11,11 @@ import {
   FolderLock,
   UserMinus,
   FileWarning,
-  Sparkles
+  Sparkles,
+  TrendingDown,
+  MessageSquareOff,
+  HeartCrack,
+  Target
 } from "lucide-react";
 
 interface ChallengesProps {
@@ -67,6 +71,15 @@ const CHALLENGES: ChallengeItem[] = [
     icon: FolderLock
   },
   {
+    id: "time-theft",
+    category: "attendance",
+    title: "Time Theft & Ghost Workers",
+    context: "Without biometric or geofenced tracking, manual registers and proxy check-ins inflate wage bills and create payroll discrepancies.",
+    consequence: "Payroll Leakage",
+    penalty: "Companies lose 3-5% of total payroll to untracked time",
+    icon: Clock
+  },
+  {
     id: "asset-leakage",
     category: "assets",
     title: "Asset Visibility",
@@ -92,6 +105,42 @@ const CHALLENGES: ChallengeItem[] = [
     consequence: "Talent Stability",
     penalty: "Poor first impressions hurt retention",
     icon: HelpCircle
+  },
+  {
+    id: "no-review-cycle",
+    category: "performance",
+    title: "Missing Performance Reviews",
+    context: "Without structured review cycles, promotions and appraisals are driven by recency bias and manager gut-feel rather than objective data.",
+    consequence: "Talent Attrition",
+    penalty: "Top performers leave when growth feels invisible",
+    icon: TrendingDown
+  },
+  {
+    id: "goal-misalignment",
+    category: "performance",
+    title: "Goal & OKR Misalignment",
+    context: "Individual goals aren't connected to team or company objectives. Managers can't track progress, and employees don't know what success looks like.",
+    consequence: "Productivity Loss",
+    penalty: "Teams work hard on the wrong things every quarter",
+    icon: Target
+  },
+  {
+    id: "employee-disengagement",
+    category: "experience",
+    title: "Silent Employee Disengagement",
+    context: "No pulse surveys, no feedback channels, no sentiment tracking. By the time HR knows morale is low, resignations have already started.",
+    consequence: "Hidden Turnover Risk",
+    penalty: "Replacing one employee costs 6-9 months of their salary",
+    icon: HeartCrack
+  },
+  {
+    id: "helpdesk-chaos",
+    category: "experience",
+    title: "HR Helpdesk Black Hole",
+    context: "Employee queries about payslips, leave balance, and policies are handled via scattered WhatsApp messages and emails with no tracking or SLA.",
+    consequence: "HR Overload",
+    penalty: "HR spends 40% of time answering repetitive queries",
+    icon: MessageSquareOff
   }
 ];
 

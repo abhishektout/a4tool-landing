@@ -1,5 +1,6 @@
 import NavbarWrapper from "@/components/NavbarWrapper";
 import Pricing from "@/components/Pricing";
+import FaqAccordion from "@/components/FAQ";
 import FooterCTA from "@/components/FooterCTA";
 import Footer from "@/components/Footer";
 
@@ -9,6 +10,7 @@ export default function PricingPage() {
       <NavbarWrapper />
       <main className="relative">
         <Pricing />
+        <FaqAccordion />
         <FooterCTA />
       </main>
       <Footer />

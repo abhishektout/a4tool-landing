@@ -2,15 +2,34 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { Mail, User, Phone, ArrowRight } from "lucide-react";
+import { Mail, User, Phone, ArrowRight, Sparkles } from "lucide-react";
 import AuthLayout from "@/components/auth/AuthLayout";
 import FieldError from "@/components/auth/FieldError";
 import { useFormValidation } from "@/hooks/useFormValidation";
 import { signupSchema } from "@/lib/validation";
 
+const PLAN_PRICES: Record<string, { name: string; monthly: number }> = {
+  starter: { name: "Starter", monthly: 49 },
+  growth: { name: "Growth", monthly: 95 },
+  scale: { name: "Scale", monthly: 159 },
+};
+
 export default function SignupPage() {
   const [isLoading, setIsLoading] = useState(false);
+  const searchParams = useSearchParams();
+
+  // Read pricing context from URL query params
+  const planId = searchParams.get("plan");
+  const employeeCount = searchParams.get("employees");
+  const billing = searchParams.get("billing") || "annual";
+  const planInfo = planId ? PLAN_PRICES[planId] : null;
+
+  const rate = planInfo
+    ? (billing === "annual" ? Math.floor(planInfo.monthly * 0.8) : planInfo.monthly)
+    : 0;
+  const total = planInfo && employeeCount ? rate * parseInt(employeeCount) : 0;
 
   const form = useFormValidation({
     initialValues: { firstName: "", lastName: "", email: "", phone: "" },
@@ -23,10 +42,28 @@ export default function SignupPage() {
 
   return (
     <AuthLayout variant="signup">
+      {/* Plan Summary Banner */}
+      {planInfo && employeeCount && (
+        <div className="mb-4 p-3.5 rounded-xl bg-primary/5 border border-primary/20 flex items-start gap-3">
+          <Sparkles className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+          <div className="flex-1 min-w-0">
+            <p className="text-[13px] font-bold text-foreground leading-tight">
+              {planInfo.name} Plan · {employeeCount} employees
+            </p>
+            <p className="text-[11px] text-text-muted mt-0.5">
+              Estimated <strong className="text-foreground">₹{total.toLocaleString()}/mo</strong>
+              {billing === "annual" && " (billed annually)"}
+              {" · "}
+              <Link href="/pricing" className="text-primary hover:underline font-semibold">Change plan</Link>
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <div className="mb-5">
         <h2 className="text-2xl font-black text-foreground tracking-tight leading-tight">
-          Sign up for your free demo
+          Sign up
         </h2>
         <p className="text-[13px] text-text-muted mt-1 font-medium">
           Experience the future of HR management.
@@ -49,11 +86,10 @@ export default function SignupPage() {
                 onChange={form.handleChange("firstName")}
                 onBlur={form.handleBlur("firstName")}
                 placeholder="John"
-                className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${
-                  form.hasError("firstName")
+                className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${form.hasError("firstName")
                     ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
                     : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
-                }`}
+                  }`}
               />
             </div>
             <FieldError message={form.getFieldError("firstName")} />
@@ -70,11 +106,10 @@ export default function SignupPage() {
                 onChange={form.handleChange("lastName")}
                 onBlur={form.handleBlur("lastName")}
                 placeholder="Doe"
-                className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${
-                  form.hasError("lastName")
+                className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${form.hasError("lastName")
                     ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
                     : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
-                }`}
+                  }`}
               />
             </div>
             <FieldError message={form.getFieldError("lastName")} />
@@ -94,11 +129,10 @@ export default function SignupPage() {
               onChange={form.handleChange("email")}
               onBlur={form.handleBlur("email")}
               placeholder="john@company.com"
-              className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${
-                form.hasError("email")
+              className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${form.hasError("email")
                   ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
                   : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
-              }`}
+                }`}
             />
           </div>
           <FieldError message={form.getFieldError("email")} />
@@ -117,11 +151,10 @@ export default function SignupPage() {
               onChange={form.handleChange("phone")}
               onBlur={form.handleBlur("phone")}
               placeholder="+1 (555) 000-0000"
-              className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${
-                form.hasError("phone")
+              className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${form.hasError("phone")
                   ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
                   : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
-              }`}
+                }`}
             />
           </div>
           <FieldError message={form.getFieldError("phone")} />
