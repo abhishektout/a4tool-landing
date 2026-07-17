@@ -326,7 +326,7 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
                     </GlareHover>
                   </Link>
                   <a
-                    href="tel:+919999999999"
+                    href="tel:+91 9630303150"
                     className="flex items-center justify-center gap-2 text-sm font-semibold text-foreground bg-card border border-border-muted py-2.5 rounded-lg active:scale-95 transition-transform"
                   >
                     <PhoneCall className="w-4 h-4 text-text-muted" />

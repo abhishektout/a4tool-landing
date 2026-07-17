@@ -35,8 +35,11 @@ type ModuleType =
   | "offboarding"
   | "security";
 
-export default function ProductShowcase() {
-  const [activeTab, setActiveTab] = useState<ModuleType>("payroll");
+export default function ProductShowcase({ initialTab }: { initialTab?: string }) {
+  const validTab = (initialTab && ["payroll", "performance", "attendance", "recruitment", "assets", "billing", "offboarding", "security"].includes(initialTab))
+    ? initialTab as ModuleType
+    : "payroll";
+  const [activeTab, setActiveTab] = useState<ModuleType>(validTab);
 
   const tabs = [
     { id: "payroll", label: "Payroll Management", icon: CreditCard, subtitle: "1-Click Statutory Payroll" },

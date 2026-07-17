@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PayrollCalculatorContent from "@/components/PayrollCalculatorContent";
 import { ModuleKey } from "@/components/Onboarding";
+import FooterCTA from "@/components/FooterCTA";
 
 export default function PayrollCalculatorPage() {
   const [activeSelections, setActiveSelections] = useState<ModuleKey[]>([]);
@@ -44,6 +45,7 @@ export default function PayrollCalculatorPage() {
       <main className="relative">
         <PayrollCalculatorContent />
       </main>
+      <FooterCTA />
       <Footer />
     </div>
   );

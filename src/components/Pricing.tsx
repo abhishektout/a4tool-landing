@@ -134,7 +134,8 @@ export default function Pricing() {
             <div className="mb-8">
               <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-2">Starter</h3>
               <p className="text-sm text-text-muted mb-6 h-10">For small companies / startups (5-20 employees)</p>
-              <div className="flex items-baseline gap-1 mb-2">
+              <div className="flex items-baseline gap-2 mb-2">
+                {isAnnual && <span className="text-lg font-semibold text-text-muted line-through">₹49</span>}
                 <span className="text-4xl font-extrabold text-foreground">₹{isAnnual ? Math.floor(49 * 0.8) : 49}</span>
                 <span className="text-text-muted font-medium">/ user / mo</span>
               </div>
@@ -168,7 +169,8 @@ export default function Pricing() {
             <div className="mb-8 mt-4">
               <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-2">Growth</h3>
               <p className="text-sm text-text-muted mb-6 h-10">For growing companies (best for fast growing startup)</p>
-              <div className="flex items-baseline gap-1 mb-2">
+              <div className="flex items-baseline gap-2 mb-2">
+                {isAnnual && <span className="text-lg font-semibold text-text-muted line-through">₹95</span>}
                 <span className="text-4xl font-extrabold text-foreground">₹{isAnnual ? Math.floor(95 * 0.8) : 95}</span>
                 <span className="text-text-muted font-medium">/ user / mo</span>
               </div>
@@ -204,7 +206,8 @@ export default function Pricing() {
             <div className="mb-8">
               <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-2">Scale</h3>
               <p className="text-sm text-text-muted mb-6 h-10">For large teams / scaling companies</p>
-              <div className="flex items-baseline gap-1 mb-2">
+              <div className="flex items-baseline gap-2 mb-2">
+                {isAnnual && <span className="text-lg font-semibold text-text-muted line-through">₹159</span>}
                 <span className="text-4xl font-extrabold text-foreground">₹{isAnnual ? Math.floor(159 * 0.8) : 159}</span>
                 <span className="text-text-muted font-medium">/ user / mo</span>
               </div>
@@ -262,7 +265,7 @@ export default function Pricing() {
         </div>
 
         {/* Pricing Calculator */}
-        <div className="bg-card border border-border-muted rounded-3xl shadow-2xl p-6 md:p-10 mb-24 backdrop-blur-sm relative overflow-hidden">
+        <div id="pricing-calculator" className="bg-card border border-border-muted rounded-3xl shadow-2xl p-6 md:p-10 mb-24 backdrop-blur-sm relative overflow-hidden">
           {/* Background decorations for calculator */}
           <div className="absolute -top-48 -left-48 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -338,7 +341,7 @@ export default function Pricing() {
                 <div className="relative z-10 flex flex-col h-full">
                   <div>
                     <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/20 border border-primary/20 px-3 py-1 rounded-full mb-4 inline-block shadow-[0_0_15px_rgba(var(--primary),0.3)]">
-                      Your Estimate
+                      {currentPlan.name} Plan
                     </span>
                     <h3 className="text-2xl font-bold mb-2 text-slate-50">Estimated Monthly Plan</h3>
                     <p className="text-slate-400 text-sm mb-6">Instant estimate based on your team size and {currentPlan.name} plan.</p>

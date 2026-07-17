@@ -477,13 +477,57 @@ export default function PayrollCalculatorContent() {
       </Section>
 
       {/* ══════ FINAL CTA ══════ */}
-      <section className="py-12 md:py-16 text-center">
-        <div className="max-w-3xl mx-auto px-4">
-          <p className="text-base md:text-lg text-text-muted leading-relaxed mb-6">
-            Move beyond manual errors and outdated methods. With our smart payroll system, you can ensure <strong>transparent salary structuring, accurate statutory deductions, and better financial planning</strong>.
-          </p>
-          <p className="text-xl md:text-2xl font-bold mb-6">Take control of your payroll with confidence.</p>
-          <p className="text-primary font-bold text-lg">Get started today and experience seamless, compliant payroll management designed for the future of work in India.</p>
+      <section className="py-16 md:py-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 border border-slate-700/50 shadow-2xl shadow-primary/10 p-10 md:p-16 text-center">
+            {/* Background glows */}
+            <div className="absolute -top-24 -left-24 w-72 h-72 bg-primary/25 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="relative z-10">
+              {/* Badge */}
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-bold mb-6">
+                <BarChart3 className="w-3.5 h-3.5" />
+                Trusted by 500+ Indian Businesses
+              </span>
+
+              <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4 leading-tight">
+                Ready to Automate Your<br className="hidden md:block" />{" "}
+                <span className="text-primary">Entire Payroll?</span>
+              </h2>
+              <p className="text-slate-400 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                Move beyond manual errors. A4Tool handles PF, ESIC, TDS, PT, and salary slips — fully compliant with India's Wage Code 2020 — so your HR team can focus on people, not paperwork.
+              </p>
+
+              {/* Trust stats */}
+              <div className="flex flex-wrap justify-center gap-x-10 gap-y-4 mb-10">
+                {[
+                  { stat: "100%", label: "Wage Code Compliant" },
+                  { stat: "10 hrs", label: "Saved per Month" },
+                  { stat: "₹0", label: "Compliance Penalties" },
+                ].map(({ stat, label }) => (
+                  <div key={label} className="text-center">
+                    <div className="text-2xl font-extrabold text-white">{stat}</div>
+                    <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mt-0.5">{label}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* CTAs */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a
+                  href="/pricing"
+                  className="flex items-center gap-2.5 px-8 py-4 rounded-xl bg-primary text-white font-bold text-base hover:bg-primary-hover transition-all shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5 active:scale-95"
+                >
+                  View Pricing Plans
+                  <ArrowRight className="w-5 h-5" />
+                </a>
+
+              </div>
+
+              <p className="text-slate-600 text-xs mt-6">No credit card required · Setup in under 30 minutes · Cancel anytime</p>
+            </div>
+          </div>
         </div>
       </section>
     </>

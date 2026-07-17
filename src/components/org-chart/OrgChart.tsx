@@ -18,15 +18,15 @@ import OrgChartNode from './OrgChartNode';
 
 // --- Sample Data ---
 const initialNodes: Node[] = [
-  { id: '1', type: 'org', data: { name: 'Varun kothari', role: 'Director', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704d' }, position: { x: 0, y: 0 } },
-  { id: '2', type: 'org', data: { name: 'Swati Kothari', role: 'CEO', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704e' }, position: { x: 0, y: 0 } },
-  { id: '3', type: 'org', data: { name: 'Subham Prajapat', role: 'Team Lead', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704f' }, position: { x: 0, y: 0 } },
-  { id: '4', type: 'org', data: { name: 'Abhishek Sen', role: 'Senior Software Engineer', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704g' }, position: { x: 0, y: 0 } },
-  { id: '5', type: 'org', data: { name: 'Rajat Baghel', role: 'Senior Software Engineer', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704h' }, position: { x: 0, y: 0 } },
-  { id: '6', type: 'org', data: { name: 'Nitesh Bagora', role: 'Senior Software Engineer', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704i' }, position: { x: 0, y: 0 } },
-  { id: '7', type: 'org', data: { name: 'Manish Yadav', role: 'Senior Software Engineer', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704j' }, position: { x: 0, y: 0 } },
-  { id: '8', type: 'org', data: { name: 'Himani Sharma', role: 'Senior QA Engineer', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704k' }, position: { x: 0, y: 0 } },
-  { id: '9', type: 'org', data: { name: 'Swati', role: 'BDE', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704k' }, position: { x: 0, y: 0 } },
+  { id: '1', type: 'org', data: { name: 'Ananya Sharma', role: 'Director', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704d' }, position: { x: 0, y: 0 } },
+  { id: '2', type: 'org', data: { name: 'Vivaan Kapoor', role: 'CEO', imageUrl: 'https://i.pravatar.cc/150?img=12' }, position: { x: 0, y: 0 } },
+  { id: '3', type: 'org', data: { name: 'Riya Singh', role: 'Team Lead', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704f' }, position: { x: 0, y: 0 } },
+  { id: '4', type: 'org', data: { name: 'Kabir Malhotra', role: 'Senior Software Engineer', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704g' }, position: { x: 0, y: 0 } },
+  { id: '5', type: 'org', data: { name: 'Rohan Verma', role: 'Senior Software Engineer', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704h' }, position: { x: 0, y: 0 } },
+  { id: '6', type: 'org', data: { name: 'Tara Desai', role: 'Senior Software Engineer', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704i' }, position: { x: 0, y: 0 } },
+  { id: '7', type: 'org', data: { name: 'Veer Singh', role: 'Senior Software Engineer', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704j' }, position: { x: 0, y: 0 } },
+  { id: '8', type: 'org', data: { name: 'Yash Gupta', role: 'Senior QA Engineer', imageUrl: 'https://i.pravatar.cc/150?u=olivia-davis' }, position: { x: 0, y: 0 } },
+  { id: '9', type: 'org', data: { name: 'Diya Mehta', role: 'BDE', imageUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704k' }, position: { x: 0, y: 0 } },
 ];
 
 const initialEdges: Edge[] = [

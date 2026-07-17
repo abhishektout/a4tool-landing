@@ -263,8 +263,8 @@ const detailItemVariants = {
   },
 };
 
-export default function Solves() {
-  const [activeIdx, setActiveIdx] = useState(0);
+export default function Solves({ initialIndex = 0 }: { initialIndex?: number }) {
+  const [activeIdx, setActiveIdx] = useState(Math.min(initialIndex, SOLUTIONS.length - 1));
   const activeSolve = SOLUTIONS[activeIdx];
   const ActiveIcon = activeSolve.icon;
   const ActiveUi = activeSolve.uiMockup;
