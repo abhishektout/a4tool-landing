@@ -264,8 +264,8 @@ export default function RoleBasedExperience() {
         </div>
 
         {/* Role Selector */}
-        <div className="flex pb-6 md:pb-0 mb-10 md:mb-16 relative px-2 md:px-0">
-          <div className="flex flex-wrap justify-center gap-2.5 md:gap-4 mx-auto">
+        <div className="mb-8 md:mb-16 relative w-full px-2 md:px-0">
+          <div className="flex flex-nowrap justify-between md:justify-center gap-1 md:gap-12 mx-auto w-full md:w-auto pb-2 md:pb-0">
             {ROLES.map((role) => {
               const isActive = activeRole === role.id;
               const Icon = role.icon;
@@ -273,26 +273,17 @@ export default function RoleBasedExperience() {
                 <button
                   key={role.id}
                   onClick={() => handleManualSelect(role.id)}
-                  className={`relative flex flex-col items-center justify-center gap-1.5 md:gap-3 w-[85px] h-[95px] md:w-[130px] md:h-[140px] shrink-0 rounded-xl md:rounded-2xl transition-all duration-200 outline-none cursor-pointer ${
+                  className={`relative flex flex-col items-center justify-center gap-1.5 md:gap-3 p-1 md:p-2 w-full md:w-auto h-auto shrink transition-all duration-200 outline-none cursor-pointer ${
                     isActive 
                       ? "text-primary" 
-                      : "border border-border-muted bg-bg-card hover:bg-primary/5 text-text-muted"
+                      : "text-text-muted hover:text-primary"
                   }`}
                 >
-                  {/* Gliding active pill */}
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeRolePill"
-                      className="absolute inset-0 bg-primary/[0.07] border-2 border-primary rounded-xl md:rounded-2xl z-0"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  
-                  <div className="relative z-10 flex flex-col items-center gap-1.5 md:gap-3">
+                  <div className="relative z-10 flex flex-col items-center gap-1 md:gap-3">
                     <motion.div 
                       animate={{ scale: isActive ? 1.15 : 1 }}
                       transition={{ type: "spring", stiffness: 500, damping: 12 }}
-                      className="relative"
+                      className="relative mt-1"
                     >
                       {/* Circular progress ring */}
                       {isActive && (
@@ -319,7 +310,7 @@ export default function RoleBasedExperience() {
                       )}
                       <Icon className="w-5 h-5 md:w-9 md:h-9" strokeWidth={isActive ? 2.2 : 1.5} />
                     </motion.div>
-                    <span className="font-semibold text-[10px] md:text-xs tracking-wide uppercase text-center px-1 leading-tight">
+                    <span className="font-semibold text-[8px] md:text-sm tracking-wider uppercase text-center px-0.5 leading-tight mt-1 md:mt-0">
                       {role.name}
                     </span>
                   </div>

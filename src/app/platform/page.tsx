@@ -87,7 +87,7 @@ export default async function PlatformPage() {
             {highlights.map(({ icon: Icon, label, desc }) => (
               <div
                 key={label}
-                className="flex items-center gap-3 px-5 py-3 rounded-xl border border-border-muted bg-card shadow-sm"
+                className="flex items-center gap-3 px-5 py-3 rounded-xl border border-border-muted bg-card shadow-sm w-[260px] sm:w-auto"
               >
                 <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                   <Icon className="w-4.5 h-4.5 text-primary" />

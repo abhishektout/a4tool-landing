@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Sun, Moon, TrendingUp, CheckCircle2, ArrowLeft } from "lucide-react";
-import ShapeGrid from "../../Animations/ShapeGrid";
+
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -52,21 +52,12 @@ export default function AuthLayout({ children, variant = "login" }: AuthLayoutPr
         </button>
       </motion.div>
 
-      {/* Animated ShapeGrid Background */}
-      <div className="absolute inset-0 z-0 pointer-events-auto">
-        <ShapeGrid
-          shape="hexagon"
-          speed={0.5}
-          hoverFillColor={theme === "dark" ? "rgba(29, 78, 216, 0.2)" : "rgba(29, 78, 216, 0.1)"}
-          borderColor={theme === "dark" ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.05)"}
-          squareSize={50}
-          hoverTrailAmount={4}
-        />
-      </div>
+      {/* Theme-aware Gradient Background */}
+      <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-br from-primary/15 via-background to-blue-500/10 dark:from-primary/25 dark:via-background/95 dark:to-blue-900/25" />
 
       {/* Ambient Background Glows */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/20 blur-[120px] mix-blend-normal pointer-events-none opacity-60 dark:opacity-40" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/10 blur-[120px] mix-blend-normal pointer-events-none opacity-60 dark:opacity-40" />
+      <div className="absolute top-[-15%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary/30 blur-[120px] mix-blend-normal pointer-events-none dark:bg-primary/20" />
+      <div className="absolute bottom-[-15%] right-[-10%] w-[50%] h-[50%] rounded-full bg-blue-600/20 blur-[120px] mix-blend-normal pointer-events-none dark:bg-blue-800/20" />
 
       {/* ───── ELEVATED CARD CONTAINER ───── */}
       <div className="w-full max-w-[900px] lg:max-w-[1050px] xl:max-w-[1200px] 2xl:max-w-[1400px] flex rounded-3xl border border-border-muted/60 bg-bg-card/80 backdrop-blur-2xl overflow-hidden shadow-[0_8px_40px_-12px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)] transition-all duration-500 relative z-10 hover:shadow-[0_16px_60px_-12px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_16px_60px_-12px_rgba(0,0,0,0.7)]">
