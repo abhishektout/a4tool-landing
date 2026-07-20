@@ -137,12 +137,12 @@ export default function Pricing() {
           {/* Starter */}
           <div
             onClick={() => setSelectedPlan("starter")}
-            className={cn("bg-card border rounded-3xl p-8 flex flex-col relative transition-all cursor-pointer", selectedPlan === "starter" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-border-muted shadow-sm hover:border-primary/30")}
+            className={cn("bg-card border rounded-3xl p-5 flex flex-col relative transition-all cursor-pointer", selectedPlan === "starter" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-border-muted shadow-sm hover:border-primary/30")}
           >
-            <div className="mb-8">
-              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-2">Starter</h3>
-              <p className="text-sm text-text-muted mb-6 h-10">For small companies / startups (5-20 employees)</p>
-              <div className="flex items-baseline gap-2 mb-2">
+            <div className="mb-4">
+              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-1">Starter</h3>
+              <p className="text-sm text-text-muted mb-3 h-10">For small companies / startups (5-20 employees)</p>
+              <div className="flex items-baseline gap-2 mb-1">
                 {isAnnual && <span className="text-lg font-semibold text-text-muted line-through">₹49</span>}
                 <span className="text-4xl font-extrabold text-foreground">₹{isAnnual ? Math.floor(49 * 0.8) : 49}</span>
                 <span className="text-text-muted font-medium">/ user / mo</span>
@@ -150,13 +150,13 @@ export default function Pricing() {
               <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium h-4">{isAnnual ? "Billed annually (1 month free)" : ""}</p>
             </div>
 
-            <button className="w-full py-3 px-4 rounded-xl bg-foreground text-background font-bold mb-8 hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+            <button className="w-full py-2.5 px-4 rounded-xl bg-foreground text-background font-bold mb-4 hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
               Get Started for Free <ArrowRight className="w-4 h-4" />
             </button>
 
             <div className="flex-1">
-              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-4">What's Included</p>
-              <ul className="space-y-4 text-sm text-text-muted">
+              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-3">What's Included</p>
+              <ul className="space-y-3 text-sm text-text-muted">
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Time & Attendance</span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Employee Database (Core HR)</span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Basic Reports</span></li>
@@ -169,15 +169,15 @@ export default function Pricing() {
           {/* Growth */}
           <div
             onClick={() => setSelectedPlan("growth")}
-            className={cn("bg-card border-2 rounded-3xl p-8 shadow-xl flex flex-col relative transform lg:-translate-y-4 z-10 transition-all cursor-pointer", selectedPlan === "growth" ? "border-primary ring-4 ring-primary/20 bg-primary/5" : "border-primary/50 shadow-primary/10 hover:border-primary")}
+            className={cn("bg-card border-2 rounded-3xl p-5 shadow-xl flex flex-col relative transform lg:-translate-y-4 z-10 transition-all cursor-pointer", selectedPlan === "growth" ? "border-primary ring-4 ring-primary/20 bg-primary/5" : "border-primary/50 shadow-primary/10 hover:border-primary")}
           >
             <div className="absolute -top-4 inset-x-0 flex justify-center">
               <span className="bg-primary text-white text-xs font-bold uppercase tracking-wider py-1.5 px-4 rounded-full shadow-md">Most Popular Choice</span>
             </div>
-            <div className="mb-8 mt-4">
-              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-2">Growth</h3>
-              <p className="text-sm text-text-muted mb-6 h-10">For growing companies (best for fast growing startup)</p>
-              <div className="flex items-baseline gap-2 mb-2">
+            <div className="mb-4 mt-3">
+              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-1">Growth</h3>
+              <p className="text-sm text-text-muted mb-3 h-10">For growing companies (best for fast growing startup)</p>
+              <div className="flex items-baseline gap-2 mb-1">
                 {isAnnual && <span className="text-lg font-semibold text-text-muted line-through">₹95</span>}
                 <span className="text-4xl font-extrabold text-foreground">₹{isAnnual ? Math.floor(95 * 0.8) : 95}</span>
                 <span className="text-text-muted font-medium">/ user / mo</span>
@@ -185,15 +185,15 @@ export default function Pricing() {
               <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium h-4">{isAnnual ? "Billed annually (1 month free)" : ""}</p>
             </div>
 
-            <div className="mb-8 w-full">
-              <ShinyButton className="w-full flex justify-center gap-2 py-3 rounded-xl shadow-lg shadow-primary/25">
+            <div className="mb-4 w-full">
+              <ShinyButton className="w-full flex justify-center gap-2 py-2.5 rounded-xl shadow-lg shadow-primary/25">
                 Start My Free Trial <ArrowRight className="w-4 h-4" />
               </ShinyButton>
             </div>
 
             <div className="flex-1">
-              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-4">What's Included</p>
-              <ul className="space-y-4 text-sm text-text-muted">
+              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-3">What's Included</p>
+              <ul className="space-y-3 text-sm text-text-muted">
                 <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span><strong>Everything in Starter +</strong></span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span>Payroll Management</span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span>Hiring & Onboarding</span></li>
@@ -209,12 +209,12 @@ export default function Pricing() {
           {/* Scale */}
           <div
             onClick={() => setSelectedPlan("scale")}
-            className={cn("bg-card border rounded-3xl p-8 flex flex-col relative transition-all cursor-pointer", selectedPlan === "scale" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-border-muted shadow-sm hover:border-primary/30")}
+            className={cn("bg-card border rounded-3xl p-5 flex flex-col relative transition-all cursor-pointer", selectedPlan === "scale" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-border-muted shadow-sm hover:border-primary/30")}
           >
-            <div className="mb-8">
-              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-2">Scale</h3>
-              <p className="text-sm text-text-muted mb-6 h-10">For large teams / scaling companies</p>
-              <div className="flex items-baseline gap-2 mb-2">
+            <div className="mb-4">
+              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-1">Scale</h3>
+              <p className="text-sm text-text-muted mb-3 h-10">For large teams / scaling companies</p>
+              <div className="flex items-baseline gap-2 mb-1">
                 {isAnnual && <span className="text-lg font-semibold text-text-muted line-through">₹159</span>}
                 <span className="text-4xl font-extrabold text-foreground">₹{isAnnual ? Math.floor(159 * 0.8) : 159}</span>
                 <span className="text-text-muted font-medium">/ user / mo</span>
@@ -222,13 +222,13 @@ export default function Pricing() {
               <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium h-4">{isAnnual ? "Billed annually (1 month free)" : ""}</p>
             </div>
 
-            <button className="w-full py-3 px-4 rounded-xl bg-foreground text-background font-bold mb-8 hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+            <button className="w-full py-2.5 px-4 rounded-xl bg-foreground text-background font-bold mb-4 hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
               Upgrade My HR Now <ArrowRight className="w-4 h-4" />
             </button>
 
             <div className="flex-1">
-              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-4">What's Included</p>
-              <ul className="space-y-4 text-sm text-text-muted">
+              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-3">What's Included</p>
+              <ul className="space-y-3 text-sm text-text-muted">
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span><strong>Everything in Growth +</strong></span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Performance & Career Management</span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>OKRs / Goal Tracking</span></li>
@@ -244,24 +244,24 @@ export default function Pricing() {
           {/* Enterprise */}
           <div
             onClick={() => setSelectedPlan("enterprise")}
-            className={cn("bg-card border rounded-3xl p-8 flex flex-col relative transition-all cursor-pointer", selectedPlan === "enterprise" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-border-muted shadow-sm hover:border-primary/30")}
+            className={cn("bg-card border rounded-3xl p-5 flex flex-col relative transition-all cursor-pointer", selectedPlan === "enterprise" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-border-muted shadow-sm hover:border-primary/30")}
           >
-            <div className="mb-8">
-              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-2">Enterprise</h3>
-              <p className="text-sm text-text-muted mb-6 h-10">Custom clients</p>
-              <div className="flex items-baseline gap-1 mb-2">
+            <div className="mb-4">
+              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-1">Enterprise</h3>
+              <p className="text-sm text-text-muted mb-3 h-10">Custom clients</p>
+              <div className="flex items-baseline gap-1 mb-1">
                 <span className="text-4xl font-extrabold text-foreground">Custom</span>
               </div>
               <p className="text-xs text-transparent font-medium h-4">Custom pricing</p>
             </div>
 
-            <button className="w-full py-3 px-4 rounded-xl bg-background border border-border-muted text-foreground font-bold mb-8 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 shadow-sm">
+            <button className="w-full py-2.5 px-4 rounded-xl bg-background border border-border-muted text-foreground font-bold mb-4 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 shadow-sm">
               Contact Sales <ArrowRight className="w-4 h-4" />
             </button>
 
             <div className="flex-1">
-              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-4">What's Included</p>
-              <ul className="space-y-4 text-sm text-text-muted">
+              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-3">What's Included</p>
+              <ul className="space-y-3 text-sm text-text-muted">
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span><strong>All features</strong></span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Dedicated Account Manager</span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Custom integrations</span></li>

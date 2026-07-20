@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import NavbarWrapper from "@/components/NavbarWrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -84,15 +86,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const initialOnboarded = cookieStore.get("a4tool_onboarded")?.value === "true";
+
   return (
     <html
       lang="en-IN"
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
@@ -115,6 +121,7 @@ export default function RootLayout({
       </head>
       <body className="flex flex-col bg-background text-foreground transition-colors duration-250" suppressHydrationWarning>
         <ScrollProgress className="top-0" />
+        <NavbarWrapper hideInitial={!initialOnboarded} />
         {children}
       </body>
     </html>

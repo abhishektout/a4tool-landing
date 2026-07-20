@@ -270,9 +270,17 @@ export default function PayrollCalculatorContent() {
       <CompliancePopup open={popupOpen} onClose={() => setPopupOpen(false)} />
 
       {/* ══════ HERO ══════ */}
-      <section className="relative pt-24 pb-12 md:pt-32 md:pb-16 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="relative pt-16 pb-12 md:pt-20 md:pb-16 overflow-hidden">
+        {/* Background gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-background pointer-events-none z-0" />
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent z-0" />
+        
+        {/* Theme-aware ambient glowing blobs */}
+        <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[80%] max-w-4xl h-[300px] bg-primary/15 dark:bg-primary/20 blur-[100px] rounded-[100%] pointer-events-none z-0" />
+        <div className="absolute -top-20 -right-20 w-80 h-80 bg-blue-400/15 dark:bg-blue-500/15 blur-[80px] rounded-full pointer-events-none z-0" />
+        <div className="absolute top-20 -left-20 w-80 h-80 bg-indigo-500/10 dark:bg-indigo-500/15 blur-[80px] rounded-full pointer-events-none z-0" />
+
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-6 border border-primary/20">
             <Shield className="w-3.5 h-3.5" /> India Wage Code 2020 Compliant
           </div>

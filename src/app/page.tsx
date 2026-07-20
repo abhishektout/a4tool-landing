@@ -2,12 +2,11 @@ import { cookies } from "next/headers";
 import dynamic from "next/dynamic";
 import SEOMarkup from "@/components/SEOMarkup";
 import HomeClient from "@/components/HomeClient";
-import Footer from "@/components/Footer";
-import FooterCTA from "@/components/FooterCTA";
+const Footer = dynamic(() => import("@/components/Footer"));
+const FooterCTA = dynamic(() => import("@/components/FooterCTA"));
 import ShapeGridWrapper from "@/components/ShapeGridWrapper";
 
-const RoleBasedExperience = dynamic(() => import("@/components/RoleBasedExperience"));
-
+import RoleBasedExperienceWrapper from "@/components/RoleBasedExperienceWrapper";
 export default async function Home() {
   const cookieStore = await cookies();
   const initialOnboarded = cookieStore.get("a4tool_onboarded")?.value === "true";
@@ -40,7 +39,7 @@ export default async function Home() {
         <HomeClient initialOnboarded={initialOnboarded} initialSelections={initialSelections} />
 
         {/* SECTION 3: ROLE BASED EXPERIENCE — lazy loaded */}
-        <RoleBasedExperience />
+        <RoleBasedExperienceWrapper />
 
         {/* SECTION: FINAL CTA */}
         <FooterCTA />

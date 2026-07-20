@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
+import { useInView } from "framer-motion";
 import type { ModuleKey } from "@/components/Onboarding";
-import NavbarWrapper from "@/components/NavbarWrapper";
+
 import Hero from "@/components/Hero";
 
 import Cookies from "js-cookie";
@@ -19,8 +20,8 @@ import Cookies from "js-cookie";
  * remains server-rendered in the parent page.tsx.
  */
 
-const Onboarding = dynamic(() => import("@/components/Onboarding"));
-const Challenges = dynamic(() => import("@/components/Challenges"));
+import Onboarding from "@/components/Onboarding";
+const Challenges = dynamic(() => import("@/components/Challenges"), { ssr: false });
 
 interface HomeClientProps {
   /** Rendered by the server, passed through as a slot */
@@ -32,6 +33,8 @@ interface HomeClientProps {
 export default function HomeClient({ initialOnboarded = false, initialSelections = [] }: HomeClientProps) {
   const [activeSelections, setActiveSelections] = useState<ModuleKey[]>(initialSelections);
   const [showOnboarding, setShowOnboarding] = useState<boolean>(!initialOnboarded);
+  const videoRef = useRef(null);
+  const isVideoInView = useInView(videoRef, { once: true, margin: "0px" });
 
   // Check onboarding status on mount as fallback in case server props are missing (e.g. static export)
   useEffect(() => {
@@ -99,7 +102,7 @@ export default function HomeClient({ initialOnboarded = false, initialSelections
         </button>
       </div>
 
-      <NavbarWrapper />
+
 
       <main className="relative">
         {/* SECTION 1: DYNAMIC HERO */}
@@ -109,20 +112,21 @@ export default function HomeClient({ initialOnboarded = false, initialSelections
         />
 
         {/* VIDEO SHOWCASE SECTION */}
-        <div className="w-[80%] max-w-[1920px] mx-auto pb-12 md:pb-24">
-          <figure className="w-full m-0 rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800">
-            <video
-              className="w-full h-auto object-cover"
-              style={{ aspectRatio: "1920 / 950" }}
-              width="1920"
-              height="950"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              src="/Generated%20video%201%20-%20MERGE%20-%20Videobolt.net.mp4"
-            />
+        <div ref={videoRef} className="w-[80%] max-w-[1920px] mx-auto pb-12 md:pb-24">
+          <figure className="w-full m-0 rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 aspect-[1920/950]">
+            {isVideoInView && (
+              <video
+                className="w-full h-full object-cover"
+                width="1920"
+                height="950"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="none"
+                src="/Generated%20video%201%20-%20MERGE%20-%20Videobolt.net.mp4"
+              />
+            )}
           </figure>
         </div>
 

@@ -1,12 +1,12 @@
 import Link from "next/link";
-import NavbarWrapper from "@/components/NavbarWrapper";
+
 import Footer from "@/components/Footer";
 import { Home, ArrowLeft, Search, HelpCircle } from "lucide-react";
 
 export default function NotFound() {
   return (
     <div className="relative min-h-screen bg-background text-foreground antialiased selection:bg-blue-600 selection:text-white flex flex-col">
-      <NavbarWrapper />
+
 
       <main className="flex-1 relative flex items-center justify-center overflow-hidden">
         {/* Background decorations */}

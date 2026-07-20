@@ -5,7 +5,7 @@ import { InfiniteMovingCards } from "./ui/infinite-moving-cards";
 
 export default function TestimonialsSection() {
     return (
-        <div className="py-20 flex flex-col antialiased bg-background text-foreground items-center justify-center relative overflow-hidden">
+        <div className="flex flex-col antialiased bg-background text-foreground items-center justify-center relative overflow-hidden">
             <div className="mb-12 text-center z-10 relative">
                 <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-medium text-xs sm:text-sm uppercase tracking-wider mb-4">
                     Testimonials

@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import NavbarWrapper from "@/components/NavbarWrapper";
+
 import Solves from "@/components/Solves";
 import IndustrySolutions from "@/components/IndustrySolutions";
 import FooterCTA from "@/components/FooterCTA";
@@ -36,7 +36,7 @@ export default async function SolutionsPage() {
 
   return (
     <div className="relative min-h-screen bg-background text-foreground antialiased selection:bg-blue-600 selection:text-white">
-      <NavbarWrapper />
+
       <main className="relative">
         <Solves initialIndex={initialIndex} />
         <IndustrySolutions />

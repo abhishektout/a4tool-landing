@@ -135,6 +135,7 @@ body {
 html {
   scroll-behavior: smooth;
   overflow-y: scroll;
+  overflow-anchor: none;
 }
 
 /* Premium shadows and borders */

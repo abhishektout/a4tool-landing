@@ -209,11 +209,13 @@ const featureData = [
 
 export default function Features() {
   return (
-    <section className="relative overflow-hidden bg-background" id="features">
+    <section className="relative overflow-hidden bg-background pt-16 md:pt-24" id="features">
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10 mb-2 mt-4">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 mb-2">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-sm font-semibold tracking-widest text-primary uppercase mb-3">Features</p>
+          <span className="inline-block text-xs font-bold text-primary uppercase tracking-widest bg-primary/5 border border-primary/10 px-3 py-1 rounded-full mb-4">
+            Features
+          </span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground mb-4">
             Everything Your HR Team Needs
           </h2>
@@ -236,7 +238,7 @@ export default function Features() {
           {featureData.map((category, index) => (
             <ScrollStackItem
               key={index}
-              itemClassName="border border-border/70 bg-card/70 backdrop-blur-md rounded-[1.75rem] p-6 md:p-12 !min-h-[380px] !h-auto flex flex-col justify-center relative overflow-hidden shadow-sm"
+              itemClassName="border border-border/70 bg-card rounded-[1.75rem] p-6 md:p-12 !min-h-[380px] !h-auto flex flex-col justify-center relative overflow-hidden shadow-sm"
             >
               {/* signature accent: single hairline "seal" mark, consistent across every module */}
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />

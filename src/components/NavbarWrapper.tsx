@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import type { ModuleKey } from "@/components/Onboarding";
 
@@ -13,8 +14,10 @@ import Cookies from "js-cookie";
  * By isolating this logic here, all page files can be pure
  * Server Components, restoring SSR for all page content.
  */
-export default function NavbarWrapper() {
+export default function NavbarWrapper({ hideInitial = false }: { hideInitial?: boolean }) {
   const [activeSelections, setActiveSelections] = useState<ModuleKey[]>([]);
+  const [isHidden, setIsHidden] = useState(hideInitial);
+  const pathname = usePathname();
 
   // Read saved preferences from cookies on mount and when updated
   useEffect(() => {
@@ -28,6 +31,14 @@ export default function NavbarWrapper() {
         }
       } else {
         setActiveSelections([]);
+      }
+
+      // Show navbar if onboarding is marked complete
+      const isCompleted = Cookies.get("a4tool_onboarded") === "true";
+      if (isCompleted) {
+        setIsHidden(false);
+      } else {
+        setIsHidden(true);
       }
     };
 
@@ -52,6 +63,9 @@ export default function NavbarWrapper() {
     window.dispatchEvent(new Event("a4tool_selections_updated"));
     window.location.href = "/";
   };
+
+  const isAuthPage = pathname === "/login" || pathname === "/signup";
+  if (isHidden || isAuthPage) return null;
 
   return (
     <Navbar

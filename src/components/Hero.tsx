@@ -19,11 +19,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-import SplitText from "@/Animations/SplitTest";
-
-const handleAnimationComplete = () => {
-  console.log('All letters have animated!');
-};
+// Removed heavy GSAP SplitText to optimize performance
 
 interface HeroProps {
   activeSelections: ModuleKey[];
@@ -94,39 +90,24 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
 
 
           {/* Heading */}
-          <motion.h1
+          <h1
             key={headline}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.15] mb-3"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.15] mb-3 animate-in fade-in slide-in-from-bottom-4 duration-500"
           >
             {headline}
-          </motion.h1>
+          </h1>
 
           {/* Subtitle */}
-          <SplitText
-            text={subtitle}
-            className="text-base sm:text-lg md:text-xl lg:text-2xl font-medium md:font-semibold text-center text-text-muted leading-relaxed mb-6 md:mb-8"
-            delay={50}
-            duration={1.25}
-            ease="power3.out"
-            splitType="chars"
-            from={{ opacity: 0, y: 40 }}
-            to={{ opacity: 1, y: 0 }}
-            threshold={0.1}
-            rootMargin="-100px"
-            textAlign="center"
-            onLetterAnimationComplete={handleAnimationComplete}
-          />
+          <p
+            className="text-base sm:text-lg md:text-xl lg:text-2xl font-medium md:font-semibold text-center text-text-muted leading-relaxed mb-6 md:mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700"
+          >
+            {subtitle}
+          </p>
 
 
           {/* Actions */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-3"
+          <div
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150 fill-mode-both"
           >
             <a
               href="#demo"
@@ -142,15 +123,12 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
               <Play className="w-3.5 h-3.5 text-text-muted fill-current" />
               Analyze Penalties Avoided
             </a>
-          </motion.div>
+          </div>
         </div>
 
         {/* Dashboard Preview / Visual Focus */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="relative max-w-5xl mx-auto border border-border-muted rounded-2xl bg-card p-1.5 md:p-2 shadow-2xl dashboard-shadow overflow-hidden transition-all duration-250"
+        <div
+          className="relative max-w-5xl mx-auto border border-border-muted rounded-2xl bg-card p-1.5 md:p-2 shadow-2xl dashboard-shadow overflow-hidden transition-all duration-250 animate-in fade-in slide-in-from-bottom-6 duration-700 delay-200 fill-mode-both"
         >
           {/* Header Controls of Dashboard */}
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-between gap-3 px-3 py-2 border-b border-border-muted bg-card rounded-t-xl">
@@ -458,14 +436,11 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
               </motion.div>
             </AnimatePresence>
           </div>
-        </motion.div>
+        </div>
 
         {/* Inline Trust Indicators (moved to footer of the fold to save space) */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-          className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[10px] font-bold text-text-muted uppercase tracking-wider"
+        <div
+          className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[10px] font-bold text-text-muted uppercase tracking-wider animate-in fade-in duration-700 delay-300 fill-mode-both"
         >
           <span className="text-center w-full sm:w-auto">Trusted by 400+ Indian fast-growth firms:</span>
           <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4 opacity-75">
@@ -474,7 +449,7 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
             <span className="font-extrabold text-xs tracking-wider text-foreground">SPINNY</span>
             <span className="font-extrabold text-xs tracking-wider text-foreground">ZEPTO</span>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

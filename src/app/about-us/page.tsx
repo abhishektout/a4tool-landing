@@ -1,4 +1,4 @@
-import NavbarWrapper from "@/components/NavbarWrapper";
+
 import Footer from "@/components/Footer";
 import FooterCTA from "@/components/FooterCTA";
 import TestimonialsSection from "@/components/testimonial";
@@ -55,32 +55,40 @@ const complianceBadges = [
 export default function AboutUsPage() {
   return (
     <div className="relative min-h-screen bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary">
-      <NavbarWrapper />
+
 
       <main className="relative overflow-hidden">
 
-        {/* Subtle background gradient */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[400px] bg-[radial-gradient(ellipse_at_top,rgba(29,78,216,0.05),transparent_60%)] pointer-events-none" />
-
         {/* HERO SECTION */}
-        <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-6 pb-12 md:pt-10 md:pb-16 mb-12">
-          <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-bold text-xs sm:text-sm uppercase tracking-wider mb-6">
-            The Standard in HR
-          </span>
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 text-foreground">
-            Precision Performance
-          </h1>
-          <p className="text-lg md:text-xl text-text-muted leading-relaxed max-w-3xl mx-auto mb-10">
-            A4 Tool is the definitive standard for modern HR. We bring architectural precision to workforce management, helping you scale with intelligent, 3D-optimized workflows.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <AboutHeroCTA />
-            <Link
-              href="/platform"
-              className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl border-2 border-border-muted bg-transparent hover:bg-primary/5 hover:border-primary/30 text-foreground font-bold text-base transition-all duration-200 active:scale-95"
-            >
-              Explore more
-            </Link>
+        <section className="relative pt-10 pb-12 md:pt-16 md:pb-16 overflow-hidden mb-12">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-background pointer-events-none z-0" />
+          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent z-0" />
+          
+          {/* Theme-aware ambient glowing blobs */}
+          <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[80%] max-w-4xl h-[300px] bg-primary/15 dark:bg-primary/20 blur-[100px] rounded-[100%] pointer-events-none z-0" />
+          <div className="absolute -top-20 -right-20 w-80 h-80 bg-blue-400/15 dark:bg-blue-500/15 blur-[80px] rounded-full pointer-events-none z-0" />
+          <div className="absolute top-20 -left-20 w-80 h-80 bg-indigo-500/10 dark:bg-indigo-500/15 blur-[80px] rounded-full pointer-events-none z-0" />
+
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-bold text-xs sm:text-sm uppercase tracking-wider mb-6">
+              The Standard in HR
+            </span>
+            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 text-foreground">
+              Precision Performance
+            </h1>
+            <p className="text-lg md:text-xl text-text-muted leading-relaxed max-w-3xl mx-auto mb-10">
+              A4 Tool is the definitive standard for modern HR. We bring architectural precision to workforce management, helping you scale with intelligent, 3D-optimized workflows.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <AboutHeroCTA />
+              <Link
+                href="/platform"
+                className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl border-2 border-border-muted bg-transparent hover:bg-primary/5 hover:border-primary/30 text-foreground font-bold text-base transition-all duration-200 active:scale-95"
+              >
+                Explore more
+              </Link>
+            </div>
           </div>
         </section>
 

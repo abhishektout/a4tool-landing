@@ -72,12 +72,12 @@ const EmailPill = () => {
     <div className="relative flex shrink-0">
       <button
         onClick={handleCopy}
-        className="group flex items-center h-10 overflow-hidden rounded-xl transition-[max-width,background-color,border-color] duration-500 ease-in-out cursor-pointer shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 max-w-[40px] md:hover:max-w-[400px]"
+        className="group flex items-center h-7 overflow-hidden rounded-xl transition-[max-width,background-color,border-color] duration-500 ease-in-out cursor-pointer shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 max-w-[28px] md:hover:max-w-[400px]"
         aria-label="Copy email address"
       >
         <div className="flex items-center w-max pr-3 h-full">
-          <div className="w-10 h-10 shrink-0 flex items-center justify-center">
-            <EmailIcon className="w-8 h-8 transition-transform duration-300 group-hover:scale-110" />
+          <div className="w-7 h-7 shrink-0 flex items-center justify-center">
+            <EmailIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
           </div>
 
           <span className="opacity-0 md:group-hover:opacity-100 whitespace-nowrap ml-1 mr-auto text-sm text-zinc-600 dark:text-zinc-300 font-medium transition-opacity duration-300 delay-75">
@@ -104,7 +104,7 @@ const SocialIcon = ({ href, label, children }: { href: string; label: string; ch
   <a
     href={href}
     aria-label={label}
-    className="shrink-0 flex items-center justify-center w-10 h-10 transition-all duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 [&>svg]:w-full [&>svg]:h-full"
+    className="shrink-0 flex items-center justify-center w-7 h-7 transition-all duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 [&>svg]:w-full [&>svg]:h-full"
   >
     {children}
   </a>

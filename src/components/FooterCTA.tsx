@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import confetti from "canvas-confetti";
 import {
   Calendar,
   ShieldCheck,
@@ -35,13 +34,18 @@ export default function FooterCTA() {
     },
   });
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
     // Fire confetti only if form is valid
     const currentErrors = Object.keys(footerCTASchema).some(
       (key) => form.errors[key] !== null
     );
 
     if (!currentErrors) {
+      const confettiModule = await import("canvas-confetti");
+      const confetti = confettiModule.default;
+      
       const submitter = (e.nativeEvent as any).submitter as HTMLElement | undefined;
       if (submitter) {
         const rect = submitter.getBoundingClientRect();
