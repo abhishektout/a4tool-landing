@@ -91,7 +91,7 @@ export default function Pricing() {
   const estimatedMonthly = employees * ratePerEmployee;
 
   return (
-    <section id="pricing" className="pt-10 pb-10 md:pt-16 md:pb-16 bg-background border-y border-border-muted relative overflow-hidden transition-colors duration-250">
+    <section id="pricing" className="pt-10 pb-10 md:pt-16 md:pb-16 bg-background relative overflow-hidden transition-colors duration-250">
       {/* Background */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl pointer-events-none transform translate-x-1/3 -translate-y-1/3" />
@@ -118,7 +118,15 @@ export default function Pricing() {
               <span className={cn("inline-block h-5 w-5 transform rounded-full bg-primary transition-transform", isAnnual ? "translate-x-8" : "translate-x-1")} />
             </button>
             <span className={cn("text-sm font-semibold flex items-center gap-2", isAnnual ? "text-foreground" : "text-text-muted")}>
-              Yearly <span className="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400 text-xs py-0.5 px-2 rounded-full font-bold">20% discount</span>
+              Yearly 
+              <span className={cn(
+                "text-xs py-0.5 px-2 rounded-full font-bold transition-all duration-300",
+                isAnnual 
+                  ? "bg-emerald-500 text-white shadow-[0_0_10px_rgba(16,185,129,0.4)] scale-105" 
+                  : "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-500 opacity-70"
+              )}>
+                20% discount
+              </span>
             </span>
           </div>
         </div>

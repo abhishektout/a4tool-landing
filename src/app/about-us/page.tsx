@@ -57,13 +57,13 @@ export default function AboutUsPage() {
     <div className="relative min-h-screen bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary">
       <NavbarWrapper />
 
-      <main className="relative pt-24 overflow-hidden">
+      <main className="relative overflow-hidden">
 
         {/* Subtle background gradient */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[400px] bg-[radial-gradient(ellipse_at_top,rgba(29,78,216,0.05),transparent_60%)] pointer-events-none" />
 
         {/* HERO SECTION */}
-        <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12 mb-20">
+        <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-6 pb-12 md:pt-10 md:pb-16 mb-12">
           <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-bold text-xs sm:text-sm uppercase tracking-wider mb-6">
             The Standard in HR
           </span>

@@ -53,7 +53,7 @@ export default function ProductShowcase({ initialTab }: { initialTab?: string })
   ] as const;
 
   return (
-    <section id="showcase" className="py-8 md:py-12 bg-background border-b border-border-muted overflow-hidden relative transition-colors duration-250">
+    <section id="showcase" className="py-8 md:py-12 bg-background overflow-hidden relative transition-colors duration-250">
       {/* Background decoration */}
       <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-[radial-gradient(circle_at_center,rgba(29,78,216,0.035),transparent_60%)] pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[radial-gradient(circle_at_center,rgba(29,78,216,0.025),transparent_60%)] pointer-events-none" />

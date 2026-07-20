@@ -85,22 +85,13 @@ export default function Hero({ activeSelections, onSetSelection }: HeroProps) {
   const [shiftFilter, setShiftFilter] = useState<"all" | "morning" | "night">("all");
 
   return (
-    <section className="relative pt-6 pb-12 md:pt-10 md:pb-16 overflow-hidden grid-bg transition-colors duration-250">
+    <section className="relative pt-6 pb-12 md:pt-10 md:pb-16 overflow-hidden transition-colors duration-250">
       {/* Light subtle gradients */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[300px] bg-[radial-gradient(ellipse_at_top,rgba(29,78,216,0.05),transparent_60%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-4xl mx-auto mb-8">
-          {/* Tag */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-border-muted bg-card text-[11px] font-semibold text-foreground shadow-xs mb-3"
-          >
-            <ShieldCheck className="w-3 h-3 text-primary" />
-            <span>ISO 27001 Certified • SOC2 Type II Compliant</span>
-          </motion.div>
+
 
           {/* Heading */}
           <motion.h1

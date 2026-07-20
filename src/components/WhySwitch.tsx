@@ -52,7 +52,7 @@ const COMPARISONS: ComparisonCard[] = [
 
 export default function WhySwitch() {
   return (
-    <section id="why-switch" className="py-8 md:py-12 bg-card border-b border-border-muted transition-colors duration-250">
+    <section id="why-switch" className="py-8 md:py-12 bg-card transition-colors duration-250">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

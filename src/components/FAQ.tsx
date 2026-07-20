@@ -27,100 +27,82 @@ const faqs: FaqItem[] = [
 ];
 
 export default function FaqAccordion() {
-    const [openIndex, setOpenIndex] = useState<number | null>(null);
+    const [openIndices, setOpenIndices] = useState<number[]>([]);
 
     const toggle = (index: number) => {
-        setOpenIndex((prev) => (prev === index ? null : index));
+        setOpenIndices((prev) =>
+            prev.includes(index) ? prev.filter(i => i !== index) : [...prev, index]
+        );
     };
 
     return (
-        <section id="faq" className="py-20 md:py-28 bg-background relative overflow-hidden transition-colors duration-250">
+        <section id="faq" className="py-20 md:py-28 bg-background relative transition-colors duration-250">
             {/* Background decorations */}
-            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
             <div className="absolute top-1/2 left-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl pointer-events-none -translate-x-1/2 -translate-y-1/2" />
             <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-3xl pointer-events-none translate-x-1/3 translate-y-1/3" />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                {/* Section Header — matches site-wide pattern */}
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/5 border border-primary/10 px-3 py-1 rounded-full">
-                        Support & Guidance
-                    </span>
-                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mt-4 mb-4">
-                        Frequently Asked Questions
-                    </h2>
-                    <p className="text-base text-text-muted">
-                        Get quick answers to common questions about A4Tool&apos;s payroll, compliance, and onboarding capabilities.
-                    </p>
-                </div>
+                <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-start">
+                    {/* Left Column: Heading */}
+                    <div className="lg:w-1/3 shrink-0">
+                        <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground leading-tight lg:sticky lg:top-32">
+                            Frequently asked<br className="hidden lg:block" /> questions
+                        </h2>
+                    </div>
 
-                {/* FAQ List */}
-                <div className="max-w-3xl mx-auto">
-                    <ul className="space-y-3" role="list">
-                        {faqs.map((faq, index) => {
-                            const isOpen = openIndex === index;
+                    {/* Right Column: FAQ List */}
+                    <div className="lg:w-2/3 w-full">
+                        <ul className="flex flex-col" role="list" style={{ overflowAnchor: 'none' }}>
+                            {faqs.map((faq, index) => {
+                                const isOpen = openIndices.includes(index);
 
-                            return (
-                                <li
-                                    key={index}
-                                    className={`enterprise-card rounded-2xl transition-all duration-300 ${isOpen
-                                        ? 'border-primary/40 bg-primary/5 shadow-md shadow-primary/5 dark:shadow-primary/10 !border-primary/40'
-                                        : ''
-                                        }`}
-                                >
-                                    <button
-                                        className="w-full flex items-center gap-4 px-5 py-4 text-left bg-transparent hover:bg-primary/5 rounded-2xl transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
-                                        onClick={() => toggle(index)}
-                                        aria-expanded={isOpen}
-                                        aria-controls={`faq-answer-${index}`}
+                                return (
+                                    <li
+                                        key={index}
+                                        className="border-b border-border-muted/50 last:border-b-0"
                                     >
-                                        <span className="flex-1 font-medium text-foreground text-sm sm:text-base">
-                                            {faq.question}
-                                        </span>
-                                        <span
-                                            className={`flex-shrink-0 w-7 h-7 flex items-center justify-center rounded-full transition-all duration-300 ${isOpen
-                                                ? 'bg-primary text-white rotate-180'
-                                                : 'bg-primary/10 text-primary'
-                                                }`}
-                                            aria-hidden="true"
+                                        <button
+                                            className="w-full flex items-center justify-between gap-4 py-5 md:py-6 text-left bg-transparent transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+                                            onClick={() => toggle(index)}
+                                            aria-expanded={isOpen}
+                                            aria-controls={`faq-answer-${index}`}
                                         >
-                                            <ChevronDown className="w-4 h-4" />
-                                        </span>
-                                    </button>
-
-                                    {/* Answer panel – grid‑based height transition (no layout shift) */}
-                                    <div
-                                        className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                                            }`}
-                                    >
-                                        <div className="overflow-hidden">
-                                            <div
-                                                id={`faq-answer-${index}`}
-                                                className="px-5 pb-5 text-sm sm:text-base text-text-muted leading-relaxed"
-                                                role="region"
-                                                aria-labelledby={`faq-btn-${index}`}
+                                            <span className="font-medium text-foreground text-base sm:text-lg">
+                                                {faq.question}
+                                            </span>
+                                            <span
+                                                className={`flex-shrink-0 flex items-center justify-center transition-transform duration-300 text-text-muted ${isOpen
+                                                    ? 'rotate-180'
+                                                    : ''
+                                                    }`}
+                                                aria-hidden="true"
                                             >
-                                                {faq.answer.split('\n').map((para, i) =>
-                                                    para.trim() ? <p key={i} className="mb-3 last:mb-0">{para}</p> : null
-                                                )}
+                                                <ChevronDown className="w-5 h-5" />
+                                            </span>
+                                        </button>
+
+                                        {/* Answer panel */}
+                                        <div
+                                            className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                                                }`}
+                                        >
+                                            <div className="overflow-hidden">
+                                                <div
+                                                    id={`faq-answer-${index}`}
+                                                    className="pb-6 pr-8 text-sm sm:text-base text-text-muted leading-relaxed"
+                                                    role="region"
+                                                    aria-labelledby={`faq-btn-${index}`}
+                                                >
+                                                    {faq.answer.split('\n').map((para, i) =>
+                                                        para.trim() ? <p key={i} className="mb-3 last:mb-0">{para}</p> : null
+                                                    )}
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </li>
-                            );
-                        })}
-                    </ul>
-
-                    {/* Footer trust badge */}
-                    <div className="mt-8 flex items-center justify-center gap-4 text-xs text-text-muted">
-                        <div className="flex items-center gap-1.5">
-                            <HelpCircle className="w-4 h-4 text-primary" />
-                            <span>Have more questions?</span>
-                        </div>
-                        <div className="h-4 w-px bg-border-muted" />
-                        <a href="#demo" className="text-primary font-bold hover:underline">
-                            Talk to our team
-                        </a>
+                                    </li>
+                                );
+                            })}
+                        </ul>
                     </div>
                 </div>
             </div>

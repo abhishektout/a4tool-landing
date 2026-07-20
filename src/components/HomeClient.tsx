@@ -40,7 +40,7 @@ export default function HomeClient({ initialOnboarded = false, initialSelections
       if (saved) {
         try {
           setActiveSelections(JSON.parse(saved));
-        } catch (e) {}
+        } catch (e) { }
       } else {
         setActiveSelections([]);
       }

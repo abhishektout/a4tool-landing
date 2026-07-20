@@ -159,7 +159,7 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
     : sortedChallenges;
 
   return (
-    <section id="challenges" className="py-8 md:py-12 bg-background border-y border-border-muted transition-colors duration-250">
+    <section id="challenges" className="py-8 md:py-12 bg-background transition-colors duration-250">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}

@@ -95,7 +95,7 @@ export default function WorkforceLifecycle() {
   const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
 
   return (
-    <section className="py-8 md:py-12 bg-background relative overflow-hidden border-b border-border-muted transition-colors duration-250">
+    <section className="py-8 md:py-12 bg-background relative overflow-hidden transition-colors duration-250">
       {/* Background visual indicators */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 

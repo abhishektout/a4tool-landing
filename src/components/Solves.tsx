@@ -273,7 +273,7 @@ export default function Solves({ initialIndex = 0 }: { initialIndex?: number }) 
   const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
 
   return (
-    <section id="solutions" className="py-8 md:py-12 bg-background border-b border-border-muted overflow-hidden transition-colors duration-250">
+    <section id="solutions" className="py-8 md:py-12 bg-background overflow-hidden transition-colors duration-250">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         
         {/* Header */}

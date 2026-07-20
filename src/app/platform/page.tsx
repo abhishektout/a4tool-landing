@@ -8,6 +8,7 @@ import FooterCTA from "@/components/FooterCTA";
 import Footer from "@/components/Footer";
 import { Layers, Zap, ShieldCheck, ArrowRight } from "lucide-react";
 import type { ModuleKey } from "@/components/Onboarding";
+import Features from "@/components/Features";
 
 /**
  * Maps onboarding ModuleKey → ProductShowcase tab ID.
@@ -55,7 +56,7 @@ export default async function PlatformPage() {
       <NavbarWrapper />
 
       {/* ── Page Hero ── */}
-      <section className="relative pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden">
+      <section className="relative pt-6 pb-12 md:pt-10 md:pb-16 overflow-hidden">
         {/* Background gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent pointer-events-none" />
         <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
@@ -115,6 +116,7 @@ export default async function PlatformPage() {
 
       <main className="relative">
         <ProductShowcase initialTab={initialTab} />
+        <Features />
         <WorkforceLifecycle />
         <FooterCTA />
       </main>
