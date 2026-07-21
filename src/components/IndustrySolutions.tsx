@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Cpu, 
-  Factory, 
-  ShoppingBag, 
+import {
+  Cpu,
+  Factory,
+  ShoppingBag,
   Building2,
   CheckCircle,
   AlertTriangle,
@@ -97,122 +97,170 @@ export default function IndustrySolutions() {
   const ActiveIcon = currentIndustry.icon;
 
   return (
-    <section id="industries" className="py-8 md:py-12 bg-background transition-colors duration-250">
+    <section id="industries" className="py-16 md:py-24 bg-[#E8F3FC] dark:bg-slate-900/50 overflow-hidden transition-colors duration-250">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/5 border border-primary/10 px-3 py-1 rounded-full">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="text-xs font-bold text-[#0A66C2] dark:text-blue-400 uppercase tracking-widest bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 px-3 py-1 rounded-full">
             Tailored Industry Solutions
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mt-4 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mt-4 mb-4">
             Built for Your Industry's Regulatory Reality.
           </h2>
-          <p className="text-base text-text-muted">
+          <p className="text-base text-gray-600 dark:text-slate-400">
             A software team, a textile mill, and a retail store operate differently. A4Tool ships custom templates to match your sector's specific workflows and compliance realities.
           </p>
         </div>
 
-        {/* Tab Selection */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
-          {INDUSTRIES.map((ind) => {
-            const Icon = ind.icon;
-            const isActive = ind.id === activeTab;
-            
-            return (
-              <button
-                key={ind.id}
-                onClick={() => setActiveTab(ind.id)}
-                className={`flex items-center justify-center gap-2 p-3 sm:px-4 sm:py-3 rounded-xl border text-[11px] sm:text-xs md:text-sm font-bold transition-all cursor-pointer h-full ${
-                  isActive 
-                    ? "bg-foreground text-background border-foreground shadow-md"
-                    : "border-border-muted bg-card text-text-muted hover:bg-background hover:text-foreground"
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" />
-                <span>{ind.name}</span>
-              </button>
-            );
-          })}
+        {/* Top Horizontal Tabs (Single-line scrolling pill) */}
+        <div className="flex justify-center mb-10 w-full px-2 md:px-4">
+          <div className="grid grid-cols-2 md:flex md:flex-wrap md:justify-center items-stretch md:items-center gap-2 md:gap-1.5 bg-white dark:bg-slate-800 rounded-2xl md:rounded-full p-2 md:p-1.5 shadow-sm border border-gray-100 dark:border-slate-700 w-full md:w-auto">
+            {INDUSTRIES.map((ind) => {
+              const isActive = ind.id === activeTab;
+              const Icon = ind.icon;
+              return (
+                <button
+                  key={ind.id}
+                  onClick={() => setActiveTab(ind.id)}
+                  className={`flex items-center justify-center gap-1.5 px-2 py-2 lg:px-5 lg:py-2.5 rounded-xl md:rounded-full text-xs lg:text-[13px] font-semibold transition-all w-full md:w-auto md:whitespace-nowrap text-center ${isActive
+                    ? "bg-[#0A66C2] text-white shadow-md"
+                    : "text-gray-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-slate-700/50"
+                    }`}
+                >
+                  <Icon className={`w-3.5 h-3.5 lg:w-4 lg:h-4 shrink-0 ${isActive ? "text-white" : "text-orange-400 dark:text-orange-500"}`} />
+                  <span className="truncate">{ind.name}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Comparison Details Dashboard */}
-        <div className="max-w-5xl mx-auto border border-border-muted rounded-2xl bg-card p-6 md:p-10 shadow-xs relative overflow-hidden">
-          <div className="hidden md:block absolute top-0 right-0 bg-background text-text-muted text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-bl border-l border-b border-border-muted max-w-[50%] truncate">
-            {currentIndustry.useCase}
-          </div>
+        {/* Main Content Card (Matches Solves.tsx Layout) */}
+        <motion.div
+          className="bg-white dark:bg-slate-800 rounded-[2rem] p-8 md:p-12 shadow-xl border border-gray-100 dark:border-slate-700"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            {/* Left: Problems */}
-            <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
-              <div className="space-y-6">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 bg-primary/5 text-primary border border-primary/10 rounded-xl">
-                    <ActiveIcon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-bold text-text-muted uppercase tracking-widest">Industry Realities</span>
-                    <h3 className="text-xl font-bold text-foreground">{currentIndustry.name}</h3>
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <h4 className="text-xs font-bold text-text-muted uppercase tracking-wide flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4 text-amber-500" />
-                    Key Friction Points
-                  </h4>
-                  <ul className="space-y-3 text-xs md:text-sm text-text-muted leading-relaxed">
-                    {currentIndustry.problems.map((prob, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-border-muted shrink-0 mt-2"></span>
-                        <span>{prob}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="pt-6 border-t border-border-muted mt-4">
-                <a 
-                  href="#demo"
-                  className="inline-flex w-full lg:w-auto justify-center items-center gap-2 px-5 py-3 rounded-lg bg-foreground text-background font-bold text-xs hover:opacity-90 transition-opacity shadow-xs"
+            {/* Left Content (Problems & Use Case) */}
+            <div className="lg:col-span-6 space-y-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 20 }}
+                  transition={{ duration: 0.4 }}
+                  className="space-y-8"
                 >
-                  Configure For My Industry
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-
-            {/* Right: Metrics & Outcomes */}
-            <div className="lg:col-span-6 border-t pt-8 mt-4 lg:border-t-0 lg:pt-0 lg:mt-0 lg:border-l border-border-muted lg:pl-10 flex flex-col justify-between space-y-6">
-              <div className="space-y-6">
-                <h4 className="text-xs font-bold text-text-muted uppercase tracking-wide flex items-center gap-1.5">
-                  <CheckCircle className="w-4 h-4 text-emerald-500" />
-                  Verified Business Outcomes
-                </h4>
-                
-                <div className="space-y-6">
-                  {currentIndustry.outcomes.map((out, i) => (
-                    <div key={i} className="flex gap-4">
-                      <div className="text-3xl font-extrabold text-primary min-w-[70px] shrink-0">
-                        {out.metric}
+                  <div className="space-y-8">
+                    {/* Large Title */}
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 bg-blue-50 dark:bg-blue-500/10 text-[#0A66C2] dark:text-blue-400 rounded-2xl border border-blue-100 dark:border-blue-500/20">
+                        <ActiveIcon className="w-6 h-6" />
                       </div>
-                      <div>
-                        <h5 className="text-xs font-bold text-foreground uppercase tracking-wider">{out.label}</h5>
-                        <p className="text-xs text-text-muted leading-relaxed mt-0.5">{out.details}</p>
+                      <h3 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white leading-tight">
+                        {currentIndustry.name}
+                      </h3>
+                    </div>
+
+                    {/* Problems List styled like a feature block */}
+                    <div className="space-y-6">
+                      <div className="flex items-start gap-4">
+                        <div className="mt-1 p-2 bg-gray-50 dark:bg-slate-700 rounded-full border border-gray-100 dark:border-slate-600">
+                          <AlertTriangle className="w-5 h-5 text-gray-400 dark:text-slate-500 shrink-0" />
+                        </div>
+                        <div className="space-y-3">
+                          <div className="text-xs font-bold text-gray-500 dark:text-slate-400 uppercase tracking-widest">Key Friction Points</div>
+                          <ul className="space-y-3 text-sm text-gray-600 dark:text-slate-400 leading-relaxed">
+                            {currentIndustry.problems.map((prob, i) => (
+                              <li key={i} className="flex items-start gap-2.5">
+                                <span className="w-1.5 h-1.5 rounded-full bg-gray-400 dark:bg-slate-500 shrink-0 mt-2"></span>
+                                <span>{prob}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
                     </div>
-                  ))}
-                </div>
-              </div>
+                  </div>
 
-              <div className="p-4 bg-background border border-border-muted rounded-xl text-[11px] text-text-muted leading-relaxed">
-                * All statistics are compiled from actual operational customer studies (A4Tool customer database 2025).
-              </div>
+                  {/* Testimonial-Style Quote (Mapped from Use Case) */}
+                  <div className="flex items-center gap-4 pt-6 border-t border-gray-100 dark:border-slate-700">
+                    <div className="border-l-2 border-orange-400 dark:border-orange-500 pl-4 py-1">
+                      <p className="text-orange-500 dark:text-orange-400 font-medium italic text-sm md:text-base">
+                        {currentIndustry.useCase}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* CTA Button */}
+                  <div className="pt-2">
+                    <button className="bg-[#0A66C2] hover:bg-blue-700 text-white px-8 py-3.5 rounded-full font-semibold flex items-center gap-2 transition-colors shadow-lg shadow-blue-500/25" onClick={(e) => {
+                      e.preventDefault();
+                      document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' });
+                    }}>
+                      Configure For My Industry <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
-          </div>
-        </div>
 
+            {/* Right Side Dashboard (Outcomes inside glowing container) */}
+            <div className="lg:col-span-6 flex justify-center lg:justify-end w-full">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab + "-outcomes"}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.4 }}
+                  className="w-full max-w-lg relative"
+                >
+                  <div className="relative w-full aspect-square md:aspect-auto md:min-h-[480px] flex items-center justify-center p-6 lg:p-10">
+                    {/* Background decoration (Matches Solves.tsx) */}
+                    <div className="absolute inset-0 bg-gradient-to-tr from-[#EAF3FA] to-white dark:from-slate-700 dark:to-slate-800 rounded-[2rem] shadow-sm border border-blue-100 dark:border-slate-600"></div>
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-blue-400/20 dark:bg-blue-500/10 rounded-full blur-[80px]"></div>
+
+                    {/* Dashboard Container for Outcomes */}
+                    <div className="relative w-full bg-white dark:bg-slate-900 rounded-xl shadow-2xl overflow-hidden border border-gray-100 dark:border-slate-700 p-6 z-10 flex flex-col h-full">
+                      <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-slate-400 mb-6 pb-4 border-b border-gray-200/60 dark:border-slate-600/60">
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span className="font-bold uppercase tracking-wider flex items-center gap-1.5">
+                          <CheckCircle className="w-3.5 h-3.5 text-emerald-500" /> Verified Outcomes
+                        </span>
+                      </div>
+
+                      <div className="flex-1 space-y-6">
+                        {currentIndustry.outcomes.map((out, i) => (
+                          <div key={i} className="flex gap-4">
+                            <div className="text-3xl font-extrabold text-[#0A66C2] dark:text-blue-400 min-w-[75px] shrink-0">
+                              {out.metric}
+                            </div>
+                            <div>
+                              <h5 className="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">{out.label}</h5>
+                              <p className="text-xs text-gray-600 dark:text-slate-400 leading-relaxed mt-0.5">{out.details}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="mt-8 p-4 bg-gray-50 dark:bg-slate-800/50 border border-gray-100 dark:border-slate-700/50 rounded-xl text-[10px] text-gray-500 dark:text-slate-500 leading-relaxed">
+                        * All statistics are compiled from actual operational customer studies (A4Tool customer database 2025).
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+          </div>
+        </motion.div>
       </div>
     </section>
   );

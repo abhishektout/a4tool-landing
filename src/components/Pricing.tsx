@@ -91,33 +91,33 @@ export default function Pricing() {
   const estimatedMonthly = employees * ratePerEmployee;
 
   return (
-    <section id="pricing" className="pt-10 pb-10 md:pt-16 md:pb-16 bg-background relative overflow-hidden transition-colors duration-250">
+    <section id="pricing" className="pt-10 pb-10 md:pt-16 md:pb-16 bg-transparent relative overflow-hidden transition-colors duration-250">
       {/* Background */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl pointer-events-none transform translate-x-1/3 -translate-y-1/3" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-3xl pointer-events-none transform -translate-x-1/3 translate-y-1/3" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Header */}
         <div className="text-center max-w-4xl mx-auto mb-16">
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mb-6">
+          <span className="text-xs font-bold text-[#0A66C2] dark:text-blue-400 uppercase tracking-widest bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 px-3 py-1 rounded-full mb-6 inline-block shadow-sm">
+            Pricing Plans
+          </span>
+          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-6">
             Simple, Transparent Pricing for Your Entire HR Operations
           </h2>
-          <p className="text-lg md:text-xl text-text-muted mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-gray-600 dark:text-slate-400 mb-8 max-w-3xl mx-auto leading-relaxed">
             Rated 4.9/5 by 500+ Indian Startups. The only HRMS that handles the "Indian Compliance Nightmare" automatically. Save 10 hours a week and keep your employees happy.
           </p>
 
           {/* Billing Toggle */}
           <div className="flex items-center justify-center gap-3">
-            <span className={cn("text-sm font-semibold", !isAnnual ? "text-foreground" : "text-text-muted")}>Monthly</span>
+            <span className={cn("text-sm font-semibold", !isAnnual ? "text-gray-900 dark:text-white" : "text-gray-600 dark:text-slate-400")}>Monthly</span>
             <button
               onClick={() => setIsAnnual(!isAnnual)}
               className="relative inline-flex h-7 w-14 items-center rounded-full bg-primary/20 border border-primary/30 transition-colors focus:outline-none"
             >
               <span className={cn("inline-block h-5 w-5 transform rounded-full bg-primary transition-transform", isAnnual ? "translate-x-8" : "translate-x-1")} />
             </button>
-            <span className={cn("text-sm font-semibold flex items-center gap-2", isAnnual ? "text-foreground" : "text-text-muted")}>
+            <span className={cn("text-sm font-semibold flex items-center gap-2", isAnnual ? "text-gray-900 dark:text-white" : "text-gray-600 dark:text-slate-400")}>
               Yearly 
               <span className={cn(
                 "text-xs py-0.5 px-2 rounded-full font-bold transition-all duration-300",
@@ -137,26 +137,26 @@ export default function Pricing() {
           {/* Starter */}
           <div
             onClick={() => setSelectedPlan("starter")}
-            className={cn("bg-card border rounded-3xl p-5 flex flex-col relative transition-all cursor-pointer", selectedPlan === "starter" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-border-muted shadow-sm hover:border-primary/30")}
+            className={cn("bg-white dark:bg-slate-800 border rounded-3xl p-5 flex flex-col relative transition-all cursor-pointer", selectedPlan === "starter" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-gray-100 dark:border-slate-700 shadow-sm hover:border-primary/30")}
           >
             <div className="mb-4">
-              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-1">Starter</h3>
-              <p className="text-sm text-text-muted mb-3 h-10">For small companies / startups (5-20 employees)</p>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-1">Starter</h3>
+              <p className="text-sm text-gray-600 dark:text-slate-400 mb-3 h-10">For small companies / startups (5-20 employees)</p>
               <div className="flex items-baseline gap-2 mb-1">
-                {isAnnual && <span className="text-lg font-semibold text-text-muted line-through">₹49</span>}
-                <span className="text-4xl font-extrabold text-foreground">₹{isAnnual ? Math.floor(49 * 0.8) : 49}</span>
-                <span className="text-text-muted font-medium">/ user / mo</span>
+                {isAnnual && <span className="text-lg font-semibold text-gray-600 dark:text-slate-400 line-through">₹49</span>}
+                <span className="text-4xl font-extrabold text-gray-900 dark:text-white">₹{isAnnual ? Math.floor(49 * 0.8) : 49}</span>
+                <span className="text-gray-600 dark:text-slate-400 font-medium">/ user / mo</span>
               </div>
               <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium h-4">{isAnnual ? "Billed annually (1 month free)" : ""}</p>
             </div>
 
-            <button className="w-full py-2.5 px-4 rounded-xl bg-foreground text-background font-bold mb-4 hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+            <button className="w-full py-2.5 px-4 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold mb-4 hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
               Get Started for Free <ArrowRight className="w-4 h-4" />
             </button>
 
             <div className="flex-1">
-              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-3">What's Included</p>
-              <ul className="space-y-3 text-sm text-text-muted">
+              <p className="text-xs font-bold text-gray-600 dark:text-slate-400 uppercase tracking-wider mb-3">What's Included</p>
+              <ul className="space-y-3 text-sm text-gray-600 dark:text-slate-400">
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Time & Attendance</span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Employee Database (Core HR)</span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Basic Reports</span></li>
@@ -169,18 +169,18 @@ export default function Pricing() {
           {/* Growth */}
           <div
             onClick={() => setSelectedPlan("growth")}
-            className={cn("bg-card border-2 rounded-3xl p-5 shadow-xl flex flex-col relative transform lg:-translate-y-4 z-10 transition-all cursor-pointer", selectedPlan === "growth" ? "border-primary ring-4 ring-primary/20 bg-primary/5" : "border-primary/50 shadow-primary/10 hover:border-primary")}
+            className={cn("bg-white dark:bg-slate-800 border-2 rounded-3xl p-5 shadow-xl flex flex-col relative transform lg:-translate-y-4 z-10 transition-all cursor-pointer", selectedPlan === "growth" ? "border-primary ring-4 ring-primary/20 bg-primary/5" : "border-primary/50 shadow-primary/10 hover:border-primary")}
           >
             <div className="absolute -top-4 inset-x-0 flex justify-center">
               <span className="bg-primary text-white text-xs font-bold uppercase tracking-wider py-1.5 px-4 rounded-full shadow-md">Most Popular Choice</span>
             </div>
             <div className="mb-4 mt-3">
-              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-1">Growth</h3>
-              <p className="text-sm text-text-muted mb-3 h-10">For growing companies (best for fast growing startup)</p>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-1">Growth</h3>
+              <p className="text-sm text-gray-600 dark:text-slate-400 mb-3 h-10">For growing companies (best for fast growing startup)</p>
               <div className="flex items-baseline gap-2 mb-1">
-                {isAnnual && <span className="text-lg font-semibold text-text-muted line-through">₹95</span>}
-                <span className="text-4xl font-extrabold text-foreground">₹{isAnnual ? Math.floor(95 * 0.8) : 95}</span>
-                <span className="text-text-muted font-medium">/ user / mo</span>
+                {isAnnual && <span className="text-lg font-semibold text-gray-600 dark:text-slate-400 line-through">₹95</span>}
+                <span className="text-4xl font-extrabold text-gray-900 dark:text-white">₹{isAnnual ? Math.floor(95 * 0.8) : 95}</span>
+                <span className="text-gray-600 dark:text-slate-400 font-medium">/ user / mo</span>
               </div>
               <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium h-4">{isAnnual ? "Billed annually (1 month free)" : ""}</p>
             </div>
@@ -192,8 +192,8 @@ export default function Pricing() {
             </div>
 
             <div className="flex-1">
-              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-3">What's Included</p>
-              <ul className="space-y-3 text-sm text-text-muted">
+              <p className="text-xs font-bold text-gray-600 dark:text-slate-400 uppercase tracking-wider mb-3">What's Included</p>
+              <ul className="space-y-3 text-sm text-gray-600 dark:text-slate-400">
                 <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span><strong>Everything in Starter +</strong></span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span>Payroll Management</span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-primary shrink-0" /> <span>Hiring & Onboarding</span></li>
@@ -209,26 +209,26 @@ export default function Pricing() {
           {/* Scale */}
           <div
             onClick={() => setSelectedPlan("scale")}
-            className={cn("bg-card border rounded-3xl p-5 flex flex-col relative transition-all cursor-pointer", selectedPlan === "scale" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-border-muted shadow-sm hover:border-primary/30")}
+            className={cn("bg-white dark:bg-slate-800 border rounded-3xl p-5 flex flex-col relative transition-all cursor-pointer", selectedPlan === "scale" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-gray-100 dark:border-slate-700 shadow-sm hover:border-primary/30")}
           >
             <div className="mb-4">
-              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-1">Scale</h3>
-              <p className="text-sm text-text-muted mb-3 h-10">For large teams / scaling companies</p>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-1">Scale</h3>
+              <p className="text-sm text-gray-600 dark:text-slate-400 mb-3 h-10">For large teams / scaling companies</p>
               <div className="flex items-baseline gap-2 mb-1">
-                {isAnnual && <span className="text-lg font-semibold text-text-muted line-through">₹159</span>}
-                <span className="text-4xl font-extrabold text-foreground">₹{isAnnual ? Math.floor(159 * 0.8) : 159}</span>
-                <span className="text-text-muted font-medium">/ user / mo</span>
+                {isAnnual && <span className="text-lg font-semibold text-gray-600 dark:text-slate-400 line-through">₹159</span>}
+                <span className="text-4xl font-extrabold text-gray-900 dark:text-white">₹{isAnnual ? Math.floor(159 * 0.8) : 159}</span>
+                <span className="text-gray-600 dark:text-slate-400 font-medium">/ user / mo</span>
               </div>
               <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium h-4">{isAnnual ? "Billed annually (1 month free)" : ""}</p>
             </div>
 
-            <button className="w-full py-2.5 px-4 rounded-xl bg-foreground text-background font-bold mb-4 hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+            <button className="w-full py-2.5 px-4 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold mb-4 hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
               Upgrade My HR Now <ArrowRight className="w-4 h-4" />
             </button>
 
             <div className="flex-1">
-              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-3">What's Included</p>
-              <ul className="space-y-3 text-sm text-text-muted">
+              <p className="text-xs font-bold text-gray-600 dark:text-slate-400 uppercase tracking-wider mb-3">What's Included</p>
+              <ul className="space-y-3 text-sm text-gray-600 dark:text-slate-400">
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span><strong>Everything in Growth +</strong></span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Performance & Career Management</span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>OKRs / Goal Tracking</span></li>
@@ -244,24 +244,24 @@ export default function Pricing() {
           {/* Enterprise */}
           <div
             onClick={() => setSelectedPlan("enterprise")}
-            className={cn("bg-card border rounded-3xl p-5 flex flex-col relative transition-all cursor-pointer", selectedPlan === "enterprise" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-border-muted shadow-sm hover:border-primary/30")}
+            className={cn("bg-white dark:bg-slate-800 border rounded-3xl p-5 flex flex-col relative transition-all cursor-pointer", selectedPlan === "enterprise" ? "border-primary ring-2 ring-primary/20 shadow-md bg-primary/5" : "border-gray-100 dark:border-slate-700 shadow-sm hover:border-primary/30")}
           >
             <div className="mb-4">
-              <h3 className="text-2xl font-bold text-foreground flex items-center gap-2 mb-1">Enterprise</h3>
-              <p className="text-sm text-text-muted mb-3 h-10">Custom clients</p>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-1">Enterprise</h3>
+              <p className="text-sm text-gray-600 dark:text-slate-400 mb-3 h-10">Custom clients</p>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="text-4xl font-extrabold text-foreground">Custom</span>
+                <span className="text-4xl font-extrabold text-gray-900 dark:text-white">Custom</span>
               </div>
               <p className="text-xs text-transparent font-medium h-4">Custom pricing</p>
             </div>
 
-            <button className="w-full py-2.5 px-4 rounded-xl bg-background border border-border-muted text-foreground font-bold mb-4 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 shadow-sm">
+            <button className="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 text-gray-900 dark:text-white font-bold mb-4 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 shadow-sm">
               Contact Sales <ArrowRight className="w-4 h-4" />
             </button>
 
             <div className="flex-1">
-              <p className="text-xs font-bold text-text-muted uppercase tracking-wider mb-3">What's Included</p>
-              <ul className="space-y-3 text-sm text-text-muted">
+              <p className="text-xs font-bold text-gray-600 dark:text-slate-400 uppercase tracking-wider mb-3">What's Included</p>
+              <ul className="space-y-3 text-sm text-gray-600 dark:text-slate-400">
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span><strong>All features</strong></span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Dedicated Account Manager</span></li>
                 <li className="flex gap-3"><Check className="w-5 h-5 text-emerald-500 shrink-0" /> <span>Custom integrations</span></li>
@@ -273,10 +273,8 @@ export default function Pricing() {
         </div>
 
         {/* Pricing Calculator */}
-        <div id="pricing-calculator" className="bg-card border border-border-muted rounded-3xl shadow-2xl p-6 md:p-10 mb-24 backdrop-blur-sm relative overflow-hidden">
+        <div id="pricing-calculator" className="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-3xl shadow-2xl p-6 md:p-10 mb-24 backdrop-blur-sm relative overflow-hidden">
           {/* Background decorations for calculator */}
-          <div className="absolute -top-48 -left-48 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="flex flex-col lg:flex-row gap-12 relative z-10">
 
@@ -286,7 +284,7 @@ export default function Pricing() {
               {/* Employee Slider */}
               <div>
                 <div className="flex justify-between items-center mb-6">
-                  <h3 className="text-xl md:text-2xl font-bold text-foreground">How big is your organization?</h3>
+                  <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">How big is your organization?</h3>
                   <div className="bg-primary/10 text-primary px-4 py-1.5 rounded-full text-sm font-bold border border-primary/20 whitespace-nowrap">
                     {employees} Employees
                   </div>
@@ -306,7 +304,7 @@ export default function Pricing() {
                       backgroundRepeat: 'no-repeat'
                     }}
                   />
-                  <div className="flex justify-between text-sm text-text-muted mt-5 font-bold px-1">
+                  <div className="flex justify-between text-sm text-gray-600 dark:text-slate-400 mt-5 font-bold px-1">
                     <span>10</span>
                     <span>125</span>
                     <span>250</span>
@@ -318,14 +316,14 @@ export default function Pricing() {
 
               {/* Services Selection */}
               <div>
-                <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">Included in {currentPlan.name} Plan</h3>
-                <p className="text-sm text-text-muted mb-6">These modules are included based on your selected plan.</p>
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-6">Included in {currentPlan.name} Plan</h3>
+                <p className="text-sm text-gray-600 dark:text-slate-400 mb-6">These modules are included based on your selected plan.</p>
                 <div className="flex flex-wrap gap-3">
                   {currentPlan.modules.map((service) => {
                     return (
                       <div
                         key={service.id}
-                        className="px-4 py-2.5 rounded-full border border-border-muted bg-background/50 flex items-center gap-2.5 text-sm font-semibold text-foreground hover:border-primary/50 hover:bg-primary/5 hover:text-primary transition-all shadow-sm"
+                        className="px-4 py-2.5 rounded-full border border-gray-100 dark:border-slate-700 bg-white/50 dark:bg-slate-800/50 flex items-center gap-2.5 text-sm font-semibold text-gray-900 dark:text-white hover:border-primary/50 hover:bg-primary/5 hover:text-primary transition-all shadow-sm"
                       >
                         <Check className="w-4 h-4 text-emerald-500" />
                         {service.name}
@@ -340,8 +338,6 @@ export default function Pricing() {
             {/* Right Column: Estimate */}
             <div className="w-full lg:w-[420px] shrink-0">
               <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-[2rem] border border-slate-700/50 p-8 h-full flex flex-col relative overflow-hidden shadow-2xl shadow-primary/10">
-                <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary/30 rounded-full blur-3xl pointer-events-none" />
-                <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
                 <div className="absolute top-0 right-0 p-6 opacity-20 pointer-events-none mix-blend-overlay">
                   <Sparkles className="w-40 h-40 text-primary" />
                 </div>
@@ -420,70 +416,70 @@ export default function Pricing() {
         {/* Feature Breakdown Table */}
         <div className="mb-32">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-extrabold text-foreground mb-4">Feature Breakdown</h2>
-            <p className="text-text-muted">Because we know you love details. No hidden terms.</p>
+            <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-4">Feature Breakdown</h2>
+            <p className="text-gray-600 dark:text-slate-400">Because we know you love details. No hidden terms.</p>
           </div>
 
-          <div className="overflow-x-auto rounded-3xl border border-border-muted bg-card shadow-sm">
+          <div className="overflow-x-auto rounded-3xl border border-gray-100 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
             <table className="w-full min-w-[800px] text-left border-collapse">
               <thead>
-                <tr className="border-b border-border-muted bg-slate-50 dark:bg-slate-900/50">
-                  <th className="p-6 text-xs font-bold text-text-muted uppercase tracking-wider w-1/3">Feature</th>
-                  <th className="p-6 text-sm font-bold text-foreground text-center">Starter</th>
+                <tr className="border-b border-gray-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50">
+                  <th className="p-6 text-xs font-bold text-gray-600 dark:text-slate-400 uppercase tracking-wider w-1/3">Feature</th>
+                  <th className="p-6 text-sm font-bold text-gray-900 dark:text-white text-center">Starter</th>
                   <th className="p-6 text-sm font-bold text-primary text-center">Growth</th>
-                  <th className="p-6 text-sm font-bold text-foreground text-center">Scale</th>
-                  <th className="p-6 text-sm font-bold text-foreground text-center">Enterprise</th>
+                  <th className="p-6 text-sm font-bold text-gray-900 dark:text-white text-center">Scale</th>
+                  <th className="p-6 text-sm font-bold text-gray-900 dark:text-white text-center">Enterprise</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-muted text-sm">
                 <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
-                  <td className="p-6 font-semibold text-foreground">Payroll & Compliance</td>
+                  <td className="p-6 font-semibold text-gray-900 dark:text-white">Payroll & Compliance</td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-primary mx-auto" /></td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
                 </tr>
                 <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
-                  <td className="p-6 font-semibold text-foreground">Attendance & Leave</td>
+                  <td className="p-6 font-semibold text-gray-900 dark:text-white">Attendance & Leave</td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-primary mx-auto" /></td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
                 </tr>
                 <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
-                  <td className="p-6 font-semibold text-foreground">Hiring & ATS</td>
-                  <td className="p-6 text-center text-text-muted">—</td>
+                  <td className="p-6 font-semibold text-gray-900 dark:text-white">Hiring & ATS</td>
+                  <td className="p-6 text-center text-gray-600 dark:text-slate-400">—</td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-primary mx-auto" /></td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
                 </tr>
                 <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
-                  <td className="p-6 font-semibold text-foreground">Asset Management</td>
-                  <td className="p-6 text-center text-text-muted">—</td>
+                  <td className="p-6 font-semibold text-gray-900 dark:text-white">Asset Management</td>
+                  <td className="p-6 text-center text-gray-600 dark:text-slate-400">—</td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-primary mx-auto" /></td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
                 </tr>
                 <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
-                  <td className="p-6 font-semibold text-foreground">Performance & OKRs</td>
-                  <td className="p-6 text-center text-text-muted">—</td>
-                  <td className="p-6 text-center text-text-muted">—</td>
+                  <td className="p-6 font-semibold text-gray-900 dark:text-white">Performance & OKRs</td>
+                  <td className="p-6 text-center text-gray-600 dark:text-slate-400">—</td>
+                  <td className="p-6 text-center text-gray-600 dark:text-slate-400">—</td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
                   <td className="p-6 text-center"><Check className="w-5 h-5 text-emerald-500 mx-auto" /></td>
                 </tr>
                 <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
-                  <td className="p-6 font-semibold text-foreground">Custom Workflows</td>
-                  <td className="p-6 text-center text-text-muted">—</td>
+                  <td className="p-6 font-semibold text-gray-900 dark:text-white">Custom Workflows</td>
+                  <td className="p-6 text-center text-gray-600 dark:text-slate-400">—</td>
                   <td className="p-6 text-center font-semibold text-primary">Limited</td>
-                  <td className="p-6 text-center text-text-muted">Unlimited</td>
-                  <td className="p-6 text-center text-text-muted">Unlimited</td>
+                  <td className="p-6 text-center text-gray-600 dark:text-slate-400">Unlimited</td>
+                  <td className="p-6 text-center text-gray-600 dark:text-slate-400">Unlimited</td>
                 </tr>
                 <tr className="hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
-                  <td className="p-6 font-semibold text-foreground">Data Residency</td>
-                  <td className="p-6 text-center text-text-muted">India</td>
+                  <td className="p-6 font-semibold text-gray-900 dark:text-white">Data Residency</td>
+                  <td className="p-6 text-center text-gray-600 dark:text-slate-400">India</td>
                   <td className="p-6 text-center font-semibold text-primary">India</td>
-                  <td className="p-6 text-center text-text-muted">India</td>
-                  <td className="p-6 text-center text-text-muted">India</td>
+                  <td className="p-6 text-center text-gray-600 dark:text-slate-400">India</td>
+                  <td className="p-6 text-center text-gray-600 dark:text-slate-400">India</td>
                 </tr>
               </tbody>
             </table>
@@ -492,42 +488,42 @@ export default function Pricing() {
 
         {/* HR Without the Hassle */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground mb-6">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-6">
             HR Without the Hassle
           </h2>
-          <p className="text-xl text-text-muted">
+          <p className="text-xl text-gray-600 dark:text-slate-400">
             We built A4 tool to give you back your time. Focus on your people, not your paperwork.
           </p>
         </div>
 
         {/* Value Proposition */}
         <div className="grid md:grid-cols-3 gap-8 mb-32 relative">
-          <div className="bg-card border border-border-muted p-8 rounded-3xl hover:border-primary/30 transition-colors group shadow-sm">
+          <div className="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 p-8 rounded-3xl hover:border-primary/30 transition-colors group shadow-sm">
             <div className="w-14 h-14 bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <ShieldCheck className="w-7 h-7" />
             </div>
-            <h4 className="text-xl font-bold text-foreground mb-3">Zero Compliance Risk</h4>
-            <p className="text-text-muted leading-relaxed">
+            <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Zero Compliance Risk</h4>
+            <p className="text-gray-600 dark:text-slate-400 leading-relaxed">
               Tired of worrying about PF/ESI deadlines? Our system auto-calculates and flags everything before it's too late. Sleep better at night.
             </p>
           </div>
 
-          <div className="bg-card border border-border-muted p-8 rounded-3xl hover:border-primary/30 transition-colors group shadow-sm">
+          <div className="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 p-8 rounded-3xl hover:border-primary/30 transition-colors group shadow-sm">
             <div className="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Smartphone className="w-7 h-7" />
             </div>
-            <h4 className="text-xl font-bold text-foreground mb-3">Happy Employees</h4>
-            <p className="text-text-muted leading-relaxed">
+            <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Happy Employees</h4>
+            <p className="text-gray-600 dark:text-slate-400 leading-relaxed">
               Give your team a modern mobile app to track leaves, view payslips, and claim expenses. A happy team is a productive team.
             </p>
           </div>
 
-          <div className="bg-card border border-border-muted p-8 rounded-3xl hover:border-primary/30 transition-colors group shadow-sm">
+          <div className="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 p-8 rounded-3xl hover:border-primary/30 transition-colors group shadow-sm">
             <div className="w-14 h-14 bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Zap className="w-7 h-7" />
             </div>
-            <h4 className="text-xl font-bold text-foreground mb-3">1-Click Everything</h4>
-            <p className="text-text-muted leading-relaxed">
+            <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-3">1-Click Everything</h4>
+            <p className="text-gray-600 dark:text-slate-400 leading-relaxed">
               From payroll to onboarding, we've removed every unnecessary click. What used to take days now takes minutes. Literally.
             </p>
           </div>
@@ -535,13 +531,11 @@ export default function Pricing() {
 
         {/* CTA Banner */}
         <div className="bg-primary/5 border border-primary/20 rounded-[2.5rem] p-10 md:p-16 text-center mb-0 relative overflow-hidden shadow-xl shadow-primary/5">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none transform translate-x-1/3 -translate-y-1/3" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none transform -translate-x-1/3 translate-y-1/3" />
 
-          <h2 className="text-3xl md:text-5xl font-extrabold text-foreground mb-6 relative z-10 max-w-3xl mx-auto leading-tight">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-6 relative z-10 max-w-3xl mx-auto leading-tight">
             Join 500+ Indian startups who have reclaimed their time.
           </h2>
-          <p className="text-lg text-text-muted mb-10 relative z-10">
+          <p className="text-lg text-gray-600 dark:text-slate-400 mb-10 relative z-10">
             Your first 7 days are on us.
           </p>
 
@@ -549,7 +543,7 @@ export default function Pricing() {
             <ShinyButton className="w-full sm:w-auto px-8 py-4 text-base rounded-xl">
               Start My Free Trial
             </ShinyButton>
-            <button className="w-full sm:w-auto bg-background text-foreground border border-border-muted hover:border-primary/50 font-bold py-4 px-8 rounded-xl shadow-sm transition-all active:scale-[0.98]"
+            <button className="w-full sm:w-auto bg-[#E8F3FC] dark:bg-slate-900/50 text-gray-900 dark:text-white border border-gray-100 dark:border-slate-700 hover:border-primary/50 font-bold py-4 px-8 rounded-xl shadow-sm transition-all active:scale-[0.98]"
               onClick={() => {
                 document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
               }}
@@ -558,7 +552,7 @@ export default function Pricing() {
             </button>
           </div>
 
-          <div className="mt-12 flex flex-wrap justify-center gap-6 md:gap-12 text-sm font-semibold text-text-muted relative z-10">
+          <div className="mt-12 flex flex-wrap justify-center gap-6 md:gap-12 text-sm font-semibold text-gray-600 dark:text-slate-400 relative z-10">
             <span className="flex items-center gap-2"><ShieldCheck className="w-5 h-5 text-primary" /> Bank-Grade Security</span>
             <span className="flex items-center gap-2"><Clock className="w-5 h-5 text-primary" /> 48-Hour Setup</span>
             <span className="flex items-center gap-2"><Check className="w-5 h-5 text-primary" /> Made for India</span>

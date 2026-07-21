@@ -96,7 +96,7 @@ export default function HomeClient({ initialOnboarded = false, initialSelections
       <div className="fixed bottom-6 right-6 z-40 md:hidden">
         <button
           onClick={handleResetOnboarding}
-          className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-bold text-white shadow-xl hover:bg-slate-800 transition-all active:scale-95"
+          className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 text-xs font-bold text-gray-900 dark:text-white shadow-xl hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-all active:scale-95"
         >
           <span>Change Preferences</span>
         </button>
@@ -113,7 +113,7 @@ export default function HomeClient({ initialOnboarded = false, initialSelections
 
         {/* VIDEO SHOWCASE SECTION */}
         <div ref={videoRef} className="w-[80%] max-w-[1920px] mx-auto pb-12 md:pb-24">
-          <figure className="w-full m-0 rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 aspect-[1920/950]">
+          <figure className="w-full m-0 rounded-2xl overflow-hidden shadow-2xl border border-gray-100 dark:border-slate-700 bg-white dark:bg-slate-800 aspect-[1920/950]">
             {isVideoInView && (
               <video
                 className="w-full h-full object-cover"

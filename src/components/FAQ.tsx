@@ -58,7 +58,7 @@ function AccordionPanel({ isOpen, id, children }: { isOpen: boolean; id: string;
             style={{ maxHeight: isOpen ? `${maxHeight}px` : '0px' }}
             role="region"
         >
-            <div ref={innerRef} className="pb-6 pr-8 text-sm sm:text-base text-text-muted leading-relaxed">
+            <div ref={innerRef} className="pb-6 pr-8 text-sm sm:text-base text-gray-600 dark:text-slate-400 leading-relaxed">
                 {children}
             </div>
         </div>
@@ -75,14 +75,12 @@ export default function FaqAccordion() {
     };
 
     return (
-        <section id="faq" className="py-20 md:py-28 bg-background relative transition-colors duration-250 [overflow-anchor:none]">
-            <div className="absolute top-1/2 left-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl pointer-events-none -translate-x-1/2 -translate-y-1/2" />
-            <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-3xl pointer-events-none translate-x-1/3 translate-y-1/3" />
+        <section id="faq" className="py-20 md:py-28 bg-transparent relative transition-colors duration-250 [overflow-anchor:none]">
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-start">
                     <div className="lg:w-1/3 shrink-0">
-                        <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground leading-tight lg:sticky lg:top-32">
+                        <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight lg:sticky lg:top-32">
                             Frequently asked<br className="hidden lg:block" /> questions
                         </h2>
                     </div>
@@ -96,7 +94,7 @@ export default function FaqAccordion() {
                                 return (
                                     <li
                                         key={index}
-                                        className="border-b border-border-muted/50 last:border-b-0 [overflow-anchor:none]"
+                                        className="border-b border-gray-100 dark:border-slate-700/50 last:border-b-0 [overflow-anchor:none]"
                                     >
                                         <button
                                             className="w-full flex items-center justify-between gap-4 py-5 md:py-6 text-left bg-transparent transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
@@ -104,11 +102,11 @@ export default function FaqAccordion() {
                                             aria-expanded={isOpen}
                                             aria-controls={answerId}
                                         >
-                                            <span className="font-medium text-foreground text-base sm:text-lg">
+                                            <span className="font-medium text-gray-900 dark:text-white text-base sm:text-lg">
                                                 {faq.question}
                                             </span>
                                             <span
-                                                className={`flex-shrink-0 flex items-center justify-center transition-transform duration-300 text-text-muted ${isOpen ? 'rotate-180' : ''}`}
+                                                className={`flex-shrink-0 flex items-center justify-center transition-transform duration-300 text-gray-600 dark:text-slate-400 ${isOpen ? 'rotate-180' : ''}`}
                                                 aria-hidden="true"
                                             >
                                                 <ChevronDown className="w-5 h-5" />

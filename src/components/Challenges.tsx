@@ -159,18 +159,18 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
     : sortedChallenges;
 
   return (
-    <section id="challenges" className="py-8 md:py-12 bg-background transition-colors duration-250">
+    <section id="challenges" className="py-8 md:py-12 bg-[#E8F3FC] dark:bg-slate-900/50 overflow-hidden transition-colors duration-250">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/5 border border-primary/10 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold text-[#0A66C2] dark:text-blue-400 uppercase tracking-widest bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 px-3 py-1 rounded-full">
             Real Business Friction
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mt-4 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mt-4 mb-4">
             Operations Are Easy—Until Scale Breaks the Spreadsheet.
           </h2>
-          <p className="text-base text-text-muted">
+          <p className="text-base text-gray-600 dark:text-slate-400">
             Managing people operations in India means dealing with complex tax rules, rigid statutory deadlines, and fragmented data systems. Here are the penalties of running legacy processes:
           </p>
         </div>
@@ -192,6 +192,7 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
                 whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ type: "spring", stiffness: 220, damping: 22, delay: index * 0.08 }}
+                className="h-full flex flex-col"
               >
                 <CustomShapeCard isRelevant={isRelevant} className="h-full">
                   {isRelevant && (
@@ -200,9 +201,9 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
                       whileInView={{ opacity: 1, x: 0, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.2 + index * 0.08 }}
-                      className="absolute top-0 right-0 bg-[#0183FF] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-bl-lg rounded-tr-[20px] flex items-center gap-1.5 shadow-sm z-30"
+                      className="absolute top-0 right-0 bg-[#0A66C2] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-bl-lg rounded-tr-[20px] flex items-center gap-1.5 shadow-sm z-30"
                     >
-                      <Sparkles className="w-3 h-3" />
+                      <Sparkles className="w-3 h-3 text-orange-300" />
                       <span>Your Priority</span>
                     </motion.div>
                   )}
@@ -214,7 +215,7 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
                         whileInView={{ scale: 1, rotate: 0 }}
                         viewport={{ once: true }}
                         transition={{ type: "spring", stiffness: 400, damping: 15, delay: 0.15 + index * 0.08 }}
-                        className={`p-2.5 rounded-xl border ${isRelevant ? "bg-red-500/10 border-red-500/10 text-red-500" : "bg-background border-border-muted text-text-muted"}`}
+                        className={`p-2.5 rounded-xl border ${isRelevant ? "bg-blue-50 dark:bg-blue-500/10 border-blue-100 dark:border-blue-500/20 text-[#0A66C2] dark:text-blue-400" : "bg-gray-50 dark:bg-slate-700/50 border-gray-100 dark:border-slate-700 text-gray-400 dark:text-slate-500"}`}
                       >
                         <Icon className="w-6 h-6 stroke-[1.5]" />
                       </motion.div>
@@ -223,8 +224,7 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ type: "spring", stiffness: 250, damping: 20, delay: 0.2 + index * 0.08 }}
-                        className="font-extrabold text-lg leading-tight transition-colors duration-500"
-                        style={{ color: 'var(--card-text-primary)' }}
+                        className="font-extrabold text-lg leading-tight text-gray-900 dark:text-white transition-colors duration-500"
                       >
                         {item.title}
                       </motion.h3>
@@ -235,10 +235,9 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.25 + index * 0.08 }}
-                      className="text-[13px] md:text-sm leading-relaxed mb-5 transition-colors duration-500"
-                      style={{ color: 'var(--card-text-secondary)' }}
+                      className="text-[13px] md:text-sm leading-relaxed mb-5 text-gray-600 dark:text-slate-400 transition-colors duration-500"
                     >
-                      <strong className="font-bold block mb-1 transition-colors duration-500" style={{ color: 'var(--card-text-primary)' }}>The Context:</strong>
+                      <strong className="font-bold block mb-1 text-gray-900 dark:text-white transition-colors duration-500">The Context:</strong>
                       {item.context}
                     </motion.p>
 
@@ -247,10 +246,9 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.3 + index * 0.08 }}
-                      className="text-[13px] md:text-sm leading-relaxed mb-5 border-l-[1.5px] border-black/10 dark:border-white/20 pl-3 transition-colors duration-500"
-                      style={{ color: 'var(--card-text-secondary)' }}
+                      className="text-[13px] md:text-sm leading-relaxed mb-5 border-l-[1.5px] border-gray-200 dark:border-slate-700 pl-3 text-gray-600 dark:text-slate-400 transition-colors duration-500"
                     >
-                      <strong className="font-bold block mb-1 transition-colors duration-500" style={{ color: 'var(--card-text-primary)' }}>The Impact:</strong>
+                      <strong className="font-bold block mb-1 text-gray-900 dark:text-white transition-colors duration-500">The Impact:</strong>
                       {item.consequence}
                     </motion.p>
                   </div>
@@ -260,9 +258,9 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.35 + index * 0.08 }}
-                    className={`mt-2 p-3.5 rounded-xl text-[13px] font-medium leading-relaxed mr-12 sm:mr-16 ${isRelevant ? "bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/10" : "bg-background border-border-muted text-text-muted"}`}
+                    className={`mt-2 p-3.5 rounded-xl text-[13px] font-medium leading-relaxed mr-12 sm:mr-16 ${isRelevant ? "bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-100 dark:border-orange-500/20" : "bg-gray-50 dark:bg-slate-700/50 border border-gray-100 dark:border-slate-700 text-gray-500 dark:text-slate-400"}`}
                   >
-                    <strong className="text-red-600 dark:text-red-400 font-black block uppercase tracking-wider text-[10px] mb-1">Business Penalty:</strong>
+                    <strong className="text-orange-600 dark:text-orange-400 font-black block uppercase tracking-wider text-[10px] mb-1">Business Penalty:</strong>
                     {item.penalty}
                   </motion.div>
                 </CustomShapeCard>
@@ -277,17 +275,17 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
           whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ type: "spring", stiffness: 180, damping: 22, delay: 0.1 }}
-          className="mt-12 p-6 md:p-8 rounded-2xl border border-border-muted bg-card shadow-sm flex flex-col md:flex-row items-center gap-6"
+          className="mt-12 p-6 md:p-8 rounded-2xl border border-blue-100 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-xl flex flex-col md:flex-row items-center gap-6"
         >
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.25 }}
-            className="p-4 rounded-xl bg-foreground text-background shrink-0 text-center md:text-left min-w-[150px]"
+            className="p-4 rounded-xl bg-gray-900 dark:bg-slate-900 text-white shrink-0 text-center md:text-left min-w-[150px] border border-gray-800 dark:border-slate-700"
           >
             <span className="text-[10px] font-extrabold tracking-widest opacity-80 uppercase block">Case Study Snippet</span>
-            <div className="text-3xl font-black mt-1 text-primary">14 Days</div>
+            <div className="text-3xl font-black mt-1 text-[#0A66C2] dark:text-blue-400">14 Days</div>
             <div className="text-xs opacity-85 mt-0.5">To Audit Compliance manually</div>
           </motion.div>
           <motion.div
@@ -297,10 +295,10 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
             transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.35 }}
             className="flex-1"
           >
-            <h4 className="text-base font-bold text-foreground mb-1">
+            <h4 className="text-base font-bold text-gray-900 dark:text-white mb-1">
               &quot;We realized our compliance risk was a ticking time bomb.&quot;
             </h4>
-            <p className="text-sm text-text-muted leading-relaxed">
+            <p className="text-sm text-gray-600 dark:text-slate-400 leading-relaxed">
               When standard audits hit a 300-employee manufacturing unit in Chennai, inconsistencies in overtime payouts and statutory PF declarations resulted in massive retrospective penalties. Fragmented systems made checking audits difficult. A4Tool was built to solve this exact vulnerability.
             </p>
           </motion.div>

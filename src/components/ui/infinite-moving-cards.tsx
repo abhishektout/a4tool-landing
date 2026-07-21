@@ -84,7 +84,7 @@ export const InfiniteMovingCards = ({
       >
         {items.map((item) => (
           <li
-            className="relative w-[350px] max-w-full shrink-0 rounded-2xl border border-border-muted bg-bg-card px-8 py-6 md:w-[450px] shadow-sm"
+            className="relative w-[350px] max-w-full shrink-0 rounded-[2rem] border border-gray-100 dark:border-slate-700 bg-white dark:bg-slate-800 px-8 py-8 md:w-[450px] shadow-xl hover:-translate-y-1 transition-transform duration-300"
             key={item.name}
           >
             <blockquote>
@@ -92,15 +92,20 @@ export const InfiniteMovingCards = ({
                 aria-hidden="true"
                 className="user-select-none pointer-events-none absolute -top-0.5 -left-0.5 -z-1 h-[calc(100%_+_4px)] w-[calc(100%_+_4px)]"
               ></div>
-              <span className="relative z-20 text-sm leading-[1.6] font-normal text-foreground">
-                &ldquo;{item.quote}&rdquo;
-              </span>
-              <div className="relative z-20 mt-6 flex flex-row items-center">
-                <span className="flex flex-col gap-1">
-                  <span className="text-sm leading-[1.6] font-bold text-foreground/90">
+              <div className="border-l-2 border-orange-400 dark:border-orange-500 pl-4 py-1 mb-6">
+                <span className="relative z-20 text-sm md:text-base leading-relaxed font-medium italic text-orange-500 dark:text-orange-400">
+                  &ldquo;{item.quote}&rdquo;
+                </span>
+              </div>
+              <div className="relative z-20 flex flex-row items-center border-t border-gray-100 dark:border-slate-700 pt-6">
+                <div className="w-12 h-12 bg-gray-100 dark:bg-slate-700 rounded-full flex items-center justify-center shrink-0 overflow-hidden border border-gray-200 dark:border-slate-600 mr-4">
+                  <img src={`https://i.pravatar.cc/150?u=${item.name.replace(/ /g, '')}`} alt={item.name} className="w-full h-full object-cover" />
+                </div>
+                <span className="flex flex-col gap-0.5">
+                  <span className="text-sm font-bold text-gray-900 dark:text-white">
                     {item.name}
                   </span>
-                  <span className="text-sm leading-[1.6] font-normal text-foreground/60">
+                  <span className="text-[11px] uppercase tracking-widest font-bold text-[#0A66C2] dark:text-blue-400">
                     {item.title}
                   </span>
                 </span>

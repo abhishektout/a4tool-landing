@@ -131,7 +131,6 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
             transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-100 bg-blue-50 text-xs font-semibold text-blue-700 mb-4"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
             India's Leading Workforce Platform
           </motion.div>
           <motion.h1

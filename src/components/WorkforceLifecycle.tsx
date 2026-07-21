@@ -95,28 +95,28 @@ export default function WorkforceLifecycle() {
   const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
 
   return (
-    <section className="py-8 md:py-12 bg-background relative overflow-hidden transition-colors duration-250">
+    <section className="py-16 md:py-24 bg-[#E8F3FC] dark:bg-slate-900/50 relative overflow-hidden transition-colors duration-250">
       {/* Background visual indicators */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-80 h-80 bg-blue-400/20 dark:bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={sectionRef}>
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/5 border border-primary/10 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold text-[#0A66C2] dark:text-blue-400 uppercase tracking-widest bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 px-3 py-1 rounded-full">
             Simple Setup
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mt-4 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mt-4 mb-4">
             Up and Running in 4 Steps
           </h2>
-          <p className="text-base text-text-muted">
+          <p className="text-base text-gray-600 dark:text-slate-400">
             No complex onboarding. No weeks of setup. Just results.
           </p>
         </div>
 
         {/* Step Indicator Row */}
         <motion.div
-          className="max-w-5xl mx-auto mb-12 border border-border-muted rounded-2xl bg-card p-2 md:p-3 shadow-xs"
+          className="max-w-5xl mx-auto mb-12 border border-gray-100 dark:border-slate-700 rounded-[2rem] bg-white dark:bg-slate-800 p-2 md:p-3 shadow-sm"
           variants={staggerContainer}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
@@ -133,13 +133,13 @@ export default function WorkforceLifecycle() {
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => setActiveStep(step.id)}
-                  className={`flex flex-col lg:flex-row items-center lg:items-start justify-center lg:justify-start gap-2 lg:gap-3 p-3 rounded-xl text-center lg:text-left text-[11px] lg:text-sm font-bold transition-colors relative h-full w-full ${
+                  className={`flex flex-col lg:flex-row items-center lg:items-center justify-center lg:justify-center gap-2 lg:gap-3 px-4 py-3 rounded-full text-center text-[11px] lg:text-sm font-bold transition-colors relative h-full w-full ${
                     isActive 
-                      ? "bg-primary text-white shadow-md shadow-primary/10" 
-                      : "hover:bg-background text-text-muted hover:text-foreground"
+                      ? "bg-[#0A66C2] text-white shadow-md" 
+                      : "hover:bg-gray-50 dark:hover:bg-slate-700/50 text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white"
                   } cursor-pointer`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-white" : "text-text-muted"}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-white" : "text-gray-500 dark:text-slate-400"}`} />
                   <span>{step.label}</span>
                 </motion.button>
               );
@@ -152,7 +152,7 @@ export default function WorkforceLifecycle() {
           
           {/* Left panel: Description & database triggers */}
           <motion.div
-            className="lg:col-span-7 border border-border-muted rounded-2xl p-6 md:p-8 bg-card flex flex-col justify-between shadow-xs min-h-[420px]"
+            className="lg:col-span-7 border border-gray-100 dark:border-slate-700 rounded-[2rem] p-6 md:p-8 bg-white dark:bg-slate-800 flex flex-col justify-between shadow-xl min-h-[420px]"
             variants={panelVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
@@ -166,7 +166,7 @@ export default function WorkforceLifecycle() {
                 animate="visible"
                 exit="hidden"
               >
-                <motion.div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wide" variants={detailItem}>
+                <motion.div className="flex items-center gap-2 text-[#0A66C2] dark:text-blue-400 font-bold text-xs uppercase tracking-wide" variants={detailItem}>
                   <motion.div
                     key={currentStep.id + "-icon"}
                     initial={{ rotate: -90, scale: 0.5, opacity: 0 }}
@@ -178,11 +178,11 @@ export default function WorkforceLifecycle() {
                   <span>Stage {currentStep.id}: {currentStep.actionTitle}</span>
                 </motion.div>
                 
-                <motion.h3 className="text-xl font-bold text-foreground" variants={detailItem}>
+                <motion.h3 className="text-xl font-bold text-gray-900 dark:text-white" variants={detailItem}>
                   {currentStep.actionTitle} in Actions
                 </motion.h3>
                 
-                <motion.p className="text-sm md:text-base text-text-muted leading-relaxed" variants={detailItem}>
+                <motion.p className="text-sm md:text-base text-gray-600 dark:text-slate-400 leading-relaxed" variants={detailItem}>
                   {currentStep.actionDesc}
                 </motion.p>
 
@@ -199,22 +199,22 @@ export default function WorkforceLifecycle() {
               </motion.div>
             </AnimatePresence>
 
-            <motion.div className="mt-8 pt-4 border-t border-border-muted flex items-start gap-2.5 text-xs text-text-muted" variants={detailItem}>
+            <motion.div className="mt-8 pt-4 border-t border-gray-100 dark:border-slate-700 flex items-start gap-2.5 text-xs text-gray-500 dark:text-slate-400" variants={detailItem}>
               <FileCheck className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-              <span className="font-semibold text-foreground">{currentStep.alertText}</span>
+              <span className="font-semibold text-gray-900 dark:text-white">{currentStep.alertText}</span>
             </motion.div>
           </motion.div>
 
           {/* Right panel: compliance ledger output and simulator */}
           <motion.div
-            className="lg:col-span-5 border border-border-muted rounded-2xl p-6 bg-card flex flex-col justify-between shadow-xs relative overflow-hidden"
+            className="lg:col-span-5 border border-gray-100 dark:border-slate-700 rounded-[2rem] p-6 bg-white dark:bg-slate-800 flex flex-col justify-between shadow-xl relative overflow-hidden"
             variants={{ hidden: { opacity: 0, y: 30, scale: 0.96 }, visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring" as const, stiffness: 200, damping: 22, delay: 0.45 } } }}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
           >
             <div className="space-y-4">
-              <div className="flex items-center justify-between pb-2 border-b border-border-muted">
-                <span className="text-xs font-bold text-text-muted uppercase">Statutory Monitor</span>
+              <div className="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-700">
+                <span className="text-xs font-bold text-gray-500 dark:text-slate-400 uppercase">Statutory Monitor</span>
                 <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 rounded text-[10px] font-bold">
                   Auto Triggered
                 </span>
@@ -309,10 +309,10 @@ export default function WorkforceLifecycle() {
               </AnimatePresence>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-border-muted text-center">
+            <div className="mt-8 pt-4 border-t border-gray-100 dark:border-slate-700 text-center">
               <button 
                 onClick={() => setActiveStep(prev => (prev === 4 ? 1 : prev + 1))}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-foreground text-background font-bold text-xs hover:opacity-90 transition-opacity w-full justify-center cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs hover:opacity-90 transition-opacity w-full justify-center cursor-pointer"
               >
                 <span>Simulate Next Step</span>
                 <ArrowRight className="w-3.5 h-3.5" />

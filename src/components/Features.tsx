@@ -85,7 +85,7 @@ const featureData = [
 
 export default function Features() {
   return (
-    <section className="py-24 relative overflow-hidden bg-background" id="features">
+    <section className="py-24 relative overflow-hidden bg-[#E8F3FC] dark:bg-slate-900/50" id="features">
 
 
 
@@ -105,10 +105,10 @@ export default function Features() {
             >
               <div className="flex flex-col md:flex-row gap-6 md:gap-12 items-center h-full">
                 <div className="flex-1 text-center md:text-left">
-                  <h3 className="text-2xl md:text-4xl font-bold text-foreground mb-4">
+                  <h3 className="text-2xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
                     {category.title}
                   </h3>
-                  <p className="text-muted-foreground text-base md:text-lg mb-6 md:mb-0 max-w-md hidden md:block">
+                  <p className="text-gray-600 dark:text-slate-400 text-base md:text-lg mb-6 md:mb-0 max-w-md hidden md:block">
                     {category.description}
                   </p>
                 </div>
@@ -119,8 +119,8 @@ export default function Features() {
                       <div key={fIndex} className="flex items-start gap-3 bg-slate-950/40 p-4 rounded-2xl border border-white/5 shadow-sm hover:border-white/10 transition-colors">
                         <BadgeCheck className={`w-6 h-6 shrink-0 mt-0.5 ${category.iconColor}`} />
                         <div>
-                          <h4 className="text-foreground font-semibold text-sm md:text-base leading-tight mb-1">{feature.name}</h4>
-                          <p className="text-muted-foreground text-xs md:text-sm leading-snug">{feature.desc}</p>
+                          <h4 className="text-gray-900 dark:text-white font-semibold text-sm md:text-base leading-tight mb-1">{feature.name}</h4>
+                          <p className="text-gray-600 dark:text-slate-400 text-xs md:text-sm leading-snug">{feature.desc}</p>
                         </div>
                       </div>
                     ))}
@@ -209,74 +209,74 @@ const featureData = [
 
 export default function Features() {
   return (
-    <section className="relative overflow-hidden bg-background pt-16 md:pt-24" id="features">
+    <section className="relative overflow-hidden bg-[#E8F3FC] dark:bg-slate-900/50 pt-16 md:pt-24" id="features">
 
       <div className="container mx-auto px-4 md:px-6 relative z-10 mb-2">
         <div className="max-w-3xl mx-auto text-center">
-          <span className="inline-block text-xs font-bold text-primary uppercase tracking-widest bg-primary/5 border border-primary/10 px-3 py-1 rounded-full mb-4">
+          <span className="inline-block text-xs font-bold text-[#0A66C2] dark:text-blue-400 uppercase tracking-widest bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 px-3 py-1 rounded-full mb-4">
             Features
           </span>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">
             Everything Your HR Team Needs
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground">
+          <p className="text-lg md:text-xl text-gray-600 dark:text-slate-400">
             Grouped by what matters - not cluttered with jargon.
           </p>
         </div>
       </div>
 
-      <div className="w-full max-w-5xl mx-auto">
+      <div className="w-full max-w-6xl xl:max-w-7xl mx-auto px-4 md:px-0">
         <ScrollStack
           useWindowScroll={true}
           itemDistance={24}
-          itemScale={0.03}
+          itemScale={0.02}
           itemStackDistance={16}
-          stackPosition="12%"
-          baseScale={0.88}
+          stackPosition="4%"
+          baseScale={0.94}
           blurAmount={2}
         >
           {featureData.map((category, index) => (
             <ScrollStackItem
               key={index}
-              itemClassName="border border-border/70 bg-card rounded-[1.75rem] p-6 md:p-12 !min-h-[380px] !h-auto flex flex-col justify-center relative overflow-hidden shadow-sm"
+              itemClassName="p-6 md:p-14 lg:p-16 !min-h-[420px] md:!min-h-[480px] !h-auto flex flex-col justify-center relative overflow-hidden"
             >
               {/* signature accent: single hairline "seal" mark, consistent across every module */}
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
+              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#0A66C2]/70 dark:via-blue-400/70 to-transparent" />
 
               <div className="flex flex-col md:flex-row gap-8 md:gap-14 items-start h-full">
                 <div className="flex-1 w-full">
                   <div className="flex items-baseline gap-3 mb-3">
-                    <span className="font-mono text-xs tracking-widest text-primary">
+                    <span className="font-mono text-xs tracking-widest text-[#0A66C2] dark:text-blue-400">
                       {category.index}
                     </span>
-                    <span className="h-px flex-1 max-w-8 bg-border" />
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                    <span className="h-px flex-1 max-w-8 bg-gray-200 dark:bg-slate-700" />
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-gray-600 dark:text-slate-400">
                       Feature
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2xl md:text-[2.25rem] leading-tight font-semibold text-card-foreground mb-4">
+                  <h3 className="font-serif text-2xl md:text-[2.25rem] leading-tight font-semibold text-gray-900 dark:text-white mb-4">
                     {category.title}
                   </h3>
 
-                  <p className="text-muted-foreground text-sm md:text-base leading-relaxed max-w-sm hidden md:block">
+                  <p className="text-gray-600 dark:text-slate-400 text-sm md:text-base leading-relaxed max-w-sm hidden md:block">
                     {category.description}
                   </p>
                 </div>
 
                 <div className="flex-1 w-full">
-                  <div className="border-t border-border/80">
+                  <div className="border-t border-gray-100 dark:border-slate-700">
                     {category.features.map((feature, fIndex) => (
                       <div
                         key={fIndex}
-                        className="flex items-start gap-4 py-4 border-b border-border/80"
+                        className="flex items-start gap-4 py-4 border-b border-gray-100 dark:border-slate-700"
                       >
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary/80" />
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#0A66C2]/80 dark:bg-blue-400/80" />
                         <div className="min-w-0">
-                          <h4 className="text-card-foreground font-medium text-sm md:text-[0.95rem] leading-tight mb-1">
+                          <h4 className="text-gray-900 dark:text-white font-medium text-sm md:text-[0.95rem] leading-tight mb-1">
                             {feature.name}
                           </h4>
-                          <p className="text-muted-foreground text-xs md:text-sm leading-snug">
+                          <p className="text-gray-600 dark:text-slate-400 text-xs md:text-sm leading-snug">
                             {feature.desc}
                           </p>
                         </div>

@@ -4,7 +4,7 @@ import SEOMarkup from "@/components/SEOMarkup";
 import HomeClient from "@/components/HomeClient";
 const Footer = dynamic(() => import("@/components/Footer"));
 const FooterCTA = dynamic(() => import("@/components/FooterCTA"));
-import ShapeGridWrapper from "@/components/ShapeGridWrapper";
+
 
 import RoleBasedExperienceWrapper from "@/components/RoleBasedExperienceWrapper";
 export default async function Home() {
@@ -17,22 +17,11 @@ export default async function Home() {
   } catch (e) { }
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#E8F3FC] dark:bg-slate-900/50 text-gray-900 dark:text-white antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden transition-colors duration-250">
       {/* Schema LD-JSON Markup — server-rendered, zero JS cost */}
       <SEOMarkup />
 
-      {/* SHAPEGRID BACKGROUND — client-only canvas animation */}
-      <div className="fixed inset-0 z-0 w-full h-full opacity-50 dark:opacity-80 mix-blend-luminosity dark:mix-blend-normal pointer-events-auto">
-        <ShapeGridWrapper
-          direction="diagonal"
-          speed={0.2}
-          squareSize={50}
-          borderColor="rgba(59, 130, 246, 0.15)"
-          hoverFillColor="rgba(59, 130, 246, 0.25)"
-          shape="hexagon"
-          hoverTrailAmount={6}
-        />
-      </div>
+
 
       {/* HomeClient handles all onboarding + Navbar + Hero state */}
       <div className="relative z-10 flex flex-col min-h-screen">

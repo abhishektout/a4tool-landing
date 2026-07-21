@@ -52,18 +52,18 @@ const COMPARISONS: ComparisonCard[] = [
 
 export default function WhySwitch() {
   return (
-    <section id="why-switch" className="py-8 md:py-12 bg-card transition-colors duration-250">
+    <section id="why-switch" className="py-8 md:py-12 bg-[#E8F3FC] dark:bg-slate-900/50 transition-colors duration-250">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/5 border border-primary/10 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold text-[#0A66C2] dark:text-blue-400 uppercase tracking-widest bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 px-3 py-1 rounded-full">
             The Migration Advantage
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mt-4 mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mt-4 mb-4">
             Why Companies Switch to A4Tool
           </h2>
-          <p className="text-base text-text-muted">
+          <p className="text-base text-gray-600 dark:text-slate-400">
             Indian enterprises operate under heavy compliance burdens. A4Tool replaces disjointed spreadsheets and fragmented tools with a compliance-first database.
           </p>
         </div>
@@ -77,14 +77,14 @@ export default function WhySwitch() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="enterprise-card p-6 md:p-8 rounded-2xl flex flex-col justify-between"
+              className="enterprise-card p-6 md:p-8 rounded-[2rem] flex flex-col justify-between"
             >
               <div>
-                <span className="text-[10px] font-extrabold uppercase text-primary bg-primary/10 px-2 py-0.5 rounded tracking-wider">
+                <span className="text-[10px] font-extrabold uppercase text-[#0A66C2] dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10 px-2 py-0.5 rounded tracking-wider">
                   {comp.category}
                 </span>
                 
-                <h3 className="text-lg font-bold text-foreground mt-3 mb-5">
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mt-3 mb-5">
                   {comp.title}
                 </h3>
 
@@ -93,7 +93,7 @@ export default function WhySwitch() {
                   <X className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
                   <div>
                     <span className="text-[10px] font-bold text-red-700 dark:text-red-400 uppercase tracking-wider block">Disjointed Tools & Spreadsheets</span>
-                    <p className="text-xs md:text-sm text-text-muted mt-1 leading-relaxed">{comp.legacyProblem}</p>
+                    <p className="text-xs md:text-sm text-gray-600 dark:text-slate-400 mt-1 leading-relaxed">{comp.legacyProblem}</p>
                   </div>
                 </div>
 
@@ -102,15 +102,15 @@ export default function WhySwitch() {
                   <Check className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
                   <div>
                     <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block">A4Tool Workforce OS</span>
-                    <p className="text-xs md:text-sm text-foreground mt-1 leading-relaxed font-medium">{comp.a4toolSolution}</p>
+                    <p className="text-xs md:text-sm text-gray-900 dark:text-white mt-1 leading-relaxed font-medium">{comp.a4toolSolution}</p>
                   </div>
                 </div>
               </div>
 
               {/* Bottom Metrics Bar */}
-              <div className="mt-6 pt-4 border-t border-border-muted flex justify-between items-center text-xs">
-                <span className="text-text-muted">Target Outcome:</span>
-                <span className="font-bold text-primary flex items-center gap-1.5">
+              <div className="mt-6 pt-4 border-t border-gray-100 dark:border-slate-700 flex justify-between items-center text-xs">
+                <span className="text-gray-600 dark:text-slate-400">Target Outcome:</span>
+                <span className="font-bold text-[#0A66C2] dark:text-blue-400 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-500" />
                   {comp.metrics}
                 </span>
@@ -121,13 +121,13 @@ export default function WhySwitch() {
 
         {/* Summary Metric Callout */}
         <div className="mt-16 text-center max-w-lg mx-auto">
-          <div className="inline-flex items-center gap-6 p-4 rounded-full border border-border-muted bg-background shadow-xs">
-            <span className="flex items-center gap-1.5 text-xs font-bold text-foreground">
+          <div className="inline-flex items-center gap-6 p-4 rounded-full border border-gray-100 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xs">
+            <span className="flex items-center gap-1.5 text-xs font-bold text-gray-900 dark:text-white">
               <Zap className="w-4 h-4 text-amber-500" />
               Migration Done in 7 Days
             </span>
             <div className="h-4 w-px bg-border-muted" />
-            <a href="#demo" className="text-xs text-primary font-bold hover:underline inline-flex items-center gap-1">
+            <a href="#demo" className="text-xs text-[#0A66C2] dark:text-blue-400 font-bold hover:underline inline-flex items-center gap-1">
               Talk to Migration Team
               <ArrowRight className="w-3.5 h-3.5" />
             </a>

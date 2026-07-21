@@ -5,14 +5,17 @@ import { InfiniteMovingCards } from "./ui/infinite-moving-cards";
 
 export default function TestimonialsSection() {
     return (
-        <div className="flex flex-col antialiased bg-background text-foreground items-center justify-center relative overflow-hidden">
-            <div className="mb-12 text-center z-10 relative">
-                <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary font-medium text-xs sm:text-sm uppercase tracking-wider mb-4">
+        <div className="flex flex-col antialiased items-center justify-center relative overflow-hidden py-16 md:py-24">
+            <div className="mb-12 text-center z-10 relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <span className="text-xs font-bold text-[#0A66C2] dark:text-blue-400 uppercase tracking-widest bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 px-3 py-1 rounded-full mb-4 inline-block shadow-sm">
                     Testimonials
                 </span>
-                <h3 className="text-3xl md:text-4xl font-bold">
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mt-4 mb-4">
                     What Our Users Say
-                </h3>
+                </h2>
+                <p className="text-base text-gray-600 dark:text-slate-400">
+                    Discover how organizations trust A4Tool for scalable, architectural workforce precision.
+                </p>
             </div>
             <InfiniteMovingCards
                 items={testimonials}

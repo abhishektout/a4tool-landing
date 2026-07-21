@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { ModuleKey } from "./Onboarding";
-import { Layers, ChevronDown, Check, Sparkles, PhoneCall, Sun, Moon, Menu, X } from "lucide-react";
+import { Layers, ChevronDown, Check, Settings2, PhoneCall, Sun, Moon, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import GlareHover from "../Animations/GlareHover";
 import { AnimatedThemeToggler } from "./ui/animated-theme-toggler";
@@ -112,7 +112,7 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 w-full border-b border-border-muted bg-background transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${hidden ? "-translate-y-full" : "translate-y-0"
+        className={`fixed top-0 left-0 right-0 z-40 w-full border-b border-gray-100 dark:border-slate-700 bg-[#E8F3FC] dark:bg-slate-900 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${hidden ? "-translate-y-full" : "translate-y-0"
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -122,7 +122,7 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
               <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-lg tracking-tight shadow-sm shadow-primary/20">
                 A
               </div>
-              <span className="font-bold text-lg text-foreground tracking-tight">
+              <span className="font-bold text-lg text-gray-900 dark:text-white tracking-tight">
                 A4Tool <span className="text-primary font-semibold text-xs border border-primary/20 bg-primary/5 rounded px-1.5 py-0.5 ml-1">HRMS</span>
               </span>
             </Link>
@@ -133,7 +133,9 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
                 onClick={() => setDropdownOpen(!dropdownOpen)}
                 className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/10 bg-primary/5 hover:bg-primary/10 text-xs font-semibold text-primary transition-all duration-200 active:scale-95 cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5" />
+
+                <Settings2 className="w-3.5 h-3.5" />
+
                 <span>
                   Personalized: {activeSelections.includes("complete") ? "All Modules" : `${activeSelections.filter(k => k !== "complete").length} Modules`}
                 </span>
@@ -142,9 +144,9 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
 
               {dropdownOpen && (
                 <>
-                  <div className={`absolute left-0 mt-2 w-72 rounded-xl border border-border-muted p-3 shadow-xl z-20 ${theme === 'dark' ? 'bg-slate-900' : 'bg-[#f0f8ff]'}`}>
-                    <div className="flex justify-between items-center mb-2 pb-2 border-b border-border-muted">
-                      <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Workspace Mode</span>
+                  <div className={`absolute left-0 mt-2 w-72 rounded-xl border border-gray-100 dark:border-slate-700 p-3 shadow-xl z-20 ${theme === 'dark' ? 'bg-slate-900' : 'bg-white'}`}>
+                    <div className="flex justify-between items-center mb-2 pb-2 border-b border-gray-100 dark:border-slate-700">
+                      <span className="text-xs font-bold text-gray-600 dark:text-slate-400 uppercase tracking-wider">Workspace Mode</span>
                       <button
                         onClick={() => {
                           onResetOnboarding();
@@ -160,7 +162,7 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
                         onClick={() => toggleSelection("complete")}
                         className={`flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors ${isSelected("complete")
                           ? "bg-primary/10 text-primary font-semibold"
-                          : "hover:bg-background text-foreground"
+                          : "hover:bg-[#E8F3FC] dark:bg-slate-900 text-gray-900 dark:text-white"
                           }`}
                       >
                         <span>Complete Suite</span>
@@ -172,8 +174,8 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
                           key={item.key}
                           onClick={() => toggleSelection(item.key)}
                           className={`flex w-full items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors ${isSelected(item.key)
-                            ? "bg-primary/5 text-foreground font-semibold"
-                            : "hover:bg-background text-text-muted hover:text-foreground"
+                            ? "bg-primary/5 text-gray-900 dark:text-white font-semibold"
+                            : "hover:bg-[#E8F3FC] dark:bg-slate-900 text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:text-white"
                             }`}
                         >
                           <span>{item.label}</span>
@@ -204,7 +206,7 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
                   href={link.href}
                   className={`text-sm transition-colors ${isActive
                     ? "font-bold text-primary"
-                    : "font-semibold text-text-muted hover:text-foreground"
+                    : "font-semibold text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:text-white"
                     }`}
                 >
                   {link.label}
@@ -220,15 +222,15 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
               theme={theme}
               onThemeChange={handleThemeChange}
               variant="circle"
-              className="p-2 rounded-lg border border-border-muted hover:bg-card text-text-muted hover:text-foreground transition-colors cursor-pointer flex items-center justify-center [&_svg]:w-4 [&_svg]:h-4"
+              className="p-2 rounded-lg border border-gray-100 dark:border-slate-700 hover:bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:text-white transition-colors cursor-pointer flex items-center justify-center [&_svg]:w-4 [&_svg]:h-4"
               aria-label="Toggle Theme"
             />
 
             {/*<a
             href="tel:+919999999999"
-            className="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-text-muted hover:text-foreground px-3 py-2 rounded-lg transition-colors"
+            className="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:text-white px-3 py-2 rounded-lg transition-colors"
           >
-            <PhoneCall className="w-4 h-4 text-text-muted" />
+            <PhoneCall className="w-4 h-4 text-gray-600 dark:text-slate-400" />
             <span>Speak to Expert</span>
           </a>*/}
             <Link
@@ -267,7 +269,7 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg border border-border-muted hover:bg-card text-text-muted hover:text-foreground transition-colors cursor-pointer"
+              className="lg:hidden p-2 rounded-lg border border-gray-100 dark:border-slate-700 hover:bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:text-white transition-colors cursor-pointer"
               aria-label="Toggle Mobile Menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -282,7 +284,7 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden border-b border-border-muted bg-background overflow-hidden"
+              className="lg:hidden border-b border-gray-100 dark:border-slate-700 bg-[#E8F3FC] dark:bg-slate-900 overflow-hidden"
             >
               <div className="px-4 py-4 flex flex-col gap-2">
                 {[
@@ -301,7 +303,7 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
                       onClick={() => setMobileMenuOpen(false)}
                       className={`block text-base py-3 px-4 rounded-lg transition-colors ${isActive
                         ? "bg-primary/5 font-bold text-primary"
-                        : "font-medium text-text-muted hover:bg-card hover:text-foreground"
+                        : "font-medium text-gray-600 dark:text-slate-400 hover:bg-white dark:bg-slate-800 hover:text-gray-900 dark:text-white"
                         }`}
                     >
                       {link.label}
@@ -309,7 +311,7 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
                   );
                 })}
 
-                <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-border-muted">
+                <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-gray-100 dark:border-slate-700">
                   <Link
                     href="/login"
                     className="col-span-2 block"
@@ -327,9 +329,9 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
                   </Link>
                   <a
                     href="tel:+91 9630303150"
-                    className="flex items-center justify-center gap-2 text-sm font-semibold text-foreground bg-card border border-border-muted py-2.5 rounded-lg active:scale-95 transition-transform"
+                    className="flex items-center justify-center gap-2 text-sm font-semibold text-gray-900 dark:text-white bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 py-2.5 rounded-lg active:scale-95 transition-transform"
                   >
-                    <PhoneCall className="w-4 h-4 text-text-muted" />
+                    <PhoneCall className="w-4 h-4 text-gray-600 dark:text-slate-400" />
                     <span>Call Us</span>
                   </a>
                   <a

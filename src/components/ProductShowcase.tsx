@@ -53,7 +53,7 @@ export default function ProductShowcase({ initialTab }: { initialTab?: string })
   ] as const;
 
   return (
-    <section id="showcase" className="py-8 md:py-12 bg-background overflow-hidden relative transition-colors duration-250">
+    <section id="showcase" className="py-16 md:py-24 bg-[#E8F3FC] dark:bg-slate-900/50 overflow-hidden relative transition-colors duration-250">
       {/* Background decoration */}
       <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-[radial-gradient(circle_at_center,rgba(29,78,216,0.035),transparent_60%)] pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-[radial-gradient(circle_at_center,rgba(29,78,216,0.025),transparent_60%)] pointer-events-none" />
@@ -62,13 +62,13 @@ export default function ProductShowcase({ initialTab }: { initialTab?: string })
 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold text-primary uppercase tracking-widest bg-primary/5 border border-primary/10 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold text-[#0A66C2] dark:text-blue-400 uppercase tracking-widest bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 px-3 py-1 rounded-full">
             Product Walkthrough
           </span>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground mt-4 mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white mt-4 mb-4">
             Designed for Operators. Loved by Finance.
           </h2>
-          <p className="text-base md:text-lg text-text-muted">
+          <p className="text-base md:text-lg text-gray-600 dark:text-slate-400">
             One platform, the entire employee lifecycle. Switch between payroll, performance, attendance,
             hiring, assets, billing, offboarding, and compliance instantly.
           </p>
@@ -85,14 +85,14 @@ export default function ProductShowcase({ initialTab }: { initialTab?: string })
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as ModuleType)}
                 className={`flex flex-col lg:flex-row items-center lg:items-start text-center lg:text-left gap-2 p-3 rounded-xl border text-[11px] md:text-sm font-bold transition-all cursor-pointer h-full ${isActive
-                    ? "bg-foreground text-background border-foreground shadow-lg"
-                    : "border-border-muted bg-card text-text-muted hover:border-text-muted hover:text-foreground"
+                    ? "bg-[#0A66C2] text-white border-transparent shadow-md"
+                    : "border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-500 dark:text-slate-400 hover:border-gray-300 dark:hover:border-slate-500 hover:text-gray-900 dark:hover:text-white"
                   }`}
               >
                 <Icon className="w-5 h-5 shrink-0" />
                 <div>
                   <div className="font-bold leading-tight">{tab.label}</div>
-                  <div className={`text-[9px] lg:text-[10px] mt-1 font-medium ${isActive ? "text-primary font-extrabold" : "text-text-muted"}`}>
+                  <div className={`text-[9px] lg:text-[10px] mt-1 font-medium ${isActive ? "text-blue-100 font-extrabold" : "text-gray-400 dark:text-slate-500"}`}>
                     {tab.subtitle}
                   </div>
                 </div>
@@ -102,7 +102,7 @@ export default function ProductShowcase({ initialTab }: { initialTab?: string })
         </div>
 
         {/* High Fidelity Screen Mockup */}
-        <div className="max-w-6xl mx-auto border border-border-muted rounded-2xl bg-card p-2 md:p-4 shadow-2xl relative">
+        <div className="max-w-6xl mx-auto border border-gray-100 dark:border-slate-700 rounded-[2rem] bg-white dark:bg-slate-800 p-2 md:p-4 shadow-2xl relative">
 
           {/* Top Bar of the Mock Window */}
           <div className="flex items-center justify-between border-b border-border-muted pb-3 mb-4 text-xs text-text-muted gap-2">
