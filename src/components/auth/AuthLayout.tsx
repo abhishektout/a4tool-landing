@@ -1,5 +1,7 @@
 "use client";
 
+import { brand } from "@/lib/brand";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
@@ -79,16 +81,8 @@ export default function AuthLayout({ children, variant = "login" }: AuthLayoutPr
 
           {/* Top: Logo + Theme Toggle */}
           <div className="relative z-10 flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary to-primary-hover flex items-center justify-center text-white font-bold text-sm shadow-md shadow-primary/25 group-hover:shadow-primary/40 group-hover:scale-105 transition-all duration-300">
-                A
-              </div>
-              <span className="font-extrabold text-lg text-gray-900 dark:text-white tracking-tight">
-                A4Tool{" "}
-                <span className="text-primary font-bold text-[10px] border border-primary/20 bg-primary/10 rounded-md px-1.5 py-0.5 ml-0.5 align-middle">
-                  HRMS
-                </span>
-              </span>
+            <Link href="/" className="flex items-center group">
+              <img src={brand.logoInitial} alt={brand.name} className="h-7 w-24 object-contain group-hover:scale-105 transition-transform duration-300" />
             </Link>
             <button
               onClick={toggleTheme}
@@ -242,13 +236,8 @@ export default function AuthLayout({ children, variant = "login" }: AuthLayoutPr
 
           {/* Mobile-only Header (in normal flow to prevent overlapping) */}
           <div className="lg:hidden w-full max-w-[360px] flex items-center justify-between mb-6 relative z-20">
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary-hover flex items-center justify-center text-white font-bold text-sm shadow-sm shadow-primary/20 group-hover:shadow-md transition-shadow">
-                A
-              </div>
-              <span className="font-extrabold text-lg text-gray-900 dark:text-white tracking-tight">
-                A4Tool
-              </span>
+            <Link href="/" className="flex items-center group">
+              <img src={brand.logoInitial} alt={brand.name} className="h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-300" />
             </Link>
             <button
               onClick={toggleTheme}

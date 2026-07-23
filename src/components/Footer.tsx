@@ -1,5 +1,8 @@
 "use client";
 
+import { brand } from "@/lib/brand";
+import Link from "next/link";
+
 import { useState, useEffect, useCallback } from "react";
 import Cookies from "js-cookie";
 import { ShieldCheck, PhoneCall, Mail, Copy, Check, ArrowUpRight } from "lucide-react";
@@ -156,24 +159,19 @@ export default function Footer() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-y-12 lg:gap-x-8 pb-12 mb-12 border-b border-zinc-200 dark:border-zinc-800">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-y-12 lg:gap-x-8 items-start pb-12 mb-12 border-b border-zinc-200 dark:border-zinc-800">
 
           {/* Logo & Info column */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-lg">
-                A
-              </div>
-              <span className="font-bold text-lg text-zinc-900 dark:text-white tracking-tight">
-                A4Tool
-                <span className="ml-2 text-blue-700 dark:text-blue-400 font-semibold text-[10px] tracking-wide border border-blue-200 dark:border-blue-900/60 bg-blue-50 dark:bg-blue-950/50 rounded-full px-2 py-0.5">
-                  HRMS
-                </span>
-              </span>
-            </div>
+
+            {/*<img src={brand.logoInitial} alt={brand.name} className="h-10 w-34 object-contain -ml-1" />*/}
+            <Link href="/" className="flex items-center">
+              <img src={brand.logoInitial} alt={brand.name} className="h-7 w-24 object-contain" />
+            </Link>
+
 
             <p className="text-[13px] text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-sm">
-              India's leading unified workforce management platform. We automate payroll, tracking, attendance, tax withholding (TDS), and hardware assignments for modern Indian businesses.
+              {brand.description}
             </p>
 
             <div className="space-y-1.5 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
@@ -244,12 +242,11 @@ export default function Footer() {
               <FooterLink href="/solutions/#industries">Manufacturing</FooterLink>
               <FooterLink href="/solutions/#industries">Retail & QSR Chains</FooterLink>
               <FooterLink href="/solutions/#industries">Banking & NBFCs</FooterLink>
-
             </ul>
           </div>
 
           {/* Links Column 3: Statutory */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <FooterHeading>Statutory Links</FooterHeading>
             <ul className="space-y-3">
               <FooterLink openInNewTab={true} href="https://www.epfindia.gov.in/site_en/Online_ECR.php">EPFO ECR Guidelines</FooterLink>
@@ -269,7 +266,7 @@ export default function Footer() {
           {/* Copyright & SEO */}
           <div className="flex flex-col gap-3 order-2 md:order-1 max-w-4xl">
             <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
-              © {new Date().getFullYear()} A4Tool Technologies Private Limited. All rights reserved.
+              © {new Date().getFullYear()} {brand.legalName}. All rights reserved.
             </span>
             <p className="text-[10px] text-zinc-600 dark:text-zinc-500 leading-relaxed">
               HRMS Software India · Payroll Software India · Payroll Calculator · Attendance Management System ·

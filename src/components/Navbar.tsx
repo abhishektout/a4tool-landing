@@ -1,5 +1,7 @@
 "use client";
 
+import { brand } from "@/lib/brand";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
@@ -115,16 +117,11 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
         className={`fixed top-0 left-0 right-0 z-40 w-full border-b border-gray-100 dark:border-slate-700 bg-[#E8F3FC] dark:bg-slate-900 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${hidden ? "-translate-y-full" : "translate-y-0"
           }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           {/* Left side: Logo & Personalization Pill */}
           <div className="flex items-center gap-6">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-lg tracking-tight shadow-sm shadow-primary/20">
-                A
-              </div>
-              <span className="font-bold text-lg text-gray-900 dark:text-white tracking-tight">
-                A4Tool <span className="text-primary font-semibold text-xs border border-primary/20 bg-primary/5 rounded px-1.5 py-0.5 ml-1">HRMS</span>
-              </span>
+            <Link href="/" className="flex items-center">
+              <img src={brand.logoInitial} alt={brand.name} className="h-7 w-24 object-contain" />
             </Link>
 
             {/* Personalization Dropdown Control */}
@@ -354,7 +351,7 @@ export default function Navbar({ activeSelections, onUpdateSelections, onResetOn
         </AnimatePresence>
       </header>
       {/* Spacer to prevent content from hiding behind the fixed navbar */}
-      <div className="h-16" />
+      <div className="h-20" />
     </>
   );
 }

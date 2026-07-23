@@ -1,4 +1,6 @@
 // Server Component — no "use client" needed, renders only a <script> tag.
+import { brand } from "@/lib/brand";
+
 export default function SEOMarkup() {
   const schema = {
     "@context": "https://schema.org",
@@ -6,10 +8,10 @@ export default function SEOMarkup() {
       {
         "@type": "SoftwareApplication",
         "@id": "https://a4tool.com/#software",
-        name: "A4Tool HRMS",
+        name: `${brand.name} ${brand.product}`,
         applicationCategory: "BusinessApplication",
         operatingSystem: "All",
-        url: "https://a4tool.com",
+        url: brand.baseUrl,
         offers: {
           "@type": "Offer",
           priceCurrency: "INR",
@@ -36,11 +38,11 @@ export default function SEOMarkup() {
       {
         "@type": "Organization",
         "@id": "https://a4tool.com/#organization",
-        name: "A4Tool Technologies",
-        url: "https://a4tool.com",
+        name: brand.orgName,
+        url: brand.baseUrl,
         logo: {
           "@type": "ImageObject",
-          url: "https://a4tool.com/logo.png",
+          url: brand.logoUrl,
           width: 200,
           height: 200,
         },
@@ -64,8 +66,8 @@ export default function SEOMarkup() {
       {
         "@type": "WebSite",
         "@id": "https://a4tool.com/#website",
-        url: "https://a4tool.com",
-        name: "A4Tool HRMS",
+        url: brand.baseUrl,
+        name: `${brand.name} ${brand.product}`,
         description:
           "Enterprise-grade HRMS and payroll software for Indian businesses",
         publisher: { "@id": "https://a4tool.com/#organization" },

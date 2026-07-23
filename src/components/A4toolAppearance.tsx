@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef, ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { brand } from "@/lib/brand";
 
 type ExitVariant = "slideUp" | "fade";
 
@@ -41,17 +42,17 @@ interface A4toolAppearanceProps {
 }
 
 export default function A4toolAppearance({
-    brandName = "A4Tool",
-    tagline = "The Compliance-First Workforce OS",
+    brandName = brand.name,
+    tagline = brand.tagline,
     icon,
     fillDelay = 500,
     fillDuration = 2500,
     exitDelay = 400,
-    color = "#0A66C2",
-    trackColor = "rgba(10, 102, 194, 0.12)",
+    color = "#0EA5E9",
+    trackColor = "rgba(14, 165, 233, 0.15)",
     thickness = 3,
     widthPercent = 20,
-    bgClass = "bg-slate-900",
+    bgClass = "bg-black",
     exitVariant = "slideUp",
     exitDuration = 0.55,
     onComplete,
@@ -66,15 +67,15 @@ export default function A4toolAppearance({
 
     // Calculate when the text animation completes
     const textAnimationDurationMs = (0.15 + (brandName.length - 1) * 0.055 + 0.55) * 1000;
-    
+
     // Ensure the fill starts at least after the text animation is done
     const effectiveFillDelay = Math.max(fillDelay, textAnimationDurationMs);
     const totalDuration = effectiveFillDelay + fillDuration + exitDelay;
 
     // Default icon if none provided
     const defaultIcon = (
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0A66C2] to-blue-800 flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-blue-500/25">
-            {brandName.charAt(0)}
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0A66C2] to-blue-800 flex items-center justify-center shadow-lg shadow-blue-500/25 overflow-hidden">
+            <img src={brand.logoPath} alt={brand.name} className="w-full h-full object-contain" />
         </div>
     );
 
@@ -127,46 +128,30 @@ export default function A4toolAppearance({
                 >
                     {/* Centered content stack */}
                     <div className="flex flex-col items-center">
-                        {/* Brand Logo Row */}
-                        <div className="flex items-center gap-3.5 mb-4">
-                            <motion.div
-                                initial={{ scale: 0.5, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                                aria-hidden
-                            >
-                                {icon ?? defaultIcon}
-                            </motion.div>
-
-                            <div className="overflow-hidden flex items-center h-[42px]">
-                                <span className="flex font-extrabold text-[32px] tracking-tight leading-none">
-                                    {brandName.split("").map((char, i) => (
-                                        <motion.span
-                                            key={i}
-                                            initial={{ y: "120%", opacity: 0 }}
-                                            animate={{ y: "0%", opacity: 1 }}
-                                            transition={{
-                                                duration: 0.55,
-                                                delay: 0.15 + i * 0.055,
-                                                ease: [0.22, 1, 0.36, 1],
-                                            }}
-                                            className="inline-block text-white will-change-transform"
-                                            aria-hidden
-                                        >
-                                            {char}
-                                        </motion.span>
-                                    ))}
-                                </span>
-                            </div>
-                        </div>
+                        {/* Brand Logo */}
+                        <motion.div
+                            className="mb-4"
+                            initial={{ scale: 0.5, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                            {icon ?? (
+                                <img 
+                                    src={brand.logoPath} 
+                                    alt={brand.name} 
+                                    style={{ width: barWidth > 0 ? barWidth : 240 }}
+                                    className="h-auto object-contain transition-all duration-300" 
+                                />
+                            )}
+                        </motion.div>
 
                         {/* Tagline */}
                         <motion.p
                             ref={taglineRef}
                             initial={{ opacity: 0, y: 6 }}
-                            animate={{ opacity: 0.45, y: 0 }}
+                            animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                            className="text-[12px] font-medium text-white/45 tracking-[0.2em] uppercase mb-8 text-center whitespace-nowrap"
+                            className="text-[12px] font-medium text-[#1D4ED8] tracking-[0.2em] uppercase mb-8 text-center whitespace-nowrap"
                         >
                             {tagline}
                         </motion.p>
