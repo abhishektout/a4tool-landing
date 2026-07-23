@@ -11,7 +11,7 @@ import {
   FolderLock,
   UserMinus,
   FileWarning,
-  Sparkles,
+  Star,
   TrendingDown,
   MessageSquareOff,
   HeartCrack,
@@ -195,74 +195,101 @@ export default function Challenges({ activeSelections, showOnlyPriority }: Chall
                 className="h-full flex flex-col"
               >
                 <CustomShapeCard isRelevant={isRelevant} className="h-full">
-                  {isRelevant && (
-                    <motion.div
-                      initial={{ opacity: 0, x: 20, scale: 0.8 }}
-                      whileInView={{ opacity: 1, x: 0, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.2 + index * 0.08 }}
-                      className="absolute top-0 right-0 bg-[#0A66C2] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-bl-lg rounded-tr-[20px] flex items-center gap-1.5 shadow-sm z-30"
-                    >
-                      <Sparkles className="w-3 h-3 text-orange-300" />
-                      <span>Your Priority</span>
-                    </motion.div>
-                  )}
+                  <div className="flex flex-col h-full">
+                    {/* Top row: category pill + priority badge */}
+                    <div className="flex items-center justify-between mb-5">
+                      <span className={`text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md ${
+                        isRelevant
+                          ? "bg-blue-50 dark:bg-blue-500/10 text-[#0A66C2] dark:text-blue-400"
+                          : "bg-gray-100 dark:bg-slate-700/60 text-gray-500 dark:text-slate-400"
+                      }`}>
+                        {item.category === "payroll" ? "Payroll" : item.category === "attendance" ? "Attendance" : item.category === "assets" ? "Assets" : item.category === "recruitment" ? "Recruitment" : item.category === "performance" ? "Performance" : "Experience"}
+                      </span>
+                      {isRelevant && (
+                        <motion.span
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          whileInView={{ opacity: 1, scale: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.2 + index * 0.08 }}
+                          className="flex items-center gap-1 text-[10px] font-bold text-[#0A66C2] dark:text-blue-400"
+                        >
+                          <Star className="w-3 h-3 fill-orange-400 text-orange-400" />
+                          Priority
+                        </motion.span>
+                      )}
+                    </div>
 
-                  <div className="flex-grow">
-                    <div className="flex items-center gap-3 mb-5">
+                    {/* Icon + Title */}
+                    <div className="flex items-start gap-3 mb-4">
                       <motion.div
                         initial={{ scale: 0, rotate: -90 }}
                         whileInView={{ scale: 1, rotate: 0 }}
                         viewport={{ once: true }}
                         transition={{ type: "spring", stiffness: 400, damping: 15, delay: 0.15 + index * 0.08 }}
-                        className={`p-2.5 rounded-xl border ${isRelevant ? "bg-blue-50 dark:bg-blue-500/10 border-blue-100 dark:border-blue-500/20 text-[#0A66C2] dark:text-blue-400" : "bg-gray-50 dark:bg-slate-700/50 border-gray-100 dark:border-slate-700 text-gray-400 dark:text-slate-500"}`}
+                        className={`p-2 rounded-lg shrink-0 ${isRelevant ? "bg-blue-50 dark:bg-blue-500/10 text-[#0A66C2] dark:text-blue-400" : "bg-gray-100 dark:bg-slate-700/60 text-gray-500 dark:text-slate-400"}`}
                       >
-                        <Icon className="w-6 h-6 stroke-[1.5]" />
+                        <Icon className="w-5 h-5 stroke-[1.5]" />
                       </motion.div>
                       <motion.h3
-                        initial={{ opacity: 0, x: -15 }}
+                        initial={{ opacity: 0, x: -10 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ type: "spring", stiffness: 250, damping: 20, delay: 0.2 + index * 0.08 }}
-                        className="font-extrabold text-lg leading-tight text-gray-900 dark:text-white transition-colors duration-500"
+                        className="font-bold text-[17px] leading-snug text-gray-900 dark:text-white"
                       >
                         {item.title}
                       </motion.h3>
                     </div>
 
+                    {/* Context */}
                     <motion.p
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 8 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.25 + index * 0.08 }}
-                      className="text-[13px] md:text-sm leading-relaxed mb-5 text-gray-600 dark:text-slate-400 transition-colors duration-500"
+                      className="text-[13px] leading-relaxed text-gray-500 dark:text-slate-400 mb-4 flex-grow"
                     >
-                      <strong className="font-bold block mb-1 text-gray-900 dark:text-white transition-colors duration-500">The Context:</strong>
                       {item.context}
                     </motion.p>
 
-                    <motion.p
-                      initial={{ opacity: 0, x: -20 }}
+                    {/* Impact tag */}
+                    <motion.div
+                      initial={{ opacity: 0, x: -10 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.3 + index * 0.08 }}
-                      className="text-[13px] md:text-sm leading-relaxed mb-5 border-l-[1.5px] border-gray-200 dark:border-slate-700 pl-3 text-gray-600 dark:text-slate-400 transition-colors duration-500"
+                      className="mb-4"
                     >
-                      <strong className="font-bold block mb-1 text-gray-900 dark:text-white transition-colors duration-500">The Impact:</strong>
-                      {item.consequence}
-                    </motion.p>
-                  </div>
+                      <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md ${
+                        isRelevant
+                          ? "bg-red-50 dark:bg-red-500/10 text-red-500 dark:text-red-400"
+                          : "bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                      }`}>
+                        <span className={`w-1.5 h-1.5 rounded-full ${isRelevant ? "bg-red-400" : "bg-amber-400 dark:bg-amber-500"}`} />
+                        {item.consequence}
+                      </span>
+                    </motion.div>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 15, scale: 0.95 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.35 + index * 0.08 }}
-                    className={`mt-2 p-3.5 rounded-xl text-[13px] font-medium leading-relaxed mr-12 sm:mr-16 ${isRelevant ? "bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-100 dark:border-orange-500/20" : "bg-gray-50 dark:bg-slate-700/50 border border-gray-100 dark:border-slate-700 text-gray-500 dark:text-slate-400"}`}
-                  >
-                    <strong className="text-orange-600 dark:text-orange-400 font-black block uppercase tracking-wider text-[10px] mb-1">Business Penalty:</strong>
-                    {item.penalty}
-                  </motion.div>
+                    {/* Penalty — pinned to bottom */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.35 + index * 0.08 }}
+                      className={`mt-auto pt-4 border-t text-[13px] leading-relaxed ${
+                        isRelevant
+                          ? "border-blue-100 dark:border-blue-500/15 text-gray-600 dark:text-slate-300"
+                          : "border-gray-200 dark:border-slate-600 text-gray-600 dark:text-slate-300"
+                      }`}
+                    >
+                      <span className={`font-bold text-[10px] uppercase tracking-wider block mb-1 ${
+                        isRelevant ? "text-orange-500 dark:text-orange-400" : "text-orange-400/70 dark:text-orange-400/50"
+                      }`}>
+                        Business Penalty
+                      </span>
+                      {item.penalty}
+                    </motion.div>
+                  </div>
                 </CustomShapeCard>
               </motion.div>
             );

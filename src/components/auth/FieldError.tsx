@@ -17,7 +17,7 @@ export default function FieldError({ message }: FieldErrorProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="flex items-center gap-1 text-[11px] font-semibold text-red-500 leading-4"
+            className="flex items-center gap-1 text-[11px] font-medium text-red-500 leading-4"
           >
             <AlertCircle className="w-3 h-3 flex-shrink-0" />
             <span>{message}</span>

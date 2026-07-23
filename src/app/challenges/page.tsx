@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 
-import Challenges from "@/components/Challenges";
+import ChallengesClient from "@/components/ChallengesClient";
 import FooterCTA from "@/components/FooterCTA";
 import Footer from "@/components/Footer";
 import type { ModuleKey } from "@/components/Onboarding";
@@ -17,7 +17,7 @@ export default async function ChallengesPage() {
     <div className="relative min-h-screen bg-[#E8F3FC] dark:bg-slate-900/50 text-gray-900 dark:text-white antialiased selection:bg-blue-600 selection:text-white transition-colors duration-250">
 
       <main className="relative">
-        <Challenges activeSelections={selections} />
+        <ChallengesClient initialSelections={selections} />
         <FooterCTA />
       </main>
       <Footer />

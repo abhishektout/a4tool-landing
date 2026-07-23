@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import dynamic from "next/dynamic";
 import SEOMarkup from "@/components/SEOMarkup";
 import HomeClient from "@/components/HomeClient";
+import A4toolAppearance from "@/components/A4toolAppearance";
 const Footer = dynamic(() => import("@/components/Footer"));
 const FooterCTA = dynamic(() => import("@/components/FooterCTA"));
 
@@ -21,7 +22,8 @@ export default async function Home() {
       {/* Schema LD-JSON Markup — server-rendered, zero JS cost */}
       <SEOMarkup />
 
-
+      {/* Initial Splash Screen overlay */}
+      <A4toolAppearance fillDelay={400} fillDuration={1500} />
 
       {/* HomeClient handles all onboarding + Navbar + Hero state */}
       <div className="relative z-10 flex flex-col min-h-screen">

@@ -133,5 +133,6 @@ export const footerCTASchema: ValidationSchema = {
     rules.lettersOnly("Full name"),
   ],
   email: [rules.required("Email"), rules.email()],
+  companyName: [rules.required("Company name"), rules.minLength(2, "Company name")],
   phone: [rules.required("Phone number"), rules.phone()],
 };

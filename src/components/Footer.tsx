@@ -69,32 +69,26 @@ const EmailPill = () => {
   };
 
   return (
-    <div className="relative flex shrink-0">
+    <div className="relative flex shrink-0 group/tooltip">
       <button
         onClick={handleCopy}
-        className="group flex items-center h-7 overflow-hidden rounded-xl transition-[max-width,background-color,border-color] duration-500 ease-in-out cursor-pointer shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 max-w-[28px] md:hover:max-w-[400px]"
+        className="shrink-0 flex items-center justify-center w-7 h-7 transition-all duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 cursor-pointer"
         aria-label="Copy email address"
       >
-        <div className="flex items-center w-max pr-3 h-full">
-          <div className="w-7 h-7 shrink-0 flex items-center justify-center">
-            <EmailIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
-          </div>
-
-          <span className="opacity-0 md:group-hover:opacity-100 whitespace-nowrap ml-1 mr-auto text-sm text-zinc-600 dark:text-zinc-300 font-medium transition-opacity duration-300 delay-75">
-            {email}
-          </span>
-          <div className="opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 delay-75 shrink-0 pl-3 ml-3 border-l border-zinc-200 dark:border-zinc-700">
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5 text-zinc-400 md:group-hover:text-zinc-600 dark:text-zinc-500 dark:md:group-hover:text-zinc-400 transition-colors" />}
-          </div>
-        </div>
+        {copied ? (
+          <Check className="w-5 h-5 text-emerald-500" />
+        ) : (
+          <EmailIcon className="w-full h-full transition-transform duration-300 group-hover:scale-110" />
+        )}
       </button>
 
-      {/* Mobile Tooltip */}
+      {/* Tooltip */}
       <div
-        className={`md:hidden absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2.5 py-1.5 bg-zinc-800 text-white text-[10px] font-medium rounded-lg shadow-xl whitespace-nowrap transition-all duration-200 pointer-events-none flex items-center gap-1.5 ${copied ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`}
+        className={`absolute z-50 bottom-full mb-2 -translate-x-[70%] sm:-translate-x-1/2 left-1/2 px-2.5 py-1.5 bg-zinc-800 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[10px] font-medium rounded-lg shadow-xl whitespace-nowrap transition-all duration-200 pointer-events-none 
+          ${copied ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1 md:group-hover/tooltip:opacity-100 md:group-hover/tooltip:translate-y-0'}
+        `}
       >
-        <Check className="w-3 h-3 text-emerald-400" />
-        Email copied
+        {copied ? 'Gmail Copied!' : email}
       </div>
     </div>
   );
@@ -104,6 +98,7 @@ const SocialIcon = ({ href, label, children }: { href: string; label: string; ch
   <a
     href={href}
     aria-label={label}
+    target="_blank"
     className="shrink-0 flex items-center justify-center w-7 h-7 transition-all duration-300 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 [&>svg]:w-full [&>svg]:h-full"
   >
     {children}
@@ -116,10 +111,11 @@ const FooterHeading = ({ children }: { children: React.ReactNode }) => (
   </h4>
 );
 
-const FooterLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
+const FooterLink = ({ openInNewTab = false, href, children }: { openInNewTab?: boolean; href: string; children: React.ReactNode }) => (
   <li>
     <a
       href={href}
+      target={openInNewTab ? "_blank" : "_self"}
       className="inline-block font-bold text-[#0066cc] hover:text-[#0052a3] dark:text-blue-400 dark:hover:text-blue-300 transition-colors duration-200"
     >
       {children}
@@ -231,12 +227,12 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <FooterHeading>Core Modules</FooterHeading>
             <ul className="space-y-3">
-              <FooterLink href="#showcase">Payroll Management</FooterLink>
-              <FooterLink href="#showcase">Attendance Management</FooterLink>
-              <FooterLink href="#showcase">Recruitment & Onboarding</FooterLink>
-              <FooterLink href="#showcase">Performance Management</FooterLink>
-              <FooterLink href="#showcase">IT Asset & Device Registry</FooterLink>
-              <FooterLink href="#showcase">Full & Final Settlement</FooterLink>
+              <FooterLink href="/platform#showcase">Payroll Management</FooterLink>
+              <FooterLink href="/platform#showcase">Attendance Management</FooterLink>
+              <FooterLink href="/platform#showcase">Recruitment & Onboarding</FooterLink>
+              <FooterLink href="/platform#showcase">Performance Management</FooterLink>
+              <FooterLink href="/platform#showcase">IT Asset & Device Registry</FooterLink>
+              <FooterLink href="/platform#showcase">Full & Final Settlement</FooterLink>
             </ul>
           </div>
 
@@ -244,12 +240,11 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <FooterHeading>Industries</FooterHeading>
             <ul className="space-y-3">
-              <FooterLink href="#industries">Technology & SaaS</FooterLink>
-              <FooterLink href="#industries">Manufacturing</FooterLink>
-              <FooterLink href="#industries">Retail & QSR Chains</FooterLink>
-              <FooterLink href="#industries">Banking & NBFCs</FooterLink>
-              <FooterLink href="#pricing">HR Software for SMEs</FooterLink>
-              <FooterLink href="#pricing">Workforce Management</FooterLink>
+              <FooterLink href="/solutions/#industries">Technology & SaaS</FooterLink>
+              <FooterLink href="/solutions/#industries">Manufacturing</FooterLink>
+              <FooterLink href="/solutions/#industries">Retail & QSR Chains</FooterLink>
+              <FooterLink href="/solutions/#industries">Banking & NBFCs</FooterLink>
+
             </ul>
           </div>
 
@@ -257,12 +252,12 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <FooterHeading>Statutory Links</FooterHeading>
             <ul className="space-y-3">
-              <FooterLink href="https://www.epfindia.gov.in/site_en/Online_ECR.php">EPFO ECR Guidelines</FooterLink>
-              <FooterLink href="#">ESIC Contribution Slabs</FooterLink>
-              <FooterLink href="#">Section 192 Withholding</FooterLink>
-              <FooterLink href="#">Indian Labour Codes (2026)</FooterLink>
-              {hasPayroll && <FooterLink href="/payroll-calculator">Payroll Calculator</FooterLink>}
-              <FooterLink href="#">TDS Calculator</FooterLink>
+              <FooterLink openInNewTab={true} href="https://www.epfindia.gov.in/site_en/Online_ECR.php">EPFO ECR Guidelines</FooterLink>
+              <FooterLink openInNewTab={true} href="https://esic.gov.in/contribution">ESIC Contribution Slabs</FooterLink>
+              <FooterLink openInNewTab={true} href="https://www.incometaxindia.gov.in/w/section-192-64">Section 192 Withholding</FooterLink>
+              {/*<FooterLink openInNewTab={true} href="#">Indian Labour Codes (2026)</FooterLink>*/}
+              {hasPayroll && <FooterLink openInNewTab={true} href="/payroll-calculator">Payroll Calculator</FooterLink>}
+              {/*<FooterLink openInNewTab={true} href="#">TDS Calculator</FooterLink>*/}
             </ul>
           </div>
 
@@ -284,11 +279,11 @@ export default function Footer() {
 
           {/* Legal Links */}
           <div className="flex flex-wrap justify-center md:justify-end items-center gap-x-5 gap-y-2 text-[11px] text-zinc-500 dark:text-zinc-400 order-1 md:order-2 shrink-0 md:pt-0.5">
-            <a href="#" className="hover:text-[#0066cc] dark:hover:text-blue-400 transition-colors">Privacy Policy</a>
+            <a href="/privacy-policy" className="hover:text-[#0066cc] dark:hover:text-blue-400 transition-colors">Privacy Policy</a>
             <span className="w-1 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700" aria-hidden="true" />
-            <a href="#" className="hover:text-[#0066cc] dark:hover:text-blue-400 transition-colors">Terms of Service</a>
+            <a href="/terms-of-service" className="hover:text-[#0066cc] dark:hover:text-blue-400 transition-colors">Terms of Service</a>
             <span className="w-1 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700" aria-hidden="true" />
-            <a href="#" className="hover:text-[#0066cc] dark:hover:text-blue-400 transition-colors">Security Protocols</a>
+            <a href="/security-protocols" className="hover:text-[#0066cc] dark:hover:text-blue-400 transition-colors">Security Protocols</a>
           </div>
 
         </div>

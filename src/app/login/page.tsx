@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
@@ -15,16 +15,36 @@ export default function LoginPage() {
   const [role, setRole] = useState<Role>("employee");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
 
   const form = useFormValidation({
     initialValues: { email: "", password: "" },
     schema: loginSchema,
-    onSubmit: () => {
+    onSubmit: (values) => {
       setIsLoading(true);
+
+      if (rememberMe) {
+        localStorage.setItem("a4tool_saved_email", values.email);
+        localStorage.setItem("a4tool_saved_password", values.password);
+      } else {
+        localStorage.removeItem("a4tool_saved_email");
+        localStorage.removeItem("a4tool_saved_password");
+      }
+
       // Simulate API call
       setTimeout(() => setIsLoading(false), 1500);
     },
   });
+
+  useEffect(() => {
+    const savedEmail = localStorage.getItem("a4tool_saved_email");
+    const savedPassword = localStorage.getItem("a4tool_saved_password");
+    if (savedEmail && savedPassword) {
+      form.setValue("email", savedEmail);
+      form.setValue("password", savedPassword);
+      setRememberMe(true);
+    }
+  }, []);
 
   const roleConfig = {
     employer: {
@@ -40,10 +60,10 @@ export default function LoginPage() {
   return (
     <AuthLayout variant="login">
       {/* Role Toggle Tabs */}
-      <div className="relative flex bg-background/60 backdrop-blur-md border border-border-muted/60 rounded-xl p-1 mb-5 shadow-sm">
+      <div className="relative flex bg-gray-100/50 dark:bg-slate-800/50 backdrop-blur-md border border-gray-200/60 dark:border-slate-700/60 rounded-xl p-1 mb-5 shadow-sm">
         {/* Sliding indicator */}
         <motion.div
-          className="absolute top-1 bottom-1 rounded-lg bg-bg-card border border-border-muted/50 shadow-md"
+          className="absolute top-1 bottom-1 rounded-lg bg-white dark:bg-slate-700 border border-gray-200 dark:border-slate-600 shadow-md"
           layoutId="auth-tab-indicator"
           animate={{
             left: role === "employer" ? "4px" : "50%",
@@ -53,17 +73,15 @@ export default function LoginPage() {
         />
         <button
           onClick={() => setRole("employer")}
-          className={`relative z-10 flex-1 py-1.5 text-[13px] font-bold rounded-lg transition-all duration-300 cursor-pointer ${
-            role === "employer" ? "text-foreground" : "text-text-muted hover:text-foreground hover:bg-foreground/5"
-          }`}
+          className={`relative z-10 flex-1 py-1.5 text-[13px] font-bold rounded-lg transition-all duration-300 cursor-pointer ${role === "employer" ? "text-foreground" : "text-text-muted hover:text-foreground hover:bg-foreground/5"
+            }`}
         >
           Login as Employer
         </button>
         <button
           onClick={() => setRole("employee")}
-          className={`relative z-10 flex-1 py-1.5 text-[13px] font-bold rounded-lg transition-all duration-300 cursor-pointer ${
-            role === "employee" ? "text-foreground" : "text-text-muted hover:text-foreground hover:bg-foreground/5"
-          }`}
+          className={`relative z-10 flex-1 py-1.5 text-[13px] font-bold rounded-lg transition-all duration-300 cursor-pointer ${role === "employee" ? "text-foreground" : "text-text-muted hover:text-foreground hover:bg-foreground/5"
+            }`}
         >
           Login as Employee
         </button>
@@ -101,11 +119,10 @@ export default function LoginPage() {
                   onChange={form.handleChange("email")}
                   onBlur={form.handleBlur("email")}
                   placeholder="john@company.com"
-                  className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${
-                    form.hasError("email")
-                      ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
-                      : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
-                  }`}
+                  className={`w-full pl-10 pr-3 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${form.hasError("email")
+                    ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
+                    : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
+                    }`}
                 />
               </div>
               <FieldError message={form.getFieldError("email")} />
@@ -132,11 +149,10 @@ export default function LoginPage() {
                   onChange={form.handleChange("password")}
                   onBlur={form.handleBlur("password")}
                   placeholder="••••••••"
-                  className={`w-full pl-10 pr-10 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${
-                    form.hasError("password")
-                      ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
-                      : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
-                  }`}
+                  className={`w-full pl-10 pr-10 py-2.5 rounded-xl border bg-background/50 hover:bg-background text-foreground text-[13px] font-medium placeholder:text-text-muted/40 focus:outline-none focus:ring-4 transition-all shadow-sm ${form.hasError("password")
+                    ? "border-red-400/80 focus:border-red-400 focus:ring-red-500/10"
+                    : "border-border-muted/60 focus:border-primary/60 focus:ring-primary/10"
+                    }`}
                 />
                 <button
                   type="button"
@@ -148,6 +164,20 @@ export default function LoginPage() {
                 </button>
               </div>
               <FieldError message={form.getFieldError("password")} />
+            </div>
+
+            {/* Remember Me */}
+            <div className="flex items-center gap-2 mt-1 mb-3 px-1">
+              <input
+                type="checkbox"
+                id="rememberMe"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                className="w-3.5 h-3.5 rounded-[4px] border-border-muted/60 bg-background/50 text-primary focus:ring-primary/20 transition-colors cursor-pointer"
+              />
+              <label htmlFor="rememberMe" className="text-[11px] font-bold text-text-muted hover:text-foreground transition-colors cursor-pointer select-none uppercase tracking-widest">
+                Remember me
+              </label>
             </div>
 
             {/* Submit */}
@@ -214,10 +244,10 @@ export default function LoginPage() {
           <div className="mt-5 text-center text-[13px] text-text-muted font-medium">
             Don&apos;t have an account?{" "}
             <Link
-              href="/signup"
+              href="/#demo"
               className="font-bold text-primary hover:text-primary-hover transition-colors"
             >
-              Register your organization
+              Book a Demo
             </Link>
           </div>
         </motion.div>

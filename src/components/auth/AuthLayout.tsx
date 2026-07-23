@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Sun, Moon, TrendingUp, CheckCircle2, ArrowLeft } from "lucide-react";
+import { Sun, Moon, TrendingUp, CheckCircle2, Home } from "lucide-react";
 
 
 interface AuthLayoutProps {
@@ -42,14 +42,14 @@ export default function AuthLayout({ children, variant = "login" }: AuthLayoutPr
         transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
         className="w-full max-w-[900px] lg:max-w-[1050px] xl:max-w-[1200px] 2xl:max-w-[1400px] relative z-20"
       >
-        <button
-          onClick={() => router.back()}
-          className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-gray-100 dark:border-slate-700/60 bg-white dark:bg-slate-800/70 backdrop-blur-xl text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:text-white hover:border-primary/30 hover:bg-white dark:bg-slate-800/90 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 cursor-pointer active:scale-95"
-          aria-label="Go back"
+        <Link
+          href="/"
+          className="group inline-flex w-max items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-gray-100 dark:border-slate-700/60 bg-white dark:bg-slate-800/70 backdrop-blur-xl text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:text-white hover:border-primary/30 hover:bg-white dark:bg-slate-800/90 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 cursor-pointer active:scale-95"
+          aria-label="Go to home"
         >
-          <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-0.5" />
-          <span className="text-xs font-semibold tracking-wide">Back</span>
-        </button>
+          <Home className="w-3.5 h-3.5 transition-transform duration-300 group-hover:scale-110" />
+          <span className="text-xs font-semibold tracking-wide">Home</span>
+        </Link>
       </motion.div>
 
       {/* Theme-aware Gradient Background */}

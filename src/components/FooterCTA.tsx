@@ -11,21 +11,38 @@ import {
   Clock,
   Lock,
   ArrowRight,
-  ChevronDown
+  ChevronDown,
+  Check
 } from "lucide-react";
 import { useFormValidation } from "@/hooks/useFormValidation";
 import { footerCTASchema } from "@/lib/validation";
 import FieldError from "@/components/auth/FieldError";
+import PhoneInput from "@/components/PhoneInput";
+import ServicesMultiSelect from "@/components/ServicesMultiSelect";
 
 export default function FooterCTA() {
+  const today = new Date();
+  const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
   const [size, setSize] = useState("50-100");
+  const [services, setServices] = useState<string[]>([]);
+  const [scheduleCall, setScheduleCall] = useState(false);
+  const [preferredDate, setPreferredDate] = useState("");
+  const [preferredTime, setPreferredTime] = useState("10:00 AM - 11:00 AM");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const form = useFormValidation({
-    initialValues: { name: "", email: "", phone: "" },
+    initialValues: { name: "", email: "", companyName: "", phone: "" },
     schema: footerCTASchema,
     onSubmit: (values) => {
+      console.log("Form Submitted:", {
+        ...values,
+        size,
+        services,
+        scheduleCall,
+        ...(scheduleCall ? { preferredDate, preferredTime } : {})
+      });
       setLoading(true);
       // Simulate API call
       setTimeout(() => {
@@ -37,7 +54,7 @@ export default function FooterCTA() {
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Fire confetti only if form is valid
     const currentErrors = Object.keys(footerCTASchema).some(
       (key) => form.errors[key] !== null
@@ -46,7 +63,7 @@ export default function FooterCTA() {
     if (!currentErrors) {
       const confettiModule = await import("canvas-confetti");
       const confetti = confettiModule.default;
-      
+
       const submitter = (e.nativeEvent as any).submitter as HTMLElement | undefined;
       if (submitter) {
         const rect = submitter.getBoundingClientRect();
@@ -72,7 +89,7 @@ export default function FooterCTA() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(0,229,112,0.04),transparent_60%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
           {/* LEFT: Persuasive copy & Trust points */}
           <div className="lg:col-span-6 space-y-8">
@@ -89,7 +106,7 @@ export default function FooterCTA() {
             </div>
 
             <div className="space-y-4">
-              <div className="flex gap-3">
+              <div className="flex items-center gap-3">
                 <div className="p-2 bg-[#00E570]/10 border border-[#00E570]/20 rounded-lg text-[#00E570] shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
@@ -100,7 +117,7 @@ export default function FooterCTA() {
               </div>
 
               <div className="flex gap-3">
-                <div className="p-2 bg-[#00E570]/10 border border-[#00E570]/20 rounded-lg text-[#00E570] shrink-0">
+                <div className="p-2 bg-[#00E570]/10 border border-[#00E570]/20 rounded-lg text-[#00E570] shrink-0 flex items-center">
                   <Users className="w-5 h-5" />
                 </div>
                 <div>
@@ -112,10 +129,10 @@ export default function FooterCTA() {
 
             {/* Direct Connect */}
             <div className="pt-6 border-t border-[#133A5A] flex flex-wrap items-center gap-6 text-xs text-[#9BA9B4]">
-              <div className="flex items-center gap-2">
-                <PhoneCall className="w-4 h-4 text-[#9BA9B4]" />
-                <span>Direct Line: <strong className="text-white">+91 9630303150</strong></span>
-              </div>
+              <a href="tel:+919630303150" className="flex items-center gap-2 hover:text-[#00E570] transition-colors group cursor-pointer">
+                <PhoneCall className="w-4 h-4 text-[#9BA9B4] group-hover:text-[#00E570] transition-colors" />
+                <span>Direct Line: <strong className="text-white group-hover:text-[#00E570] transition-colors">+91 9630303150</strong></span>
+              </a>
               <div className="flex items-center gap-2">
                 <Lock className="w-4 h-4 text-[#9BA9B4]" />
                 <span>Encrypted SSL submissions</span>
@@ -125,7 +142,7 @@ export default function FooterCTA() {
 
           {/* RIGHT: Booking Sandbox / Interactive Form */}
           <div className="lg:col-span-6">
-            <div className="border border-[#133A5A] rounded-[2rem] bg-[#0B253A] p-6 md:p-8 shadow-xl relative h-[620px] sm:h-[480px] lg:h-[500px] flex flex-col justify-center">
+            <div className="border border-[#133A5A] rounded-[2rem] bg-[#0B253A] p-6 md:p-8 shadow-xl relative min-h-[500px] flex flex-col justify-center">
 
               <AnimatePresence mode="wait">
                 {!submitted ? (
@@ -138,7 +155,7 @@ export default function FooterCTA() {
                     className="space-y-4"
                     noValidate
                   >
-                    <div className="mb-4">
+                    <div>
                       <h3 className="text-lg font-bold text-white">Book Product Walkthrough</h3>
                       <p className="text-xs text-[#9BA9B4] mt-0.5">Select a time and verify details for your company sandbox.</p>
                     </div>
@@ -176,19 +193,31 @@ export default function FooterCTA() {
                       </div>
                     </div>
 
+                    <div>
+                      <label className="block text-[10px] font-bold text-[#9BA9B4] uppercase mb-1.5">COMPANY NAME</label>
+                      <input
+                        type="text"
+                        value={form.values.companyName}
+                        onChange={form.handleChange("companyName")}
+                        onBlur={form.handleBlur("companyName")}
+                        placeholder="e.g. Acme Corp"
+                        className={`w-full bg-[#021A2C] border focus:outline-none rounded-xl lg:rounded-lg px-3 py-2.5 lg:py-2 text-sm lg:text-xs text-white transition-all ${form.hasError("companyName")
+                          ? "border-red-400 focus:border-red-400 focus:ring-4 focus:ring-red-500/10"
+                          : "border-[#133A5A] focus:border-[#00E570] focus:ring-4 focus:ring-[#00E570]/10"
+                          }`}
+                      />
+                      <FieldError message={form.getFieldError("companyName")} />
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
                       <div>
                         <label className="block text-[10px] font-bold text-[#9BA9B4] uppercase mb-1.5">PHONE NUMBER</label>
-                        <input
-                          type="tel"
+                        <PhoneInput
                           value={form.values.phone}
-                          onChange={form.handleChange("phone")}
+                          onChange={(val) => form.setValue("phone", val)}
                           onBlur={form.handleBlur("phone")}
-                          placeholder="e.g. +91 99999 99999"
-                          className={`w-full bg-[#021A2C] border focus:outline-none rounded-xl lg:rounded-lg px-3 py-2.5 lg:py-2 text-sm lg:text-xs text-white transition-all ${form.hasError("phone")
-                            ? "border-red-400 focus:border-red-400 focus:ring-4 focus:ring-red-500/10"
-                            : "border-[#133A5A] focus:border-[#00E570] focus:ring-4 focus:ring-[#00E570]/10"
-                            }`}
+                          error={form.hasError("phone")}
+                          placeholder="e.g. 99999 99999"
                         />
                         <FieldError message={form.getFieldError("phone")} />
                       </div>
@@ -215,9 +244,75 @@ export default function FooterCTA() {
                       </div>
                     </div>
 
-                    <div className="p-3 bg-[#021A2C]/50 border border-[#133A5A] rounded-xl lg:rounded-lg flex items-center justify-between text-xs text-[#9BA9B4]">
-                      <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#00E570]" /> Data stored in India</span>
-                      <span>GDPR & SOC2 Ready</span>
+                    <div>
+                      <label className="block text-[10px] font-bold text-[#9BA9B4] uppercase mb-1.5">SERVICES OF INTEREST</label>
+                      <ServicesMultiSelect selected={services} onChange={setServices} />
+                      {/* Spacer for consistent bottom margin like FieldError */}
+                      <div className="h-4 mt-1" />
+                    </div>
+
+                    <div>
+                      <label className="flex items-center gap-2 cursor-pointer group">
+                        <div className="relative flex items-center justify-center w-4 h-4">
+                          <input
+                            type="checkbox"
+                            checked={scheduleCall}
+                            onChange={(e) => setScheduleCall(e.target.checked)}
+                            className="peer appearance-none w-4 h-4 border border-[#133A5A] rounded bg-[#021A2C] checked:bg-[#00E570] checked:border-[#00E570] transition-colors focus:outline-none focus:ring-2 focus:ring-[#00E570]/30 cursor-pointer"
+                          />
+                          <Check className="absolute w-3 h-3 text-[#021A2C] opacity-0 peer-checked:opacity-100 pointer-events-none transition-opacity" strokeWidth={3} />
+                        </div>
+                        <span className="text-xs font-bold text-[#9BA9B4] group-hover:text-white transition-colors">
+                          I want to schedule a preferred date & time for a call/demo (Optional)
+                        </span>
+                      </label>
+
+                      <AnimatePresence>
+                        {scheduleCall && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mt-4">
+                              <div>
+                                <label className="block text-[10px] font-bold text-[#9BA9B4] uppercase mb-1.5">PREFERRED DATE *</label>
+                                <input
+                                  type="date"
+                                  min={minDate}
+                                  value={preferredDate}
+                                  onChange={(e) => setPreferredDate(e.target.value)}
+                                  className="w-full bg-[#021A2C] border border-[#133A5A] focus:border-[#00E570] focus:ring-4 focus:ring-[#00E570]/10 focus:outline-none rounded-xl lg:rounded-lg px-3 py-2.5 lg:py-2 text-sm lg:text-xs text-white transition-all [&::-webkit-calendar-picker-indicator]:invert-[0.8]"
+                                />
+                                <div className="h-4 mt-1" />
+                              </div>
+                              <div>
+                                <label className="block text-[10px] font-bold text-[#9BA9B4] uppercase mb-1.5">PREFERRED TIME SLOT (IST) *</label>
+                                <div className="relative group">
+                                  <select
+                                    value={preferredTime}
+                                    onChange={(e) => setPreferredTime(e.target.value)}
+                                    className="w-full appearance-none bg-[#021A2C] border border-[#133A5A] hover:border-[#1F4C73] focus:border-[#00E570] focus:ring-4 focus:ring-[#00E570]/10 focus:outline-none rounded-xl lg:rounded-lg pl-3 pr-10 py-2.5 lg:py-2 text-sm lg:text-xs text-white transition-all cursor-pointer shadow-sm"
+                                  >
+                                    {/* <option value="" disabled>Select a time slot...</option> */}
+                                    <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                                    <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                                    <option value="12:00 PM - 01:00 PM">12:00 PM - 01:00 PM</option>
+                                    <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+                                    <option value="03:00 PM - 04:00 PM">03:00 PM - 04:00 PM</option>
+                                    <option value="04:00 PM - 05:00 PM">04:00 PM - 05:00 PM</option>
+                                  </select>
+                                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#9BA9B4] group-hover:text-white transition-colors">
+                                    <ChevronDown className="w-4 h-4" />
+                                  </div>
+                                </div>
+                                <div className="h-4 mt-1" />
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
 
                     <button
