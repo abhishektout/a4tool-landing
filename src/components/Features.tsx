@@ -137,12 +137,14 @@ export default function Features() {
 
 import React from 'react';
 import ScrollStack, { ScrollStackItem } from './ScrollStack';
+import Image from 'next/image';
 
 const featureData = [
   {
     index: "01",
     title: "Payroll & TDS Management",
     description: "Simplify payroll processing and ensure tax compliance effortlessly.",
+    image: "/payrollandtds.jpg",
     features: [
       { name: "Auto Salary Structuring", desc: "Comply with new labour codes instantly" },
       { name: "TDS Calculator (Old & New Regime)", desc: "Zero employee complaints on tax deductions" },
@@ -154,6 +156,7 @@ const featureData = [
     index: "02",
     title: "Compliance & Audit Readiness",
     description: "Stay compliant and audit-ready with automated alerts and secure document storage.",
+    image: "/flux-2-pro_compliance_and_readliness.jpeg",
     features: [
       { name: "Compliance Calendar", desc: "Never miss a filing deadline" },
       { name: "Document Vault", desc: "All records audit-ready, always" },
@@ -165,6 +168,7 @@ const featureData = [
     index: "03",
     title: "Employee & Asset Management",
     description: "Manage your workforce and company assets from a single, centralized hub.",
+    image: "/flux-2-pro_employee_and_asset_management.jpeg",
     features: [
       { name: "Employee Directory", desc: "Complete profiles with documents" },
       { name: "Asset Tracking", desc: "Assign, track, and recover devices" },
@@ -176,6 +180,7 @@ const featureData = [
     index: "04",
     title: "Hiring to Exit",
     description: "Streamline the entire employee lifecycle from onboarding to seamless offboarding.",
+    image: "/flux-2-pro_hiring_to_exit.jpeg",
     features: [
       { name: "Offer Letter Automation", desc: "Send branded offers in minutes" },
       { name: "Digital Onboarding", desc: "Paperless Day 1 experience" },
@@ -187,6 +192,7 @@ const featureData = [
     index: "05",
     title: "Attendance & Reimbursement",
     description: "Automate attendance tracking and simplify expense approvals.",
+    image: "/flux-2-pro_attendence_and_reimbursement.jpeg",
     features: [
       { name: "Attendance Tracking", desc: "Biometric, geo, or app-based" },
       { name: "Leave Management", desc: "Custom policies, auto-balance" },
@@ -198,6 +204,7 @@ const featureData = [
     index: "06",
     title: "Reports & Insights",
     description: "Make data-driven decisions with comprehensive analytics and custom dashboards.",
+    image: "/flux-2-pro_report_and_insight.jpeg",
     features: [
       { name: "Payroll Reports", desc: "Detailed breakdowns per department" },
       { name: "Headcount Analytics", desc: "Track growth and attrition" },
@@ -238,45 +245,57 @@ export default function Features() {
           {featureData.map((category, index) => (
             <ScrollStackItem
               key={index}
-              itemClassName="p-6 md:p-14 lg:p-16 !min-h-[420px] md:!min-h-[480px] !h-auto flex flex-col justify-center relative overflow-hidden"
+              itemClassName="!p-0 !min-h-[360px] md:!min-h-[400px] !h-auto flex flex-col relative overflow-hidden"
             >
               {/* signature accent: single hairline "seal" mark, consistent across every module */}
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#0A66C2]/70 dark:via-blue-400/70 to-transparent" />
+              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#0A66C2]/70 dark:via-blue-400/70 to-transparent z-10 pointer-events-none" />
 
-              <div className="flex flex-col md:flex-row gap-8 md:gap-14 items-start h-full">
-                <div className="flex-1 w-full">
-                  <div className="flex items-baseline gap-3 mb-3">
+              <div className="flex flex-col lg:flex-row h-full w-full flex-1 items-stretch">
+                
+                {/* Left side: Full Bleed Image */}
+                <div className="relative w-full lg:w-[40%] min-h-[220px] sm:min-h-[260px] lg:min-h-0 shrink-0">
+                  <Image
+                    src={category.image}
+                    alt={category.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                    priority={index === 0}
+                  />
+                </div>
+
+                {/* Right side: Content */}
+                <div className="flex-1 w-full flex flex-col justify-center p-6 md:p-10 lg:p-12">
+                  <div className="flex items-baseline gap-3 mb-2">
                     <span className="font-mono text-xs tracking-widest text-[#0A66C2] dark:text-blue-400">
                       {category.index}
                     </span>
-                    <span className="h-px flex-1 max-w-8 bg-gray-200 dark:bg-slate-700" />
+                    <span className="h-px w-8 bg-gray-200 dark:bg-slate-700" />
                     <span className="font-mono text-[10px] uppercase tracking-widest text-gray-600 dark:text-slate-400">
                       Feature
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-2xl md:text-[2.25rem] leading-tight font-semibold text-gray-900 dark:text-white mb-4">
+                  <h3 className="font-serif text-xl md:text-2xl lg:text-3xl leading-tight font-semibold text-gray-900 dark:text-white mb-3">
                     {category.title}
                   </h3>
 
-                  <p className="text-gray-600 dark:text-slate-400 text-sm md:text-base leading-relaxed max-w-sm hidden md:block">
+                  <p className="text-gray-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
                     {category.description}
                   </p>
-                </div>
 
-                <div className="flex-1 w-full">
-                  <div className="border-t border-gray-100 dark:border-slate-700">
+                  <div className="border-t border-gray-100 dark:border-slate-700 pt-3">
                     {category.features.map((feature, fIndex) => (
                       <div
                         key={fIndex}
-                        className="flex items-start gap-4 py-4 border-b border-gray-100 dark:border-slate-700"
+                        className="flex items-start gap-3 py-2 border-b border-gray-100 dark:border-slate-700 last:border-0"
                       >
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#0A66C2]/80 dark:bg-blue-400/80" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0A66C2]/80 dark:bg-blue-400/80" />
                         <div className="min-w-0">
-                          <h4 className="text-gray-900 dark:text-white font-medium text-sm md:text-[0.95rem] leading-tight mb-1">
+                          <h4 className="text-gray-900 dark:text-white font-medium text-sm leading-tight mb-0.5">
                             {feature.name}
                           </h4>
-                          <p className="text-gray-600 dark:text-slate-400 text-xs md:text-sm leading-snug">
+                          <p className="text-gray-600 dark:text-slate-400 text-xs leading-snug">
                             {feature.desc}
                           </p>
                         </div>
@@ -284,6 +303,7 @@ export default function Features() {
                     ))}
                   </div>
                 </div>
+
               </div>
             </ScrollStackItem>
           ))}
